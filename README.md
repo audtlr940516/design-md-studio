@@ -3,14 +3,15 @@
 공개된 DESIGN.md(디자인 규칙 문서)를 고르고 내용을 넣으면, 그 규칙대로 **슬라이드(PPT)** 와 **웹페이지(HTML)** 를 만들어 주는 단일 페이지 도구.
 
 - 주소: https://audtlr940516.github.io/design-md-studio/
-- 보고서 PPT 탭: IBM Carbon · SAP · Oracle 스타일
-- 웹 리포트 탭: Coinbase · Al Jazeera · Cohere 스타일
+- 보고서 PPT: IBM Carbon · SAP · Oracle 스타일
+- 웹 리포트: Coinbase · Al Jazeera · Cohere 스타일
 - 보고서·데이터용 촘촘한 레이아웃: 작은 본문, 2단 배치, 머리말·꼬리말, 작성일
 - 내 DESIGN.md를 붙여넣어 적용 가능 (Google Stitch 형식의 colors / typography / rounded 읽음)
 
-## 탭 구성
+## 화면 구성
 
-- **보고서 PPT / 웹 리포트**: 디자인을 고르고 내용을 넣어 결과물 만들기
+- **처음**: 보고서 PPT와 웹 리포트 중 무엇을 만들지 먼저 고르는 첫 화면. 넣은 내용은 두 화면이 같이 씀
+- **보고서 PPT / 웹 리포트**: 첫 화면에서 고른 뒤 들어가는 작업 화면. 디자인을 고르고 내용을 넣어 결과물 만들기 (`← 처음으로`로 돌아감)
 - **내 프로젝트**: 색·서체·모서리를 골라 나만의 DESIGN.md를 만들거나 .md 파일을 가져와 편집. 이 브라우저(localStorage)에만 저장되고, 백업은 디자인마다 `.md 받기`
 - **공개 갤러리**: VoltAgent/awesome-design-md의 공개 DESIGN.md 130여 개를 검색·미리보기하고 내 프로젝트로 가져오기. 파일은 각자 브라우저가 GitHub 원본에서 직접 불러오며, 이 저장소에는 이름·분류·대표 색만 들어 있음
   - MIT 파일: 자유롭게 사용·수정·공유
@@ -18,7 +19,7 @@
 
 ## 사용법
 
-1. 탭(PPT 슬라이드 / HTML 페이지)을 고름
+1. 첫 화면에서 보고서 PPT 또는 웹 리포트를 고름
 2. DESIGN.md 카드 하나를 고름
 3. 내용 칸에 글을 쓰거나 **파일 첨부**로 엑셀(.xlsx) · 파워포인트(.pptx) · CSV를 넣음
 4. `.pptx 받기` / `.html 받기` / `HTML 복사`
