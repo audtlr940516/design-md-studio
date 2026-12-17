@@ -1,0 +1,49 @@
+# DESIGN.md 스튜디오
+
+공개된 DESIGN.md(디자인 규칙 문서)를 고르고 내용을 넣으면, 그 규칙대로 **슬라이드(PPT)** 와 **웹페이지(HTML)** 를 만들어 주는 단일 페이지 도구.
+
+- 주소: https://audtlr940516.github.io/design-md-studio/
+- PPT 탭: Atelier · Memphis · Bold Minimal
+- HTML 탭: Linear · Stripe · Notion 스타일
+- 내 DESIGN.md를 붙여넣어 적용 가능 (Google Stitch 형식의 colors / typography / rounded 읽음)
+
+## 사용법
+
+1. 탭(PPT 슬라이드 / HTML 페이지)을 고름
+2. DESIGN.md 카드 하나를 고름
+3. 내용 칸에 글을 쓰거나 **파일 첨부**로 엑셀(.xlsx) · 파워포인트(.pptx) · CSV를 넣음
+4. `.pptx 받기` / `.html 받기` / `HTML 복사`
+
+### 내용 형식
+
+```
+# [키커] 제목            → 표지
+제목 아래 문장            → 부제
+## [라벨] 섹션 제목       → 슬라이드 1장 / 페이지 섹션 1개
+- 항목                  → 불릿
+> 문장                  → 강조 문구
+! 81% | 라벨             → 핵심 수치 카드
+bar: A=10, B=20         → 막대 비교
+| 머리 | 머리 |           → 표
+```
+
+## 데이터 처리
+
+- 첨부한 파일과 입력한 내용은 **브라우저 안에서만** 처리되고 어디에도 업로드되지 않음.
+- 입력 내용은 같은 브라우저의 localStorage에만 임시 저장됨.
+- 'AI로 형식 맞추기' 버튼은 claude.ai 안에서 열었을 때만 보임 (이 GitHub Pages 버전에는 없음).
+- 서체는 Google Fonts에서 불러옴. 네트워크에서 막혀 있으면 시스템 서체로 대체됨.
+
+## 출처와 라이선스
+
+DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 옮겨 요약한 것이며, 원문을 그대로 싣지 않음. 전용 서체는 공개 서체(Inter, Geist, Jost 등)로 대체함. 브랜드 이름은 각 소유자의 것이며 이 도구는 해당 회사와 무관함.
+
+- Atelier, Memphis — [SlideSpeak, DESIGN.md for Presentations](https://slidespeak.co/blog/design-md-for-presentations)
+- Bold Minimal — [aaronvanston/skills-presentations](https://github.com/aaronvanston/skills-presentations) (MIT)
+- Linear · Stripe · Notion 스타일 — [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT, 비공식 분석 자료)
+- DESIGN.md 형식 — [google-labs-code/design.md](https://github.com/google-labs-code/design.md)
+
+포함한 라이브러리 (`vendor/`):
+
+- [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 3.12.0 — MIT
+- [JSZip](https://github.com/Stuk/jszip) 3.10.1 — MIT 또는 GPLv3 중 선택, 여기서는 MIT
