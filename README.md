@@ -3,8 +3,9 @@
 공개된 DESIGN.md(디자인 규칙 문서)를 고르고 내용을 넣으면, 그 규칙대로 **슬라이드(PPT)** 와 **웹페이지(HTML)** 를 만들어 주는 단일 페이지 도구.
 
 - 주소: https://audtlr940516.github.io/design-md-studio/
-- PPT 탭: Atelier · Memphis · Bold Minimal
-- HTML 탭: Linear · Stripe · Notion 스타일
+- 보고서 PPT 탭: IBM Carbon · SAP · Oracle 스타일
+- 웹 리포트 탭: Coinbase · Al Jazeera · Cohere 스타일
+- 보고서·데이터용 촘촘한 레이아웃: 작은 본문, 2단 배치, 머리말·꼬리말, 작성일
 - 내 DESIGN.md를 붙여넣어 적용 가능 (Google Stitch 형식의 colors / typography / rounded 읽음)
 
 ## 사용법
@@ -36,11 +37,9 @@ bar: A=10, B=20         → 막대 비교
 
 ## 출처와 라이선스
 
-DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 옮겨 요약한 것이며, 원문을 그대로 싣지 않음. 전용 서체는 공개 서체(Inter, Geist, Jost 등)로 대체함. 브랜드 이름은 각 소유자의 것이며 이 도구는 해당 회사와 무관함.
+DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 옮겨 요약한 것이며, 원문을 그대로 싣지 않음. 전용 서체는 공개 서체(IBM Plex Sans KR, Inter, Roboto, Noto Sans/Serif KR 등)로 대체함. 브랜드 이름은 각 소유자의 것이며 이 도구는 해당 회사와 무관함.
 
-- Atelier, Memphis — [SlideSpeak, DESIGN.md for Presentations](https://slidespeak.co/blog/design-md-for-presentations)
-- Bold Minimal — [aaronvanston/skills-presentations](https://github.com/aaronvanston/skills-presentations) (MIT)
-- Linear · Stripe · Notion 스타일 — [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT, 비공식 분석 자료)
+- IBM · SAP · Oracle · Coinbase · Al Jazeera · Cohere 스타일 — [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT, 비공식 분석 자료)
 - DESIGN.md 형식 — [google-labs-code/design.md](https://github.com/google-labs-code/design.md)
 
 포함한 라이브러리 (`vendor/`):
