@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="build" content="2026-12-17T14:15">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle 슬라이드 / Coinbase, Al Jazeera, Cohere 스타일 웹페이지)를 고르고 내용이나 엑셀·파워포인트·CSV를 넣으면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1327,6 +1328,16 @@ window.claude?.use?.('sample').then(x=>{SM=x;if(x)$('ai').hidden=false}).catch((
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+<script>
+/* GitHub Pages가 예전 버전을 캐시로 보여주면, 새 버전을 확인해서 한 번만 다시 불러옴 */
+{const cur=document.querySelector('meta[name=build]')?.content;
+ if(!window.claude&&cur&&/^https?:$/.test(location.protocol)){
+  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+    const m=t.match(/<meta name="build" content="([^"]+)"/);
+    let done='';try{done=sessionStorage.getItem('dms-build')||''}catch(e){}
+    if(m&&m[1]!==cur&&done!==m[1]){try{sessionStorage.setItem('dms-build',m[1])}catch(e){}location.reload()}
+  }).catch(()=>{})}}
 </script>
 </body>
 </html>

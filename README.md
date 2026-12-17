@@ -46,3 +46,7 @@ DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 �
 
 - [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 3.12.0 — MIT
 - [JSZip](https://github.com/Stuk/jszip) 3.10.1 — MIT 또는 GPLv3 중 선택, 여기서는 MIT
+
+## 배포 메모
+
+- `index.html`의 `<meta name="build" content="...">` 값을 바꿔서 올리면, 예전 버전이 캐시에 남은 브라우저도 들어올 때 새 버전을 확인하고 한 번 자동으로 새로고침함 (GitHub Pages는 10분 캐시).
