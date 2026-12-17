@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-17T14:15">
+<meta name="build" content="2026-12-17T15:20">
 <title>DESIGN.md 스튜디오</title>
-<meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle 슬라이드 / Coinbase, Al Jazeera, Cohere 스타일 웹페이지)를 고르고 내용이나 엑셀·파워포인트·CSV를 넣으면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
+<meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle 슬라이드 / Coinbase, Al Jazeera, Cohere 스타일 웹페이지)를 고르고 내용이나 엑셀·파워포인트·CSV를 넣으면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트 탭에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap">
@@ -28,8 +28,9 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .top .in{max-width:1400px;margin:0 auto;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 .top h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.05;font-weight:700}
 .top p{margin:6px 0 0;opacity:.72;font-size:14px}
-.tabs{display:flex;border:2px solid currentColor;border-radius:10px;overflow:hidden}
-.tabs button{border:0;background:none;padding:0 20px;min-height:44px;font-weight:700;color:inherit}
+.tabs{display:flex;border:2px solid currentColor;border-radius:10px;overflow-x:auto;max-width:100%}
+.tabs button{border:0;background:none;padding:0 16px;min-height:44px;font-weight:700;color:inherit;white-space:nowrap;flex:none}
+.tabs button+button{border-left:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .tabs button[aria-selected=true]{background:var(--ac);color:#fff}
 </style>
 <header class="top"><div class="in">
@@ -37,6 +38,8 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <div class="tabs" role="tablist">
     <button role="tab" id="t-ppt" data-t="ppt" aria-selected="true">보고서 PPT</button>
     <button role="tab" id="t-html" data-t="html" aria-selected="false">웹 리포트</button>
+    <button role="tab" id="t-mine" data-t="mine" aria-selected="false">내 프로젝트</button>
+    <button role="tab" id="t-gal" data-t="gal" aria-selected="false">공개 갤러리</button>
   </div>
 </div></header>
 
@@ -57,7 +60,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .cd.add .th2{display:grid;place-items:center;border:2px dashed var(--ln);color:var(--mu);font-size:26px}
 .srcl{font-size:13px;color:var(--mu);margin:10px 2px 0}.srcl a{color:var(--ink)}
 </style>
-<main class="app">
+<main class="app" id="v-app">
 <section class="box pick" aria-labelledby="h-pick">
   <h2 id="h-pick">DESIGN.md 고르기</h2>
   <div class="pk" id="cards"></div>
@@ -154,6 +157,93 @@ bar: A=10, B=20       → 막대 비교
   </details>
 </section>
 </main>
+
+<style>
+.view{max-width:1400px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.view[hidden],.app[hidden]{display:none}
+@media(min-width:980px){#v-gal{grid-template-columns:minmax(0,1fr) 500px;align-items:start}#v-gal .gp{position:sticky;top:16px}#v-mine{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}#v-mine #med{position:sticky;top:16px}}
+.inp{min-height:44px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px;font:16px/1.3 inherit;font-family:inherit}
+.frow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.frow .inp{flex:1 1 180px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gc{display:flex;flex-direction:column;text-align:left;background:var(--pa);border:1px solid var(--ln);border-radius:10px;padding:0 0 10px;overflow:hidden}
+.gc:hover{border-color:var(--ink)}.gc[aria-pressed=true]{outline:3px solid var(--ac);outline-offset:-1px}
+.sw{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;height:46px}.sw i{display:block}
+.gc b{padding:8px 10px 0;font-size:14px;line-height:1.3}
+.gc small{padding:2px 10px 0;font-size:13px;color:var(--mu)}
+.lic{display:inline-block;width:max-content;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin:6px 10px 0}
+.lic.m{background:light-dark(#e2f1e4,#1d3a22);color:light-dark(#1d5a2b,#9fd8a9)}.lic.g{background:light-dark(#fbeedd,#3d2a10);color:light-dark(#7a4a00,#f3c07a)}
+.rec{color:var(--ac)}
+.gcount{font-size:13px;color:var(--mu);margin:0 0 10px}
+.gp h2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gnote{font-size:13px;line-height:1.5;border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.pvs{display:grid;gap:10px;margin:12px 0}
+.pvs .sl{width:100%;flex:none;border-radius:4px}
+.pvs .th3{aspect-ratio:16/8}
+.empty{color:var(--mu);font-size:14px;padding:24px 4px;text-align:center}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.mc{display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:6px}
+.mc:hover{border-color:var(--ln)}.mc[aria-pressed=true]{border-color:var(--ac)}
+.mc .th2{width:100%}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
+.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+.fgrid input[type=color]{width:100%;height:44px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);padding:4px}
+.fgrid select,.fgrid input[type=number]{min-height:44px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;font-size:16px}
+#mmd{width:100%;min-height:260px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);padding:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+</style>
+<section class="view" id="v-mine" hidden aria-labelledby="h-mine">
+  <div class="box">
+    <h2 id="h-mine">내 프로젝트</h2>
+    <div class="frow">
+      <button class="btn pri" id="mnew">+ 새 디자인</button>
+      <label class="btn" for="mfile">.md 파일 가져오기</label>
+      <input type="file" id="mfile" accept=".md,.markdown,.txt" multiple hidden>
+      <button class="btn" id="mgo">공개 갤러리에서 찾기</button>
+    </div>
+    <p class="help" style="margin:0 0 12px">여기 만든 디자인은 <b>이 브라우저에만</b> 저장되고 서버로 올라가지 않음. 다른 PC에서 쓰거나 백업하려면 디자인마다 <b>.md 받기</b>로 저장해두면 됨. 만든 디자인은 보고서 PPT·웹 리포트 탭의 선택 줄에도 나타남.</p>
+    <div class="mgrid" id="mlist"></div>
+  </div>
+  <div class="box" id="med">
+    <div class="empty" id="mempty">디자인을 고르거나 새로 만들면 여기서 편집함</div>
+    <div id="mbody" hidden>
+      <div class="frow"><input class="inp" id="mname" aria-label="디자인 이름" placeholder="디자인 이름"></div>
+      <div id="mform"></div>
+      <p class="help" id="mkind"></p>
+      <details id="mmdbox"><summary>DESIGN.md 직접 편집</summary><textarea id="mmd" spellcheck="false" aria-label="DESIGN.md"></textarea></details>
+      <div class="frow" style="margin-top:12px">
+        <button class="btn pri" id="muse-ppt">보고서 PPT로 쓰기</button>
+        <button class="btn pri" id="muse-html">웹 리포트로 쓰기</button>
+        <button class="btn" id="mrender" hidden>보고서용 설정 추가</button>
+        <button class="btn" id="mdl">.md 받기</button>
+        <button class="btn" id="mdel">삭제</button>
+      </div>
+      <p class="st" id="mst" aria-live="polite"></p>
+      <div class="pvs" id="mprev"></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-gal" hidden aria-labelledby="h-gal">
+  <div class="box">
+    <div class="lab"><h2 id="h-gal">공개 갤러리</h2><small id="gcnt"></small></div>
+    <div class="frow">
+      <input class="inp" id="gq" type="search" placeholder="이름 검색 (예: ibm, 금융)" aria-label="갤러리 검색">
+      <select class="inp" id="gcat" aria-label="분류"></select>
+      <select class="inp" id="glic" aria-label="라이선스"><option value="">라이선스 전체</option><option value="m">MIT만</option><option value="g">getdesign 라이선스만</option></select>
+    </div>
+    <p class="gcount">VoltAgent/awesome-design-md에 공개된 DESIGN.md 목록. ★는 보고서·데이터용 추천. 카드를 누르면 원본 파일을 직접 불러와 미리 보여주고, 마음에 들면 <b>내 프로젝트로 가져오기</b>로 내 브라우저에 저장함.</p>
+    <div class="ggrid" id="glist"></div>
+  </div>
+  <div class="box gp" id="gp">
+    <div class="empty" id="gempty">왼쪽 목록에서 디자인을 고르면 미리보기가 나옴</div>
+    <div id="gbody" hidden>
+      <h2 id="gname"></h2>
+      <div class="frow"><button class="btn pri" id="gimp" disabled>내 프로젝트로 가져오기</button><a class="btn" id="gsite" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">원본 페이지 ↗</a></div>
+      <p class="st" id="gst" aria-live="polite"></p>
+      <div class="gnote" id="glicnote"></div>
+      <div class="pvs" id="gprev"></div>
+    </div>
+  </div>
+</section>
 
 <script>
 {
@@ -1205,6 +1295,123 @@ async function attach(files){
   if(added){undoSrc=before;$('undo').hidden=false;$('src').value=S.src;chips();update()}
   status((added?`파일 ${added}개 내용을 추가함. 형식을 다듬으려면 'AI로 형식 맞추기'를 눌러도 됨.`:'')+(fails.length?' 못 읽은 파일 — '+fails.join(' / '):''))}
 
+
+/* ---------- 내 프로젝트 · 공개 갤러리 ---------- */
+const GAL=[{"s":"anthropic","n":"Anthropic","c":"AI·LLM","l":"g","k":["#faf9f5","#141413","#141413","#cccccc"],"r":0},{"s":"character","n":"Character.AI","c":"AI·LLM","l":"g","k":["#f4f4f5","#26272b","#202024","#f8f8f8"],"r":0},{"s":"claude","n":"Claude","c":"AI·LLM","l":"m","k":["#faf9f5","#141413","#cc785c","#f5f0e8"],"r":0},{"s":"cohere","n":"Cohere","c":"AI·LLM","l":"m","k":["#ffffff","#212121","#17171c","#cccccc"],"r":1},{"s":"deepseek","n":"DeepSeek","c":"AI·LLM","l":"g","k":["#f9f8f8","#1e232c","#4176e6","#ffffff"],"r":0},{"s":"elevenlabs","n":"ElevenLabs","c":"AI·LLM","l":"m","k":["#f5f5f5","#0c0a09","#292524","#fafafa"],"r":0},{"s":"gemini","n":"Gemini","c":"AI·LLM","l":"g","k":["#faf9f9","#1f1f1f","#9dd2ff","#ffffff"],"r":0},{"s":"huggingface","n":"Hugging Face","c":"AI·LLM","l":"g","k":["#ffffff","#000000","#000000","#f9fafb"],"r":0},{"s":"jobright","n":"Jobright","c":"AI·LLM","l":"m","k":["#ffffff","#000000","#00f0a0","#f2f4f5"],"r":0},{"s":"langchain","n":"LangChain","c":"AI·LLM","l":"g","k":["#030710","#cce9ff","#e5f4ff","#cccccc"],"r":0},{"s":"midjourney","n":"Midjourney","c":"AI·LLM","l":"g","k":["#06051d","#ffffff","#f2330d","#cccccc"],"r":0},{"s":"minimax","n":"Minimax","c":"AI·LLM","l":"m","k":["#ffffff","#0a0a0a","#0a0a0a","#f7f8fa"],"r":0},{"s":"mistral.ai","n":"Mistral AI","c":"AI·LLM","l":"m","k":["#ffffff","#1f1f1f","#fa520f","#fafafa"],"r":0},{"s":"ollama","n":"Ollama","c":"AI·LLM","l":"m","k":["#ffffff","#000000","#000000","#fafafa"],"r":0},{"s":"openai","n":"OpenAI","c":"AI·LLM","l":"g","k":["#ffffff","#000000","#000000","#cccccc"],"r":0},{"s":"opencode.ai","n":"OpenCode AI","c":"AI·LLM","l":"m","k":["#fdfcfc","#201d1d","#201d1d","#f8f7f7"],"r":0},{"s":"perplexity","n":"Perplexity","c":"AI·LLM","l":"g","k":["#fbfbfb","#0b2833","#252525","#ffffff"],"r":0},{"s":"replicate","n":"Replicate","c":"AI·LLM","l":"m","k":["#f9f7f3","#202020","#ea2804","#cccccc"],"r":0},{"s":"runwayml","n":"Runway","c":"AI·LLM","l":"m","k":["#767d88","#7d848e","#000000","#030303"],"r":0},{"s":"together.ai","n":"Together AI","c":"AI·LLM","l":"m","k":["#ffffff","#000000","#000000","#cccccc"],"r":0},{"s":"v0","n":"v0","c":"AI·LLM","l":"g","k":["#fafafa","#171717","#171717","#ffffff"],"r":0},{"s":"voltagent","n":"VoltAgent","c":"AI·LLM","l":"m","k":["#101010","#f2f2f2","#00d992","#1a1a1a"],"r":0},{"s":"x.ai","n":"xAI","c":"AI·LLM","l":"m","k":["#0a0a0a","#ffffff","#ffffff","#1a1c20"],"r":0},{"s":"bitbucket","n":"Bitbucket","c":"개발 도구","l":"g","k":["#ffffff","#101214","#1868db","#f8f8f8"],"r":0},{"s":"cursor","n":"Cursor","c":"개발 도구","l":"m","k":["#f7f7f4","#26251e","#f54e00","#fafaf7"],"r":0},{"s":"expo","n":"Expo","c":"개발 도구","l":"m","k":["#ffffff","#171717","#000000","#fafafa"],"r":0},{"s":"github","n":"GitHub","c":"개발 도구","l":"g","k":["#ffffff","#000000","#08872b","#f2f5f3"],"r":0},{"s":"gitlab","n":"GitLab","c":"개발 도구","l":"g","k":["#fcfbfc","#18171d","#18171d","#f2f1f5"],"r":0},{"s":"jenkins","n":"Jenkins","c":"개발 도구","l":"g","k":["#ffffff","#000c1a","#006cf6","#f9fafb"],"r":0},{"s":"lovable","n":"Lovable","c":"개발 도구","l":"m","k":["#f7f4ed","#1c1c1c","#eceae4","#fcfbf8"],"r":0},{"s":"nuxt","n":"Nuxt","c":"개발 도구","l":"g","k":["#0a0a0a","#e5e5e5","#00dc82","#cccccc"],"r":0},{"s":"raycast","n":"Raycast","c":"개발 도구","l":"m","k":["#07080a","#f4f4f6","#ffffff","#0d0d0d"],"r":0},{"s":"replit","n":"Replit","c":"개발 도구","l":"g","k":["#faf6f1","#18191b","#ff3c00","#ffffff"],"r":0},{"s":"retool","n":"Retool","c":"개발 도구","l":"g","k":["#151515","#e9ebdf","#e9ebdf","#cccccc"],"r":0},{"s":"storybook","n":"Storybook","c":"개발 도구","l":"g","k":["#ffffff","#000000","#029cfd","#f8fafc"],"r":0},{"s":"superhuman","n":"Superhuman","c":"개발 도구","l":"m","k":["#ffffff","#292827","#1b1938","#fafaf8"],"r":0},{"s":"svelte","n":"Svelte","c":"개발 도구","l":"g","k":["#ffffff","#262626","#d43008","#cccccc"],"r":0},{"s":"tailwindcss","n":"Tailwind CSS","c":"개발 도구","l":"g","k":["#ffffff","#030712","#000000","#fafafa"],"r":0},{"s":"vercel","n":"Vercel","c":"개발 도구","l":"m","k":["#ffffff","#171717","#171717","#fafafa"],"r":0},{"s":"vite","n":"Vite","c":"개발 도구","l":"g","k":["#16171d","#ffffff","#6b1eb9","#14121a"],"r":0},{"s":"warp","n":"Warp","c":"개발 도구","l":"m","k":["#2b2622","#f7f5f0","#f7f5f0","#383330"],"r":0},{"s":"algolia","n":"Algolia","c":"데이터·백엔드","l":"g","k":["#f6f6f6","#23263b","#1e59ff","#ffffff"],"r":0},{"s":"circleci","n":"CircleCI","c":"데이터·백엔드","l":"g","k":["#f4f6f9","#161616","#00db75","#ffffff"],"r":0},{"s":"clickhouse","n":"ClickHouse","c":"데이터·백엔드","l":"m","k":["#0a0a0a","#ffffff","#faff69","#121212"],"r":1},{"s":"composio","n":"Composio","c":"데이터·백엔드","l":"m","k":["#0f0f0f","#ffffff","#0007cd","#cccccc"],"r":0},{"s":"databricks","n":"Databricks","c":"데이터·백엔드","l":"g","k":["#ffffff","#1b3139","#eb1600","#cccccc"],"r":1},{"s":"docker","n":"Docker","c":"데이터·백엔드","l":"g","k":["#fffdfa","#101010","#475bff","#f5f2ee"],"r":0},{"s":"hashicorp","n":"HashiCorp","c":"데이터·백엔드","l":"m","k":["#000000","#ffffff","#000000","#15181e"],"r":0},{"s":"mixpanel","n":"Mixpanel","c":"데이터·백엔드","l":"g","k":["#fafafa","#1f2023","#1f2023","#ffffff"],"r":1},{"s":"mongodb","n":"MongoDB","c":"데이터·백엔드","l":"m","k":["#ffffff","#001e2b","#00ed64","#f9fbfa"],"r":0},{"s":"netlify","n":"Netlify","c":"데이터·백엔드","l":"g","k":["#f7f6f4","#131619","#01d4e5","#ffffff"],"r":0},{"s":"oracle","n":"Oracle","c":"데이터·백엔드","l":"m","k":["#ffffff","#161513","#312d2a","#fbf9f8"],"r":1},{"s":"planetscale","n":"PlanetScale","c":"데이터·백엔드","l":"g","k":["#fafafa","#414141","#f35815","#ebebeb"],"r":0},{"s":"posthog","n":"PostHog","c":"데이터·백엔드","l":"m","k":["#eeefe9","#23251d","#f7a501","#e5e7e0"],"r":1},{"s":"prisma","n":"Prisma","c":"데이터·백엔드","l":"g","k":["#ffffff","#3a3b3c","#000000","#f5f5f5"],"r":0},{"s":"sanity","n":"Sanity","c":"데이터·백엔드","l":"m","k":["#0b0b0b","#212121","#353535","#797979"],"r":0},{"s":"sentry","n":"Sentry","c":"데이터·백엔드","l":"m","k":["#150f23","#1f1633","#150f23","#c2ef4e"],"r":0},{"s":"snowflake","n":"Snowflake","c":"데이터·백엔드","l":"g","k":["#ffffff","#000000","#249edc","#f6f9fa"],"r":1},{"s":"supabase","n":"Supabase","c":"데이터·백엔드","l":"m","k":["#ffffff","#171717","#3ecf8e","#fafafa"],"r":0},{"s":"arc","n":"Arc","c":"생산성·SaaS","l":"g","k":["#ffffff","#000000","#0b0b0b","#cccccc"],"r":0},{"s":"basecamp","n":"Basecamp","c":"생산성·SaaS","l":"g","k":["#f5faf6","#29353c","#2377d2","#ffffff"],"r":0},{"s":"cal","n":"Cal.com","c":"생산성·SaaS","l":"m","k":["#ffffff","#111111","#111111","#f8f9fa"],"r":0},{"s":"gamma","n":"Gamma","c":"생산성·SaaS","l":"g","k":["#ffffff","#002253","#0540ad","#cccccc"],"r":0},{"s":"gitbook","n":"GitBook","c":"생산성·SaaS","l":"g","k":["#ffffff","#1c1917","#1c1917","#fafaf9"],"r":0},{"s":"intercom","n":"Intercom","c":"생산성·SaaS","l":"m","k":["#f5f1ec","#111111","#111111","#ffffff"],"r":0},{"s":"linear.app","n":"Linear","c":"생산성·SaaS","l":"m","k":["#010102","#f7f8f8","#5e6ad2","#0f1011"],"r":0},{"s":"loom","n":"Loom","c":"생산성·SaaS","l":"g","k":["#ffffff","#292a2e","#1868db","#ffffff"],"r":0},{"s":"mintlify","n":"Mintlify","c":"생산성·SaaS","l":"m","k":["#ffffff","#0a0a0a","#0a0a0a","#f7f7f7"],"r":0},{"s":"monday","n":"monday.com","c":"생산성·SaaS","l":"g","k":["#ffffff","#323338","#6161ff","#ffffff"],"r":0},{"s":"notion","n":"Notion","c":"생산성·SaaS","l":"m","k":["#ffffff","#1a1a1a","#5645d4","#f6f5f4"],"r":0},{"s":"resend","n":"Resend","c":"생산성·SaaS","l":"m","k":["#000000","#fcfdff","#fcfdff","#cccccc"],"r":0},{"s":"sap","n":"SAP","c":"생산성·SaaS","l":"m","k":["#ffffff","#000000","#0057d2","#cccccc"],"r":1},{"s":"todoist","n":"Todoist","c":"생산성·SaaS","l":"g","k":["#fefdfc","#25221e","#e34432","#ffffff"],"r":0},{"s":"zapier","n":"Zapier","c":"생산성·SaaS","l":"m","k":["#fffefb","#201515","#ff4f00","#f8f4f0"],"r":0},{"s":"airtable","n":"Airtable","c":"디자인 도구","l":"m","k":["#ffffff","#181d26","#181d26","#f8fafc"],"r":1},{"s":"clay","n":"Clay","c":"디자인 도구","l":"m","k":["#fffaf0","#0a0a0a","#0a0a0a","#faf5e8"],"r":0},{"s":"dribbble","n":"Dribbble","c":"디자인 도구","l":"g","k":["#ffffff","#0d0c22","#0d0c22","#f3f3f6"],"r":0},{"s":"figma","n":"Figma","c":"디자인 도구","l":"m","k":["#ffffff","#000000","#000000","#f7f7f5"],"r":0},{"s":"framer","n":"Framer","c":"디자인 도구","l":"m","k":["#090909","#ffffff","#ffffff","#141414"],"r":0},{"s":"miro","n":"Miro","c":"디자인 도구","l":"m","k":["#ffffff","#1c1c1e","#1c1c1e","#f7f8fa"],"r":0},{"s":"sketch","n":"Sketch","c":"디자인 도구","l":"g","k":["#f5f5f5","#212123","#151515","#ffffff"],"r":0},{"s":"webflow","n":"Webflow","c":"디자인 도구","l":"m","k":["#ffffff","#080808","#080808","#cccccc"],"r":0},{"s":"binance","n":"Binance","c":"금융·핀테크","l":"m","k":["#fcd535","#181a20","#fcd535","#181a20"],"r":0},{"s":"chase","n":"Chase","c":"금융·핀테크","l":"g","k":["#ffffff","#101820","#0060f0","#ffffff"],"r":0},{"s":"coinbase","n":"Coinbase","c":"금융·핀테크","l":"m","k":["#ffffff","#0a0b0d","#0052ff","#f7f7f7"],"r":1},{"s":"kraken","n":"Kraken","c":"금융·핀테크","l":"m","k":["#7132f5","#5741d8","#5b1ecf","#101114"],"r":0},{"s":"mastercard","n":"Mastercard","c":"금융·핀테크","l":"m","k":["#f3f0ee","#141413","#eb001b","#f79e1b"],"r":0},{"s":"mercury","n":"Mercury","c":"금융·핀테크","l":"m","k":["#fbfcfd","#28253b","#5266eb","#ffffff"],"r":0},{"s":"nerdwallet","n":"NerdWallet","c":"금융·핀테크","l":"m","k":["#ffffff","#000000","#008254","#f7f7f7"],"r":0},{"s":"paypal","n":"PayPal","c":"금융·핀테크","l":"g","k":["#ffffff","#000000","#000000","#f0f2f9"],"r":0},{"s":"ramp","n":"Ramp","c":"금융·핀테크","l":"g","k":["#ffffff","#0c0a08","#e4f222","#f4f2f0"],"r":1},{"s":"revolut","n":"Revolut","c":"금융·핀테크","l":"m","k":["#494fdf","#191c1f","#494fdf","#f4f4f4"],"r":0},{"s":"squareup","n":"Square","c":"금융·핀테크","l":"g","k":["#ffffff","#1a1a1a","#006aff","#cccccc"],"r":0},{"s":"stripe","n":"Stripe","c":"금융·핀테크","l":"m","k":["#ffffff","#0d253d","#533afd","#f6f9fc"],"r":1},{"s":"wise","n":"Wise","c":"금융·핀테크","l":"m","k":["#ffffff","#0e0f0c","#9fe870","#e8ebe6"],"r":0},{"s":"airbnb","n":"Airbnb","c":"커머스","l":"m","k":["#ffffff","#222222","#ff385c","#f7f7f7"],"r":0},{"s":"meta","n":"Meta","c":"커머스","l":"m","k":["#ffffff","#1c1e21","#0064e0","#f1f4f7"],"r":0},{"s":"mydealz","n":"mydealz","c":"커머스","l":"m","k":["#f3f5f7","#000000","#30a83c","#ffffff"],"r":0},{"s":"nike","n":"Nike","c":"커머스","l":"m","k":["#ffffff","#111111","#111111","#cccccc"],"r":0},{"s":"ysl","n":"Saint Laurent","c":"커머스","l":"g","k":["#ffffff","#000000","#000000","#cccccc"],"r":0},{"s":"shopify","n":"Shopify","c":"커머스","l":"m","k":["#000000","#000000","#000000","#fbfbf5"],"r":0},{"s":"starbucks","n":"Starbucks","c":"커머스","l":"m","k":["#f2f0eb","#edebe9","#006241","#cba258"],"r":0},{"s":"1win","n":"1win","c":"미디어","l":"m","k":["#141415","#f0f2f5","#00b24b","#2e3035"],"r":0},{"s":"aljazeera","n":"Al Jazeera","c":"미디어","l":"m","k":["#ffffff","#000000","#fa9000","#cccccc"],"r":1},{"s":"apple","n":"Apple","c":"미디어","l":"m","k":["#ffffff","#1d1d1f","#0066cc","#cccccc"],"r":0},{"s":"dji","n":"DJI","c":"미디어","l":"m","k":["#ffffff","#262626","#0070d5","#f7f9fa"],"r":0},{"s":"ghost","n":"Ghost","c":"미디어","l":"g","k":["#ffffff","#000000","#15171a","#f1f5f9"],"r":0},{"s":"hp","n":"HP","c":"미디어","l":"m","k":["#ffffff","#1a1a1a","#024ad8","#cccccc"],"r":0},{"s":"ibm","n":"IBM","c":"미디어","l":"m","k":["#ffffff","#161616","#0f62fe","#f4f4f4"],"r":1},{"s":"nvidia","n":"NVIDIA","c":"미디어","l":"m","k":["#ffffff","#000000","#76b900","#f7f7f7"],"r":1},{"s":"oura","n":"Oura","c":"미디어","l":"m","k":["#f7f1e8","#1c1b1a","#2a72de","#ffffff"],"r":0},{"s":"pinterest","n":"Pinterest","c":"미디어","l":"m","k":["#ffffff","#000000","#e60023","#fbfbf9"],"r":0},{"s":"playstation","n":"PlayStation","c":"미디어","l":"m","k":["#0070d1","#000000","#0070d1","#f3f3f3"],"r":0},{"s":"spacex","n":"SpaceX","c":"미디어","l":"m","k":["#000000","#000000","#000000","#0a0a0a"],"r":0},{"s":"spotify","n":"Spotify","c":"미디어","l":"m","k":["#121212","#181818","#1f1f1f","#1ed760"],"r":0},{"s":"suno","n":"Suno","c":"미디어","l":"g","k":["#101012","#f7f4ef","#f7f4ef","#252529"],"r":0},{"s":"theverge","n":"The Verge","c":"미디어","l":"m","k":["#131313","#3cffd0","#5200ff","#ffffff"],"r":0},{"s":"threads","n":"Threads","c":"미디어","l":"g","k":["#ffffff","#000000","#000000","#f5f5f5"],"r":0},{"s":"uber","n":"Uber","c":"미디어","l":"m","k":["#ffffff","#000000","#000000","#efefef"],"r":0},{"s":"vodafone","n":"Vodafone","c":"미디어","l":"m","k":["#ffffff","#25282b","#e60000","#f2f2f2"],"r":0},{"s":"wired","n":"WIRED","c":"미디어","l":"m","k":["#ffffff","#000000","#000000","#f5f5f5"],"r":0},{"s":"deloitte","n":"Deloitte","c":"엔터프라이즈·컨설팅","l":"g","k":["#ffffff","#000000","#007cb0","#cccccc"],"r":1},{"s":"mckinsey","n":"McKinsey","c":"엔터프라이즈·컨설팅","l":"g","k":["#ffffff","#000000","#2251ff","#ffffff"],"r":1},{"s":"palantir","n":"Palantir","c":"엔터프라이즈·컨설팅","l":"g","k":["#ffffff","#1e2124","#1e2124","#f7f7f7"],"r":1},{"s":"bmw","n":"BMW","c":"자동차","l":"m","k":["#ffffff","#262626","#1c69d4","#f7f7f7"],"r":0},{"s":"bmw-m","n":"BMW M","c":"자동차","l":"m","k":["#000000","#ffffff","#ffffff","#0d0d0d"],"r":0},{"s":"bugatti","n":"Bugatti","c":"자동차","l":"m","k":["#000000","#ffffff","#ffffff","#0d0d0d"],"r":0},{"s":"ferrari","n":"Ferrari","c":"자동차","l":"m","k":["#181818","#ffffff","#da291c","#cccccc"],"r":0},{"s":"lamborghini","n":"Lamborghini","c":"자동차","l":"m","k":["#000000","#ffc000","#ffffff","#917300"],"r":0},{"s":"renault","n":"Renault","c":"자동차","l":"m","k":["#ffffff","#000000","#ffed00","#f7f7f7"],"r":0},{"s":"tesla","n":"Tesla","c":"자동차","l":"m","k":["#3e6ae1","#ffffff","#f4f4f4","#171a20"],"r":0},{"s":"dell-1996","n":"Dell (1996)","c":"레트로","l":"m","k":["#ffffff","#000000","#e91d2a","#ffffff"],"r":0},{"s":"nintendo-2001","n":"Nintendo.com (2001)","c":"레트로","l":"m","k":["#7a8aba","#21242e","#e60012","#ffffff"],"r":0}];
+const RAW=s=>`https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/${s}/DESIGN.md`;
+const SITE=s=>`https://getdesign.md/${s}/design-md`;
+const LICTXT={m:'<b>MIT 라이선스</b> — 자유롭게 쓰고 고치고 공유할 수 있음. 해당 회사와 무관한 비공식 분석 자료임.',g:'<b>getdesign.md 라이선스</b> — 개인·사내 프로젝트에서 쓰고 고치는 건 가능함. 파일 자체를 다시 배포하거나 공개 저장소에 올리면 안 되고, 다른 사람에게 줄 때는 파일 안의 analyzedBy·source·license 줄을 지우면 안 됨. 해당 회사와 무관한 비공식 분석 자료임.'};
+let PJ=[];const GCACHE={};let gsel='',msel='',ptm=0;
+function loadPJ(){try{PJ=JSON.parse(localStorage.getItem('dmstudio.projects')||'[]');if(!Array.isArray(PJ))PJ=[]}catch(e){PJ=[]}}
+function savePJ(){try{localStorage.setItem('dmstudio.projects',JSON.stringify(PJ))}catch(e){$('mst').textContent='브라우저 저장 공간에 저장하지 못했음. .md 받기로 백업해두는 게 좋음'}}
+const pj=id=>PJ.find(p=>p.id===id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const KFONTS=['Noto Sans KR','IBM Plex Sans KR','Nanum Gothic','Gothic A1','Noto Serif KR','Nanum Myeongjo','Gowun Batang','Gowun Dodum'];
+const FDEF={bg:'#ffffff',ink:'#1a1a1a',pr:'#0f62fe',ac:'#0f62fe',sf:'#f4f4f4',hf:'IBM Plex Sans KR',hw:'600',bf:'IBM Plex Sans KR',r:'0',hero:'flat',label:'number'};
+function formMd(name,f){
+  const mu=mix(f.ink,f.bg,.42),bd=mix(f.ink,f.bg,.85);
+  return `---
+version: alpha
+name: ${name.replace(/[\r\n]/g,' ')}
+colors:
+  canvas: "${f.bg}"
+  surface: "${f.sf}"
+  ink: "${f.ink}"
+  muted: "${mu}"
+  hairline: "${bd}"
+  primary: "${f.pr}"
+  accent: "${f.ac}"
+typography:
+  display:
+    fontFamily: ${f.hf}
+    fontWeight: ${f.hw}
+  body:
+    fontFamily: ${f.bf}
+    fontWeight: 400
+rounded:
+  md: ${f.r}px
+render:
+  density: compact
+  layout: left
+  label: ${f.label}
+  label-case: sentence
+  accent: accent
+  kpi: ink
+  bar: primary
+  table-head: surface
+  section-alt: surface
+  hero: ${f.hero}
+  hero-color: primary
+  korean-heading: ${f.hf}
+  korean-body: ${f.bf}
+---
+
+# ${name}
+내 프로젝트에서 만든 디자인.
+`}
+const RENDER_ADD=`render:
+  density: compact
+  layout: left
+  label: section
+  label-case: sentence
+  hero: flat
+  hero-color: primary
+  table-head: surface
+  section-alt: surface
+  kpi: ink
+  bar: primary`;
+const hasRender=md=>{const fm=(md.match(/^\s*---\s*\n([\s\S]*?)\n---/)||[])[1];return !!fm&&/^render:/m.test(fm)};
+function addRender(md){const m=md.match(/^(\s*---\s*\n[\s\S]*?)\n---/);if(m)return md.replace(m[0],m[1]+'\n'+RENDER_ADD+'\n---');return `---\n${RENDER_ADD}\n---\n\n`+md}
+function newProject(){const name='내 디자인 '+(PJ.length+1);const p={id:uid(),name,kind:'form',form:{...FDEF},md:formMd(name,FDEF),t:Date.now()};PJ.unshift(p);savePJ();openProject(p.id);renderMine();return p}
+function addProject(name,md,src){const p={id:uid(),name:name.slice(0,60),kind:'md',md,src,t:Date.now()};PJ.unshift(p);savePJ();return p}
+
+const thumbCover=(T,name)=>`<span class="th2" style="${vars(T)}">${coverHTML({title:name,kicker:'',sub:'',secs:[]},T)}</span>`;
+function previewHTML(T){const d=parseContent(SAMPLE);const one={...d,secs:d.secs.slice(0,1)};
+  return `<div style="${vars(T)}">${coverHTML(d,T)}</div><div style="${vars(T)}">${slidesHTML(one,T).replace(/^[\s\S]*?<\/section>/,'')}</div><span class="th3" style="${vars(T)}"><span class="mini">${pageHTML({...d,secs:d.secs.slice(0,2)},T).replace('<header','<header aria-hidden="true"')}</span></span>`}
+function showPreview(el,T){loadFonts(T);el.innerHTML=previewHTML(T);requestAnimationFrame(()=>{scaleMinis();fit(el)})}
+
+function renderMine(){
+  $('mlist').innerHTML=PJ.length?PJ.map(p=>{const T=tokens(p.md);loadFonts(T);const src=p.src?`갤러리: ${esc(p.src.n)} · ${p.src.l==='g'?'getdesign 라이선스':'MIT'}`:p.kind==='form'?'직접 만듦':'파일·편집';
+    return `<button class="mc" data-id="${p.id}" aria-pressed="${p.id===msel}">${thumbCover(T,p.name)}<span class="cn">${esc(p.name)}</span><span class="cx">${src}</span></button>`}).join(''):'<p class="empty">아직 디자인이 없음. 새로 만들거나 공개 갤러리에서 가져오면 됨</p>'}
+function formHTML(f){const col=(k,l)=>`<label>${l}<input type="color" data-f="${k}" value="${f[k]}"></label>`;const sel=(k,l,opts)=>`<label>${l}<select data-f="${k}">${opts.map(([v,t])=>`<option value="${esc(v)}"${String(f[k])===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+  return `<div class="fgrid">${col('bg','바탕')}${col('ink','글자')}${col('pr','주 색')}${col('ac','포인트')}${col('sf','면·표 머리')}${sel('hf','제목 서체',KFONTS.map(x=>[x,x]))}${sel('hw','제목 굵기',[['300','가늘게 300'],['400','보통 400'],['600','굵게 600'],['700','더 굵게 700']])}${sel('bf','본문 서체',KFONTS.map(x=>[x,x]))}${sel('r','모서리',[['0','직각'],['4','4px'],['8','8px'],['12','12px'],['20','20px']])}${sel('hero','표지',[['flat','바탕색'],['band','주 색 띠']])}${sel('label','섹션 라벨',[['number','01 · 번호'],['section','라벨만'],['none','없음']])}</div>`}
+function openProject(id){const p=pj(id);msel=p?id:'';$('mempty').hidden=!!p;$('mbody').hidden=!p;
+  document.querySelectorAll('.mc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===msel));
+  if(!p)return;$('mname').value=p.name;$('mmd').value=p.md;
+  $('mform').innerHTML=p.kind==='form'?formHTML(p.form):'';
+  $('mkind').innerHTML=p.kind==='form'?'위 칸을 바꾸면 DESIGN.md가 다시 만들어짐. 직접 편집하면 이 입력 칸은 사라지고 직접 편집한 내용이 유지됨.':p.src?`${esc(p.src.n)}에서 가져온 원본 그대로임. ${p.src.l==='g'?'getdesign.md 라이선스라 개인·사내용으로만 쓰고 공개 재배포는 하면 안 됨.':'MIT 라이선스.'}`:'직접 넣은 DESIGN.md임.';
+  $('mmdbox').open=p.kind!=='form';$('mrender').hidden=hasRender(p.md);$('mst').textContent='';
+  showPreview($('mprev'),tokens(p.md))}
+function touchProject(p){p.t=Date.now();clearTimeout(ptm);ptm=setTimeout(()=>{savePJ();renderMine();showPreview($('mprev'),tokens(p.md));$('mrender').hidden=hasRender(p.md);
+  if(S.sel.ppt==='my:'+p.id)S.md.ppt=p.md;if(S.sel.html==='my:'+p.id)S.md.html=p.md},250)}
+function useProject(id,tab){const p=pj(id);if(!p)return;S.sel[tab]='my:'+id;S.md[tab]=p.md;setTab(tab)}
+
+function renderGal(){
+  const q=$('gq').value.trim().toLowerCase(),c=$('gcat').value,l=$('glic').value;
+  const list=GAL.filter(g=>(!q||g.n.toLowerCase().includes(q)||g.s.includes(q)||g.c.includes(q))&&(!c||(c==='★'?g.r:g.c===c))&&(!l||g.l===l)).sort((a,b)=>b.r-a.r||a.n.localeCompare(b.n));
+  $('gcnt').textContent=`${list.length} / ${GAL.length}개`;
+  $('glist').innerHTML=list.map(g=>`<button class="gc" data-s="${g.s}" aria-pressed="${g.s===gsel}"><span class="sw">${g.k.map(x=>`<i style="background:${x}"></i>`).join('')}</span><b>${g.r?'<span class="rec">★</span> ':''}${esc(g.n)}</b><small>${esc(g.c)}</small><span class="lic ${g.l}">${g.l==='m'?'MIT':'getdesign'}</span></button>`).join('')||'<p class="empty">찾는 디자인이 없음</p>'}
+async function openGal(slug){const g=GAL.find(x=>x.s===slug);if(!g)return;gsel=slug;
+  document.querySelectorAll('.gc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===slug));
+  $('gempty').hidden=true;$('gbody').hidden=false;$('gname').innerHTML=`${esc(g.n)} <span class="lic ${g.l}">${g.l==='m'?'MIT':'getdesign'}</span>`;
+  $('gsite').href=SITE(slug);$('glicnote').innerHTML=LICTXT[g.l];$('gprev').innerHTML='';$('gimp').disabled=true;
+  if(matchMedia('(max-width:979px)').matches)$('gp').scrollIntoView({block:'start',behavior:'smooth'});
+  if(GCACHE[slug]){done(GCACHE[slug]);return}
+  $('gst').textContent='원본 파일 불러오는 중…';
+  try{const r=await fetch(RAW(slug));if(!r.ok)throw new Error('HTTP '+r.status);const md=await r.text();GCACHE[slug]=md;if(gsel===slug)done(md)}
+  catch(e){if(gsel!==slug)return;$('gst').innerHTML=`원본 파일을 불러오지 못했음 (${esc(e.message||e)}). 회사망이나 Claude 안에서는 GitHub 접속이 막힐 수 있음. <a href="${SITE(slug)}" target="_blank" rel="noopener">원본 페이지</a>에서 DESIGN.md를 받은 뒤 <b>내 프로젝트 → .md 파일 가져오기</b>로 넣으면 됨.`}
+  function done(md){$('gst').textContent=`원본 그대로 렌더링한 모습임. 가져온 뒤 내 프로젝트에서 '보고서용 설정 추가'를 누르면 표 머리·섹션 띠·라벨이 보고서형으로 바뀜.`;$('gimp').disabled=false;showPreview($('gprev'),tokens(md))}}
+
+function setView(v){
+  if(v==='ppt'||v==='html'){setTab(v);return}
+  S.view=v;$('v-app').hidden=true;$('v-mine').hidden=v!=='mine';$('v-gal').hidden=v!=='gal';
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  if(v==='mine'){renderMine();openProject(msel||PJ[0]?.id||'')}
+  if(v==='gal'){if(!$('gcat').options.length){const cats=[...new Set(GAL.map(g=>g.c))];$('gcat').innerHTML=`<option value="">분류 전체</option><option value="★">★ 보고서·데이터 추천</option>`+cats.map(c=>`<option>${esc(c)}</option>`).join('')}renderGal()}
+  requestAnimationFrame(scaleMinis)}
+
 /* ---------- UI ---------- */
 function scaleMinis(){document.querySelectorAll('.th3').forEach(t=>{const m=t.firstElementChild;if(m)m.style.transform=`scale(${t.clientWidth/1100})`})}
 function renderCards(){
@@ -1213,9 +1420,14 @@ function renderCards(){
   $('cards').innerHTML=P[tab].map(p=>{const T=tokens(p.md);loadFonts(T);const d={title:p.name,kicker:'',sub:'',secs:[]};
     const th=tab==='ppt'?`<span class="th2" style="${vars(T)}">${coverHTML({...d,sub:''},T)}</span>`:`<span class="th3" style="${vars(T)}"><span class="mini">${pageHTML({...d,sub:'DESIGN.md 미리보기',secs:[]},T).replace('<header','<header aria-hidden="true"')}</span></span>`;
     return `<button class="cd" data-id="${p.id}" aria-pressed="${S.sel[tab]===p.id}">${th}<span class="cn">${esc(p.name)}</span><span class="cs">${esc(p.src)}</span><span class="cx">${esc(p.desc)}</span></button>`}).join('')+
-  `<button class="cd add" data-id="custom" aria-pressed="${S.sel[tab]==='custom'}"><span class="th2">+</span><span class="cn">내 DESIGN.md</span><span class="cx">다른 곳의 DESIGN.md를 붙여넣어 적용</span></button>`;
+  PJ.map(p=>{const T=tokens(p.md);loadFonts(T);const id='my:'+p.id;const d={title:p.name,kicker:'',sub:'',secs:[]};
+    const th=tab==='ppt'?`<span class="th2" style="${vars(T)}">${coverHTML(d,T)}</span>`:`<span class="th3" style="${vars(T)}"><span class="mini">${pageHTML({...d,sub:'DESIGN.md 미리보기'},T).replace('<header','<header aria-hidden="true"')}</span></span>`;
+    return `<button class="cd" data-id="${id}" aria-pressed="${S.sel[tab]===id}">${th}<span class="cn">${esc(p.name)}</span><span class="cs">내 프로젝트</span><span class="cx">${p.src?esc(p.src.n)+'에서 가져옴':'직접 만듦'}</span></button>`}).join('')+
+  `<button class="cd add" data-id="new"><span class="th2">+</span><span class="cn">새 디자인</span><span class="cx">내 프로젝트에서 색·서체를 골라 만들기</span></button>`+
+  `<button class="cd add" data-id="gal"><span class="th2">★</span><span class="cn">갤러리에서 찾기</span><span class="cx">공개 DESIGN.md ${GAL.length}개 중 골라 가져오기</span></button>`;
   requestAnimationFrame(scaleMinis);srcLine()}
-function srcLine(){const p=preset(S.tab,S.sel[S.tab]);const el=$('srcl');
+function srcLine(){const sel=S.sel[S.tab],p=preset(S.tab,sel);const el=$('srcl');
+  if(String(sel).startsWith('my:')){const q=pj(sel.slice(3));el.innerHTML=q?`내 프로젝트: <b>${esc(q.name)}</b>${q.src?` · 출처 ${esc(q.src.n)} — <a href="${SITE(q.src.s)}" target="_blank" rel="noopener">원본 페이지 ↗</a> · ${q.src.l==='g'?'getdesign 라이선스(개인·사내용)':'MIT'}`:''}`:'';return}
   if(!p){el.textContent='직접 붙여넣은 DESIGN.md 적용 중';return}
   el.innerHTML=`출처: ${esc(p.src)} — <a href="${p.url}" target="_blank" rel="noopener">원본 보기 ↗</a> · 원본에서 색·서체·규칙만 옮겨 요약했고, 전용 서체는 공개 서체로 대체함`}
 
@@ -1239,18 +1451,23 @@ function update(){
 const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,220)};
 
 function setTab(t){
-  if(t!=='ppt'&&t!=='html')return;S.tab=t;
+  if(t!=='ppt'&&t!=='html')return;S.tab=t;S.view=t;$('v-app').hidden=false;$('v-mine').hidden=true;$('v-gal').hidden=true;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
   document.querySelectorAll('.pptonly').forEach(e=>e.style.display=t==='ppt'?(e.tagName==='SPAN'?'contents':''):'none');
   if(t==='ppt'&&!DL&&!STANDALONE)$('dlp').style.display='none';
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
-  if(!S.md[t])S.md[t]=(preset(t,S.sel[t])||P[t][0]).md;
+  if(String(S.sel[t]).startsWith('my:')){const q=pj(S.sel[t].slice(3));if(q)S.md[t]=q.md;else{S.sel[t]=P[t][0].id;S.md[t]=P[t][0].md}}
+  if(!S.md[t]||(!preset(t,S.sel[t])&&!String(S.sel[t]).startsWith('my:')&&S.sel[t]!=='custom')){S.sel[t]=(preset(t,S.sel[t])||P[t][0]).id;S.md[t]=preset(t,S.sel[t]).md}
   $('md').value=S.md[t];
   renderCards();update()}
 
 function pick(id){
-  const t=S.tab;S.sel[t]=id;
+  const t=S.tab;
+  if(id==='new'){setView('mine');newProject();return}
+  if(id==='gal'){setView('gal');return}
+  S.sel[t]=id;
   if(id==='custom'){S.md[t]=TPL;$('mdbox').open=true;setTimeout(()=>{$('md').focus();$('md').select()},50)}
+  else if(id.startsWith('my:'))S.md[t]=(pj(id.slice(3))||{}).md||P[t][0].md;
   else S.md[t]=preset(t,id).md;
   $('md').value=S.md[t];
   document.querySelectorAll('.cd').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
@@ -1261,20 +1478,35 @@ function start(data){
   const m={...st,...(data||{})};
   S={...S,...m,sel:{...S.sel,...(m.sel||{})},md:{...S.md,...(m.md||{})}};
   if(!S.src&&S.sample!==false){S.src=SAMPLE;S.sample=true}
-  $('src').value=S.src;
+  $('src').value=S.src;loadPJ();
   const h=location.hash.slice(1);
-  setTab(h==='ppt'||h==='html'?h:S.tab);
+  if(h==='mine'||h==='gal'){setTab(S.tab);setView(h)}else setTab(h==='ppt'||h==='html'?h:S.tab);
   window.claude?.hot?.snapshot?.(()=>S);
   document.fonts?.ready.then(()=>{if(S.tab==='ppt')fit($('stage'))});
   document.fonts?.addEventListener?.('loadingdone',()=>{if(S.tab==='ppt')fit($('stage'))})}
 
 /* events */
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='ppt'||h==='html')setTab(h)});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.t)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['ppt','html','mine','gal'].includes(h))setView(h)});
+$('glist').addEventListener('click',e=>{const b=e.target.closest('.gc');if(b)openGal(b.dataset.s)});
+['gq','gcat','glic'].forEach(i=>$(i).addEventListener('input',renderGal));
+$('gimp').onclick=()=>{const g=GAL.find(x=>x.s===gsel),md=GCACHE[gsel];if(!g||!md)return;const p=addProject(g.n,md,{s:g.s,n:g.n,l:g.l});msel=p.id;setView('mine');$('mst').textContent=`${g.n}을(를) 내 프로젝트에 가져왔음. 아래 버튼으로 바로 써보면 됨`};
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('.mc');if(b)openProject(b.dataset.id)});
+$('mnew').onclick=()=>newProject();
+$('mgo').onclick=()=>setView('gal');
+$('mfile').addEventListener('change',async e=>{const fs=[...e.target.files];let last=null;for(const f of fs){try{const t=decode(await f.arrayBuffer());if(!t.trim())continue;const nm=(t.match(/^name:\s*["']?(.+?)["']?\s*$/m)||[])[1]||f.name.replace(/\.[^.]+$/,'');last=addProject(nm,t,null)}catch(err){}}e.target.value='';if(last){msel=last.id;renderMine();openProject(last.id);$('mst').textContent=`파일 ${fs.length}개를 가져왔음`}});
+$('mname').addEventListener('input',e=>{const p=pj(msel);if(!p)return;p.name=e.target.value.slice(0,60)||'이름 없음';if(p.kind==='form'){p.md=formMd(p.name,p.form);$('mmd').value=p.md}touchProject(p)});
+$('mform').addEventListener('input',e=>{const k=e.target.dataset.f,p=pj(msel);if(!k||!p||p.kind!=='form')return;p.form[k]=e.target.value;p.md=formMd(p.name,p.form);$('mmd').value=p.md;touchProject(p)});
+$('mmd').addEventListener('input',e=>{const p=pj(msel);if(!p)return;p.md=e.target.value;if(p.kind==='form'){p.kind='md';$('mform').innerHTML='';$('mkind').textContent='직접 편집한 DESIGN.md임.'}touchProject(p)});
+$('muse-ppt').onclick=()=>useProject(msel,'ppt');$('muse-html').onclick=()=>useProject(msel,'html');
+$('mrender').onclick=()=>{const p=pj(msel);if(!p)return;p.md=addRender(p.md);$('mmd').value=p.md;$('mmdbox').open=true;touchProject(p);$('mst').textContent='보고서용 render 블록을 넣었음. 표지를 색 띠로 하려면 hero: band, 라벨 번호는 label: number로 바꾸면 됨'};
+$('mdl').onclick=async()=>{const p=pj(msel);if(!p)return;const fn=(p.name.replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'design')+'.md';try{await saveFile(fn,new Blob([p.md],{type:'text/markdown'}));$('mst').textContent='저장 요청 보냄'}catch(err){$('mst').textContent='저장 안 됨: '+(err.message||err.code||err)}};
+$('mdel').onclick=()=>{const p=pj(msel);if(!p)return;const b=$('mdel');if(b.dataset.c!==p.id){b.dataset.c=p.id;b.textContent='한 번 더 누르면 삭제';setTimeout(()=>{b.dataset.c='';b.textContent='삭제'},3000);return}
+  PJ=PJ.filter(x=>x!==p);savePJ();b.dataset.c='';b.textContent='삭제';['ppt','html'].forEach(t=>{if(S.sel[t]==='my:'+p.id){S.sel[t]=P[t][0].id;S.md[t]=P[t][0].md}});msel='';renderMine();openProject(PJ[0]?.id||'')};
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.cd');if(b)pick(b.dataset.id)});
-$('md').addEventListener('input',e=>{S.md[S.tab]=e.target.value;later()});
+$('md').addEventListener('input',e=>{S.md[S.tab]=e.target.value;const sel=S.sel[S.tab];if(String(sel).startsWith('my:')){const p=pj(sel.slice(3));if(p){p.md=e.target.value;p.kind='md';p.t=Date.now();savePJ()}}later()});
 $('src').addEventListener('input',e=>{S.src=e.target.value;S.sample=false;later()});
-$('mdr').onclick=()=>{const t=S.tab;S.md[t]=S.sel[t]==='custom'?TPL:preset(t,S.sel[t]).md;$('md').value=S.md[t];update()};
+$('mdr').onclick=()=>{const t=S.tab,sel=S.sel[t];S.md[t]=sel==='custom'?TPL:sel.startsWith('my:')?((pj(sel.slice(3))||{}).md||P[t][0].md):preset(t,sel).md;$('md').value=S.md[t];update()};
 $('ex').onclick=()=>{undoSrc=S.src;S.src=SAMPLE;S.sample=true;$('src').value=S.src;$('undo').hidden=false;update()};
 $('clr').onclick=()=>{undoSrc=S.src;S.src='';S.sample=false;$('src').value='';$('undo').hidden=false;update();$('src').focus()};
 $('undo').onclick=()=>{if(undoSrc==null)return;S.src=undoSrc;undoSrc=null;$('src').value=S.src;$('undo').hidden=true;update()};
