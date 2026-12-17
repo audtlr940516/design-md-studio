@@ -41,12 +41,12 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .app{max-width:1400px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"pick" "prev" "edit"}
-@media(min-width:980px){.app{grid-template-columns:410px minmax(0,1fr);grid-template-areas:"pick prev" "edit prev";align-items:start}.prev{position:sticky;top:16px}}
+@media(min-width:980px){.app{grid-template-columns:400px minmax(0,1fr);grid-template-areas:"pick pick" "edit prev";align-items:start}.prev{position:sticky;top:16px}}
 .box{background:var(--pa);border:1px solid var(--ln);border-radius:12px;padding:16px}
 .box>h2,.lab h2{margin:0 0 12px;font-size:17px;line-height:1.3}
 .pick{grid-area:pick}.edit{grid-area:edit}.prev{grid-area:prev}
-.cards{display:grid;grid-auto-flow:column;grid-auto-columns:176px;gap:10px;overflow-x:auto;padding:2px 2px 8px}
-@media(min-width:980px){.cards{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;overflow:visible}}
+.pk{display:grid;grid-auto-flow:column;grid-auto-columns:176px;gap:10px;overflow-x:auto;padding:2px 2px 8px}
+@media(min-width:980px){.pk{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}.pk .cd{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:2px;align-items:start}.pk .cd>.th2,.pk .cd>.th3{grid-row:1/4}.pk .cn{margin-top:0}}
 .cd{display:flex;flex-direction:column;gap:5px;text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:6px}
 .cd:hover{border-color:var(--ln)}.cd[aria-pressed=true]{border-color:var(--ac)}
 .th2,.th3{display:block;border-radius:6px;overflow:hidden;aspect-ratio:16/9;position:relative;border:1px solid var(--ln)}
@@ -59,7 +59,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <main class="app">
 <section class="box pick" aria-labelledby="h-pick">
   <h2 id="h-pick">DESIGN.md 고르기</h2>
-  <div class="cards" id="cards"></div>
+  <div class="pk" id="cards"></div>
   <p class="srcl" id="srcl"></p>
 </section>
 
