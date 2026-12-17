@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-17T16:10">
+<meta name="build" content="2026-12-17T19:40">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle 슬라이드 / Coinbase, Al Jazeera, Cohere 스타일 웹페이지)를 고르고 내용이나 엑셀·파워포인트·CSV를 넣으면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .top h1 a{color:inherit;text-decoration:none}
 </style>
 <header class="top"><div class="in">
-  <div><h1><a href="#home" data-go="home">DESIGN.md 스튜디오</a></h1><p>엔터프라이즈 DESIGN.md를 고르고 데이터를 넣으면 그 규칙대로 보고서 슬라이드·웹 리포트를 만들어줌</p></div>
+  <h1><a href="#home" data-go="home">DESIGN.md 스튜디오</a></h1>
   <nav class="tabs" aria-label="메뉴">
     <a href="#home" data-go="home">처음</a>
     <a href="#mine" data-go="mine">내 프로젝트</a>
@@ -44,21 +44,15 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </div></header>
 
 <style>
-#v-home{max-width:1120px;gap:18px;padding-top:28px}
+#v-home{max-width:1040px;gap:20px;padding-top:clamp(24px,5vw,56px)}
 .hm-h{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.2}
-.hm-p{margin:6px 0 0;color:var(--mu)}
-.hm-modes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
-.hm-mode{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--pa);border:2px solid var(--ln);border-radius:14px;padding:16px}
+.hm-modes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.hm-mode{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;background:var(--pa);border:2px solid var(--ln);border-radius:14px;padding:16px}
 .hm-mode:hover{border-color:var(--ac)}
 .hm-mode .th2,.hm-mode .th3{width:100%}
-.hm-mode h3{margin:4px 0 0;font-size:22px;line-height:1.25}
-.hm-mode p{margin:0;color:var(--mu);font-size:15px}
-.hm-chips{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.hm-chips li{font-size:13px;border:1px solid var(--ln);border-radius:99px;padding:2px 10px}
-.hm-mode .hm-go{margin-top:auto;padding-top:4px;font-weight:700;color:var(--ac)}
-.hm-subs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.hm-sub{display:block;text-decoration:none;color:inherit;background:var(--pa);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
-.hm-sub:hover{border-color:var(--ac)}.hm-sub b{display:block}.hm-sub span{font-size:14px;color:var(--mu)}
+.hm-mode h3{margin:0;display:flex;align-items:baseline;gap:10px;font-size:22px;line-height:1.25}
+.hm-mode h3 small{font-size:14px;font-weight:500;color:var(--mu)}
+.hm-mode h3::after{content:"→";margin-left:auto;color:var(--ac)}
 .crumb{grid-area:crumb;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:10px;background:var(--pa);color:var(--ink);text-decoration:none;font-weight:600}
 .crumb a:hover{border-color:var(--ac)}
@@ -66,14 +60,10 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .crumb small{color:var(--mu);font-size:14px}
 </style>
 <section class="view" id="v-home" hidden aria-labelledby="h-home">
-  <div><h2 class="hm-h" id="h-home">무엇을 만들지 먼저 고르기</h2><p class="hm-p">고른 다음 화면에서 DESIGN.md와 내용을 넣으면 됨. 넣은 내용은 두 화면이 같이 씀</p></div>
+  <h2 class="hm-h" id="h-home">무엇을 만들까?</h2>
   <div class="hm-modes">
-    <a class="hm-mode" href="#ppt" data-go="ppt"><span class="th2" id="hm-ppt"></span><h3>보고서 PPT</h3><p>16:9 보고서 슬라이드. 2단 배치·머리말·쪽번호가 들어가고 .pptx 파일로 받음</p><ul class="hm-chips" id="hm-ppt-l"></ul><span class="hm-go">PPT 만들기 →</span></a>
-    <a class="hm-mode" href="#html" data-go="html"><span class="th3" id="hm-html"></span><h3>웹 리포트</h3><p>위아래로 읽는 한 장짜리 리포트. 목차·핵심 수치·표가 들어가고 .html 파일로 받거나 복사함</p><ul class="hm-chips" id="hm-html-l"></ul><span class="hm-go">웹 리포트 만들기 →</span></a>
-  </div>
-  <div class="hm-subs">
-    <a class="hm-sub" href="#mine" data-go="mine"><b>내 프로젝트</b><span id="hm-mine"></span></a>
-    <a class="hm-sub" href="#gal" data-go="gal"><b>공개 갤러리</b><span id="hm-gal"></span></a>
+    <a class="hm-mode" href="#ppt" data-go="ppt"><span class="th2" id="hm-ppt"></span><h3>보고서 PPT <small>.pptx</small></h3></a>
+    <a class="hm-mode" href="#html" data-go="html"><span class="th3" id="hm-html"></span><h3>웹 리포트 <small>.html</small></h3></a>
   </div>
 </section>
 
@@ -1445,9 +1435,7 @@ function renderHome(){
   const d=parseContent(S.src||SAMPLE);
   ['ppt','html'].forEach(t=>{const T=tokens(S.md[t]||P[t][0].md);loadFonts(T);const el=$('hm-'+t);el.setAttribute('style',vars(T));
     el.innerHTML=t==='ppt'?coverHTML(d,T):`<span class="mini">${pageHTML({...d,secs:d.secs.slice(0,2)},T).replace('<header','<header aria-hidden="true"')}</span>`;
-    $('hm-'+t+'-l').innerHTML=P[t].map(p=>`<li>${esc(p.name)}</li>`).join('')+(PJ.length?`<li>내 디자인 ${PJ.length}개</li>`:'')});
-  $('hm-mine').textContent=PJ.length?`저장한 디자인 ${PJ.length}개 · 색·서체를 골라 새로 만들기`:'색·서체를 골라 나만의 DESIGN.md 만들기';
-  $('hm-gal').textContent=`공개 DESIGN.md ${GAL.length}개를 미리 보고 가져오기`}
+  })}
 function setView(v){
   if(v==='ppt'||v==='html'){setTab(v);return}
   if(!VIEWS.includes(v))v='home';
