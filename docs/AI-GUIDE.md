@@ -1,5 +1,7 @@
 # AI 재구성 가이드 (OpenCode 스킬용 초안)
 
+> 실제로 쓰는 지시문은 [studio/skill/SKILL.md](../studio/skill/SKILL.md) (앱의 "AI에게 보낼 글 복사" / "SKILL.md 받기"가 이 파일을 씀). 이 문서는 배경 설명용 초안.
+
 사이트는 AI 없이 규칙으로 변환함. 이 문서는 나중에 OpenCode 스킬로 만들 때,
 AI가 변환 결과(또는 원본 파일)를 받아 **더 보고서답게 다시 짜는** 방법을 적은 것임.
 출력은 [CONTENT-FORMAT.md](CONTENT-FORMAT.md) 형식 텍스트 하나. 이걸 스튜디오에 붙여 넣거나 첨부하면 디자인이 입혀짐.
