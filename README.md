@@ -82,7 +82,7 @@ DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 �
 
 - [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 3.12.0 — MIT
 - [JSZip](https://github.com/Stuk/jszip) 3.10.1 — MIT 또는 GPLv3 중 선택, 여기서는 MIT
-- [pdf.js](https://github.com/mozilla/pdf.js) 3.11.174 (`pdf.min.js`, `pdf.worker.min.js`, `cmaps/`) — Apache-2.0
+- [pdf.js](https://github.com/mozilla/pdf.js) 3.11.174 (`pdf.min.js`, `pdf.worker.min.js`, 한글 CMap을 묶은 `pdf-cmaps-ko.js`) — Apache-2.0
 
 ## 배포 메모
 

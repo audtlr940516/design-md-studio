@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T16:40">
+<meta name="build" content="2026-12-18T16:50">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1636,11 +1636,17 @@ async function loadPdf(){
   await loadScript('vendor/pdf.min.js').then(()=>{if(!window.pdfjsLib)throw 0;PDFSRC=new URL('vendor/',location.href).href})
     .catch(()=>loadScript(PDFCDN+'pdf.min.js').then(()=>{PDFSRC=PDFCDN})).catch(()=>{});
   if(!window.pdfjsLib)throw new Error('파일을 읽는 도구(pdf.js)를 불러오지 못함. 새로고침 후 다시 해보고, 계속 안 되면 네트워크에서 막힌 것일 수 있음');
-  pdfjsLib.GlobalWorkerOptions.workerSrc=PDFSRC+'pdf.worker.min.js'}
+  pdfjsLib.GlobalWorkerOptions.workerSrc=PDFSRC+'pdf.worker.min.js';
+  if(!window.PDF_CMAPS_KO)await loadScript(PDFSRC===PDFCDN?'vendor/pdf-cmaps-ko.js':PDFSRC+'pdf-cmaps-ko.js').catch(()=>{})}
+/* 한글 CMap은 JS로 묶어 둔 것을 메인 스레드에서 건넴 (bcmap 파일을 못 올리는 곳에서도 동작) */
+class KoCMapReader{constructor(){}async fetch({name}){const b=window.PDF_CMAPS_KO&&PDF_CMAPS_KO[name];
+  if(!b){const r=await fetch(PDFCDN+'cmaps/'+name+'.bcmap');if(!r.ok)throw new Error('CMap '+name);return {cMapData:new Uint8Array(await r.arrayBuffer()),compressionType:pdfjsLib.CMapCompressionType.BINARY}}
+  const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return {cMapData:u,compressionType:pdfjsLib.CMapCompressionType.BINARY}}}
 async function readPdf(buf,fname){
   await loadPdf();
   let doc;
-  try{doc=await pdfjsLib.getDocument({data:new Uint8Array(buf),cMapUrl:PDFSRC+'cmaps/',cMapPacked:true,isEvalSupported:false}).promise}
+  try{doc=await pdfjsLib.getDocument({data:new Uint8Array(buf),cMapUrl:'cmaps/',cMapPacked:true,CMapReaderFactory:KoCMapReader,useWorkerFetch:false,isEvalSupported:false}).promise}
   catch(e){throw new Error(/password/i.test(e&&e.name||'')?'암호가 걸린 PDF라 못 읽음':'PDF를 열지 못함')}
   const N=Math.min(doc.numPages,60),pages=[];
   for(let i=1;i<=N;i++){
@@ -1678,8 +1684,8 @@ async function readPdf(buf,fname){
   const strip=t=>t.replace(/^\s*(?:\d+(?:\.\d+)*[.)]?|[IVX]+\.|제?\s*\d+\s*장)\s+/,'');
   const body=ls=>{const out=[];let para='',prev=null,bul=false;const flush=()=>{if(para){out.push((bul?'- ':'')+(para.length>400?para.slice(0,400)+'…':para));para='';bul=false}};
     for(const l of ls){const t=l.t,m=t.match(BUL);
-      const wrap=prev&&para&&l.p===prev.p&&prev.x1>=prev.mx*0.85&&Math.abs(l.x0-(bul?prev.bx:prev.x0))<14&&!END.test(para);
-      if(m&&!wrap){flush();para=safe(m[1]);bul=true;prev={...l,bx:l.x0+(t.length-m[1].length)*l.h*0.5};continue}
+      const wrap=!m&&prev&&para&&l.p===prev.p&&prev.t.length>=25&&prev.x1>=prev.mx*0.85&&Math.abs(l.x0-(bul?prev.bx:prev.x0))<14&&!END.test(para);
+      if(m){flush();para=safe(m[1]);bul=true;prev={...l,bx:l.x0+(t.length-m[1].length)*l.h*0.5};continue}
       if(wrap){para+=' '+t;prev={...l,bx:prev.bx};continue}
       flush();para=safe(t);prev=l}
     flush();return out.slice(0,12)};
