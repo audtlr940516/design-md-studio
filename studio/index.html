@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T18:20">
+<meta name="build" content="2026-12-18T19:30">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1243,6 +1243,10 @@ function parseContent(src){
     const add=(t,v)=>{const last=B[B.length-1];if(!brk&&last&&last.t===t)last.items.push(v);else B.push({t,items:[v]});brk=false};
     if(/^[-*•]\s/.test(l))add('ul',l.slice(2).trim());
     else if(l.startsWith('>'))add('q',l.replace(/^>\s*/,''));
+    else if(/^!\[/.test(l)){const m=l.match(/^!\[([^\]]*)\]\(([^)\s]+)\)/);if(m)add('img',{cap:m[1].trim(),src:m[2]});else add('p',l)}
+    else if(/^flow\s*:/i.test(l)){const st=l.replace(/^flow\s*:/i,'').split(/\s*(?:>|→|->)\s*/).map(x=>x.trim()).filter(Boolean);if(st.length>=2){B.push({t:'flow',items:st.slice(0,7)});brk=true}else add('p',l)}
+    else if(/^timeline\s*:/i.test(l)){const it=l.replace(/^timeline\s*:/i,'').split('|').map(x=>{const i=x.indexOf('=');return i>0?{l:x.slice(0,i).trim(),v:x.slice(i+1).trim()}:{l:'',v:x.trim()}}).filter(x=>x.l||x.v);if(it.length>=2){B.push({t:'tl',items:it.slice(0,8)});brk=true}else add('p',l)}
+    else if(/^compare\s*:/i.test(l)){const it=l.replace(/^compare\s*:/i,'').split('|').map(x=>{const i=x.indexOf('=');return {h:i>0?x.slice(0,i).trim():'',list:(i>0?x.slice(i+1):x).split(';').map(y=>y.trim()).filter(Boolean)}}).filter(c=>c.h||c.list.length);if(it.length>=2){B.push({t:'cmp',items:it.slice(0,3)});brk=true}else add('p',l)}
     else if(l.startsWith('!')){const [v,...lb]=l.slice(1).split('|');add('kpi',{v:v.trim(),l:lb.join('|').trim()})}
     else if(l.startsWith('|')){const c=l.replace(/^\||\|$/g,'').split('|').map(s=>s.trim());if(c.every(x=>/^:?-{2,}:?$/.test(x)))return;add('tb',c)}
     else if(/^bar\s*:/i.test(l)){l.replace(/^bar\s*:/i,'').split(',').forEach(p=>{const m=p.split('=');const v=parseFloat(m[1]);if(m.length===2&&isFinite(v)){add('bar',{l:m[0].trim(),v});brk=false}})}
@@ -1253,14 +1257,23 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const il=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const hlw=(s,on)=>{s=String(s||'');if(!on)return il(s);const i=s.trim().lastIndexOf(' ');return i<0?`<mark class="hl">${il(s)}</mark>`:il(s.slice(0,i+1))+`<mark class="hl">${il(s.slice(i+1))}</mark>`};
 const tint=(T,j)=>T.tints.length?` style="background:${T.tints[j%T.tints.length]};color:${on(T.tints[j%T.tints.length])}"`:'';
-const isFull=b=>b.t==='kpi'||b.t==='q'||(b.t==='tb'&&(b.items[0]||[]).length>4);
-const twoCol=(bl,T)=>T.dense&&bl.filter(b=>!isFull(b)).length>=2;
+/* 흐름 단계 "제목: 설명" 나누기 */
+const fsplit=x=>{const m=String(x).match(/^([^:：]{1,24})[:：]\s*(.+)$/);return m?[m[1].trim(),m[2].trim()]:[x,'']};
+const isFull=b=>b.t==='kpi'||b.t==='q'||b.t==='flow'||b.t==='tl'||b.t==='cmp'||(b.t==='tb'&&(b.items[0]||[]).length>4)||(b.t==='img'&&b.items.length>1);
+const twoCol=(bl,T)=>{const h=bl.filter(b=>!isFull(b));return h.length>=2&&(T.dense||h.some(b=>b.t==='img'))};
+/* 원본에서 뽑은 그림: img:ID → {url,w,h} (메모리 + IndexedDB) */
+const ASSETS={};
+const asset=src=>/^data:image\//.test(src)?{url:src}:ASSETS[String(src).replace(/^img:/,'')]||null;
 const block=(b,T)=>{const it=b.items;switch(b.t){
   case 'ul':return `<ul class="ul ${T.list}">${it.map((x,j)=>`<li${T.list==='cards'?tint(T,j):''}>${il(x)}</li>`).join('')}</ul>`;
   case 'q':return `<blockquote class="q${T.qb?' box':''}">${it.map(il).join('<br>')}</blockquote>`;
   case 'kpi':return `<div class="kp">${it.map((k,j)=>`<div class="k"${tint(T,j)}><div class="kv">${il(k.v)}</div><div class="kl">${il(k.l)}</div></div>`).join('')}</div>`;
   case 'tb':{const [h,...r]=it;return `<table class="tb"><thead><tr>${h.map(c=>`<th>${il(c)}</th>`).join('')}</tr></thead><tbody>${r.map(row=>`<tr>${row.map(c=>`<td>${il(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
   case 'bar':{const m=Math.max(...it.map(x=>Math.abs(x.v)))||1;return `<div class="br">${it.map(x=>`<div class="bw"><span>${il(x.l)}</span><div class="bt"><div class="bf" style="width:${(Math.abs(x.v)/m*100).toFixed(1)}%"></div></div><b>${esc(x.v)}</b></div>`).join('')}</div>`}
+  case 'img':return `<figure class="fg${it.length>1?' g'+Math.min(it.length,3):''}">${it.map(x=>{const a=asset(x.src);return `<div class="fi">${a?`<img src="${a.url}" alt="${esc(x.cap||'그림')}">`:`<div class="fx">그림${x.cap?' · '+il(x.cap):''}<small>원본 파일을 다시 첨부하면 보임</small></div>`}${x.cap?`<figcaption>${il(x.cap)}</figcaption>`:''}</div>`}).join('')}</figure>`;
+  case 'flow':return `<ol class="fl">${it.map((x,j)=>{const [h,d]=fsplit(x);return `<li><b class="fn">${String(j+1).padStart(2,'0')}</b><span>${il(h)}</span>${d?`<small>${il(d)}</small>`:''}</li>`}).join('')}</ol>`;
+  case 'tl':return `<div class="tl">${it.map(x=>`<div class="te"><b>${il(x.l)}</b><i></i><span>${il(x.v)}</span></div>`).join('')}</div>`;
+  case 'cmp':return `<div class="cm">${it.map(c=>`<div class="cc">${c.h?`<div class="ch">${il(c.h)}</div>`:''}<ul>${c.list.map(y=>`<li>${il(y)}</li>`).join('')}</ul></div>`).join('')}</div>`;
   default:return it.map(x=>`<p class="pp">${il(x)}</p>`).join('')}};
 const blocks=(bl,T)=>bl.map(b=>`<div class="blk${isFull(b)?' full':''}">${block(b,T)}</div>`).join('');
 const today=()=>{const d=new Date();return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`};
@@ -1367,6 +1380,30 @@ const RCSS=`
 .lm-chip .lb{align-self:flex-start;display:inline-block;width:max-content;background:var(--lbg);color:var(--ink);padding:.2em .75em;border-radius:999px}
 .kv,.bw b{font-family:var(--nf)}
 .blk{min-width:0}.blk>.pp+.pp{margin-top:.45em}
+.fg{margin:0;display:grid;gap:.7em}.fg.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.fg.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fi{display:grid;gap:.35em;min-width:0;justify-items:center}
+.fi img{display:block;max-width:100%;height:auto;max-height:calc(25cqw*var(--z,1));object-fit:contain;border-radius:min(var(--r),6px)}
+.pg .fi img{max-height:520px}
+.fi figcaption{font-size:.78em;color:var(--mu);line-height:1.35;text-align:center}
+.fx{display:grid;place-items:center;gap:.3em;text-align:center;width:100%;min-height:7em;border:1px dashed var(--bd);border-radius:var(--r);color:var(--mu);font-size:.85em;padding:1em}.fx small{font-size:.85em;opacity:.8}
+.fl{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.7em}
+.fl li{position:relative;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:.7em .85em;color:var(--ink);line-height:1.35;display:flex;flex-direction:column;gap:.25em}
+.fl small{font-size:.78em;color:var(--mu);line-height:1.4}
+.fl .fn{font-family:var(--nf);font-size:.8em;color:var(--ac);font-weight:700;letter-spacing:.04em}
+.fl li+li::before{content:"";position:absolute;left:-1.3em;top:50%;width:.7em;height:.7em;border-top:.16em solid var(--ac);border-right:.16em solid var(--ac);transform:translateY(-50%) rotate(45deg)}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.9em;position:relative}
+.tl::before{content:"";position:absolute;left:.4em;right:.4em;top:2.05em;height:.12em;background:var(--bd)}
+.te{position:relative;display:grid;grid-template-rows:1.4em .8em auto;gap:.3em;align-content:start}
+.te b{font-family:var(--nf);color:var(--ac);font-size:.9em;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te i{width:.8em;height:.8em;border-radius:50%;background:var(--ac);box-shadow:0 0 0 .2em var(--bg);position:relative;z-index:1}
+.te span{font-size:.92em;color:var(--tx);line-height:1.35}
+.cm{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1em}
+.cc{border:1px solid var(--bd);border-radius:var(--r);background:var(--sf);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.cc:last-child{border-color:var(--ac);box-shadow:inset 0 .22em 0 var(--ac),var(--sh)}
+.ch{padding:.55em .9em;font-family:var(--hf);font-weight:700;color:var(--ink);border-bottom:1px solid var(--bd)}
+.cc:last-child .ch{color:var(--ac)}
+.cc ul{margin:0;padding:.6em .9em .8em 1.9em;display:grid;gap:.3em;color:var(--tx);font-size:.95em}
+.hard .fl li,.hard .cc{border:var(--bw) solid var(--ink)}
 .meta{color:var(--mu)}
 .cv.h-band{background:var(--hc)}.cv.h-band h1,.cv.h-band .sub,.cv.h-band .lb,.cv.h-band .meta{color:var(--ohc)}.cv.h-band .sub,.cv.h-band .meta{opacity:.8}
 .sl.dense .si{padding:3.4cqw 4.4cqw 5.6cqw;gap:calc(1.5cqw*var(--z,1))}
@@ -1412,6 +1449,7 @@ const RCSS=`
 .pb.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;align-items:start}
 .dense .pf{padding:18px 0}
 @container (max-width:760px){.pb.two{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:700px){.pg .fl,.pg .cm{grid-auto-flow:row}.pg .fl li+li::before{left:50%;top:-1.25em;transform:translateX(-50%) rotate(135deg)}.pg .tl{grid-auto-flow:row}.pg .tl::before{display:none}}
 @container (max-width:700px){.hero .w.two{grid-template-columns:minmax(0,1fr)}.hero{padding:56px 0 64px}.pg{font-size:16px}.ps{padding:48px 0}.ph nav{display:none}.dots{display:none}}
 `.replace('${on}','inherit');
 $('rcss').textContent=RCSS;
@@ -1499,6 +1537,29 @@ async function makePptx(){
     if(b.t==='kpi'){const k=it.length,g=D?0.2:0.3,cw=(w-g*(k-1))/k,h=Math.min(room,D?1.0:1.45);it.forEach((q,j)=>{const kx=x+j*(cw+g),f=T.tints.length?T.tints[j%T.tints.length]:T.sf,tc=T.tints.length?on(f):null;card(kx,y,cw,h,f);sl.addText(strip(q.v),{x:kx+0.12,y:y+0.05,w:cw-0.24,h:h*0.56,fontFace:T.nf||hf,fontSize:F(32),bold,color:c(tc||kcol),valign:'bottom',fit:'shrink'});sl.addText(strip(q.l),{x:kx+0.12,y:y+0.07+h*0.56,w:cw-0.24,h:h*0.34,fontFace:bf,fontSize:F(13),color:c(tc||T.mu),valign:'top'})});return h}
     if(b.t==='tb'){const rh=D?0.3:0.4,rows=it.slice(0,Math.max(2,Math.floor(room/rh)));sl.addTable(rows.map((r,ri)=>r.map(t=>({text:strip(t),options:{bold:ri===0,color:ri===0?c(on(T.th)):c(T.tx),fill:{color:ri===0?c(T.th):(ri%2?c(T.bg):c(T.sf))}}}))),{x,y,w,fontFace:bf,fontSize:F(13),rowH:rh,margin:D?0.04:0.08,border:{type:'solid',pt:T.hard?T.bw:0.5,color:edge}});return rh*rows.length}
     if(b.t==='bar'){const h=Math.min(room,Math.max(D?1.2:1.6,(D?0.34:0.5)*it.length+0.3));sl.addChart(p.ChartType.bar,[{name:strip(sec.title),labels:it.map(q=>strip(q.l)),values:it.map(q=>q.v)}],{x,y,w,h,barDir:'bar',chartColors:[c(bcol)],catAxisOrientation:'maxMin',catAxisLabelColor:c(T.tx),catAxisLabelFontFace:bf,catAxisLabelFontSize:F(12),valAxisHidden:true,valGridLine:{style:'none'},catAxisLineShow:false,showValue:true,dataLabelFormatCode:'#,##0.##',dataLabelColor:c(T.ink),dataLabelFontSize:F(11),barGapWidthPct:60,...(T.hard?{dataBorder:{pt:T.bw,color:c(T.ink)}}:{})});return h}
+    if(b.t==='img'){const n=it.length,g=0.25,iw=(w-g*(n-1))/n,capH=it.some(q=>q.cap)?0.32:0,maxH=Math.max(0.6,Math.min(room-capH,D?3.7:4.3));let used=0;
+      it.forEach((q,j)=>{const a=asset(q.src),ix=x+j*(iw+g);let bw=iw,bh=maxH;
+        if(a&&a.w&&a.h){const r=a.w/a.h;if(bw/bh>r)bw=bh*r;else bh=bw/r}
+        if(a)sl.addImage({data:a.url,x:ix+(iw-bw)/2,y,w:bw,h:bh});
+        else{bh=Math.min(maxH,1.4);card(ix,y,iw,bh,T.sf);sl.addText('그림'+(q.cap?' · '+strip(q.cap):''),{x:ix,y,w:iw,h:bh,align:'center',valign:'middle',fontFace:bf,fontSize:F(12),color:c(T.mu)})}
+        if(q.cap)sl.addText(strip(q.cap),{x:ix,y:y+bh+0.04,w:iw,h:capH,align:'center',valign:'top',fontFace:bf,fontSize:F(11),color:c(T.mu)});
+        used=Math.max(used,bh+capH+0.04)});return used}
+    if(b.t==='flow'){const n=it.length,g=0.45,bw2=(w-g*(n-1))/n,hasD=it.some(t=>fsplit(t)[1]),h=Math.min(room,(D?0.95:1.25)+(hasD?0.55:0));
+      it.forEach((t,j)=>{const bx=x+j*(bw2+g);card(bx,y,bw2,h,T.sf);
+        const [fh,fd]=fsplit(t);
+        sl.addText([{text:String(j+1).padStart(2,'0'),options:{fontSize:F(11),bold:true,color:c(ac),breakLine:true}},{text:strip(fh),options:{fontSize:F(15),color:c(T.ink),breakLine:!!fd}}].concat(fd?[{text:strip(fd),options:{fontSize:F(11),color:c(T.mu||T.ink)}}]:[]),{x:bx+0.12,y,w:bw2-0.24,h,fontFace:bf,valign:'middle',fit:'shrink'});
+        if(j<n-1)sl.addShape(p.ShapeType.chevron,{x:bx+bw2+g/2-0.1,y:y+h/2-0.13,w:0.2,h:0.26,fill:{color:c(ac)},line:{color:c(ac)}})});return h}
+    if(b.t==='tl'){const n=it.length,cw2=w/n,h=Math.min(room,D?1.3:1.7),ly=y+0.45;
+      sl.addShape(p.ShapeType.line,{x:x+0.05,y:ly,w:w-0.1,h:0,line:{color:c(T.bd),width:1.5}});
+      it.forEach((q,j)=>{const tx=x+j*cw2;
+        sl.addText(strip(q.l),{x:tx,y,w:cw2-0.1,h:0.32,fontFace:T.nf||hf,fontSize:F(13),bold:true,color:c(ac),valign:'bottom'});
+        sl.addShape(p.ShapeType.ellipse,{x:tx+0.02,y:ly-0.09,w:0.18,h:0.18,fill:{color:c(ac)},line:{color:c(T.bg),width:2}});
+        sl.addText(strip(q.v),{x:tx,y:ly+0.18,w:cw2-0.15,h:Math.max(0.4,h-0.63),fontFace:bf,fontSize:F(13),color:c(T.tx),valign:'top',fit:'shrink'})});return h}
+    if(b.t==='cmp'){const n=it.length,g=0.3,cw2=(w-g*(n-1))/n,maxL=Math.max(1,...it.map(q=>q.list.length)),h=Math.min(room,0.55+maxL*(D?0.3:0.42)+0.2);
+      it.forEach((q,j)=>{const cx=x+j*(cw2+g),last=j===n-1&&n>1;card(cx,y,cw2,h,T.sf);
+        if(last)sl.addShape(p.ShapeType.rect,{x:cx,y,w:cw2,h:0.06,fill:{color:c(ac)},line:{color:c(ac)}});
+        if(q.h)sl.addText(strip(q.h),{x:cx+0.18,y:y+0.08,w:cw2-0.36,h:0.42,fontFace:hf,fontSize:F(16),bold:true,color:c(last?ac:T.ink),valign:'middle'});
+        sl.addText(q.list.map(t=>({text:strip(t),options:{bullet:true,breakLine:true}})),{x:cx+0.18,y:y+(q.h?0.52:0.12),w:cw2-0.36,h:Math.max(0.3,h-(q.h?0.62:0.24)),fontFace:bf,fontSize:F(14),color:c(T.tx),valign:'top',paraSpaceAfter:D?2:4,fit:'shrink'})});return h}
     return 0};
   d.secs.forEach((sec,i)=>{
     const ac=secC(i+1);s=p.addSlide();s.background={color:c(T.bg)};
@@ -1585,11 +1646,12 @@ async function readPptx(buf,fname){
   const pres=X(await rd('ppt/presentation.xml')||'<x/>');const prm=await relMap(z,'ppt/_rels/presentation.xml.rels');
   let paths=tags(pres,'p:sldId').map(s=>prm[s.getAttribute('r:id')]).filter(Boolean).map(t=>resolve('ppt/presentation.xml',t));
   if(!paths.length)paths=Object.keys(z.files).filter(f=>/^ppt\/slides\/slide\d+\.xml$/.test(f)).sort((a,b)=>+a.match(/(\d+)\.xml/)[1]-+b.match(/(\d+)\.xml/)[1]);
-  const slides=[];let charts=0,tables=0;
-  for(const [k,p] of paths.entries()){
-    const xml=await rd(p);if(!xml)continue;const d=X(xml);
-    if(one(d,'p:sld')?.getAttribute('show')==='0')continue;
-    const srm=await relMap(z,p.replace(/slides\/(slide\d+\.xml)$/,'slides/_rels/$1.rels'));
+  const slides=[];let charts=0,tables=0,pics=0;
+  const sz0=one(pres,'p:sldSz'),SW=+(sz0?.getAttribute('cx')||12192000),SH=+(sz0?.getAttribute('cy')||6858000);
+  const SL=[];for(const [k,p] of paths.entries()){const xml=await rd(p);if(!xml)continue;const d=X(xml);if(one(d,'p:sld')?.getAttribute('show')==='0')continue;
+    SL.push({k,p,d,srm:await relMap(z,p.replace(/slides\/(slide\d+\.xml)$/,'slides/_rels/$1.rels'))})}
+  const mediaUse={};for(const q of SL){const seen=new Set();for(const b of tags(q.d,'a:blip')){const t=q.srm[b.getAttribute('r:embed')];if(t)seen.add(resolve(q.p,t))}seen.forEach(m=>mediaUse[m]=(mediaUse[m]||0)+1)}
+  for(const {k,p,d,srm} of SL){
     const sl={n:k+1,title:'',sub:'',items:[],blocks:[]};
     const shp=[];
     for(const sp of tags(d,'p:sp')){
@@ -1597,8 +1659,8 @@ async function readPptx(buf,fname){
       if(/^(sldNum|ftr|dt|hdr)$/.test(ty))continue;
       const paras=tags(sp,'a:p').map(pp=>clean(tags(pp,'a:t').map(t=>t.textContent).join(''))).filter(Boolean);
       if(!paras.length)continue;
-      const off=one(sp,'a:off');const sz=Math.max(0,...tags(sp,'a:rPr').map(r=>+r.getAttribute('sz')||0));
-      shp.push({ty,paras,sz,y:+(off?.getAttribute('y')||0),x:+(off?.getAttribute('x')||0)})}
+      const sz=Math.max(0,...tags(sp,'a:rPr').map(r=>+r.getAttribute('sz')||0)),bx=absBox(sp);
+      shp.push({ty,paras,sz,...bx,geom:one(sp,'a:prstGeom')?.getAttribute('prst')||'',boxy:!!(one(one(sp,'p:spPr'),'a:solidFill')||one(one(sp,'p:spPr'),'a:gradFill')||one(sp,'p:style'))})}
     shp.sort((a,b)=>a.y-b.y||a.x-b.x);
     let T0=shp.find(s=>/^(title|ctrTitle)$/.test(s.ty));
     if(!T0){const c=shp.filter(s=>s.sz>=2000&&s.paras.join(' ').length<=80&&!/^[-+]?[\d.,]+\s?[%a-zA-Z]{0,3}$/.test(s.paras.join(''))).sort((a,b)=>b.sz-a.sz||a.y-b.y)[0];if(c&&!/^[-+]?[\d.,]+\s?[%a-zA-Z]{0,3}$/.test(c.paras.join('')))T0=c}
@@ -1607,8 +1669,19 @@ async function readPptx(buf,fname){
       if(L){sl.label=L.paras[0];L.used=1}T0.used=1}
     const sb=shp.find(s=>s.ty==='subTitle');if(sb){sl.sub=sb.paras.join(' ');sb.used=1}
     const rest=shp.filter(s=>!s.used);
+    rest.push(...pptxStruct(rest,d));
+    for(const pic of tags(d,'p:pic')){try{
+      const b=one(pic,'a:blip'),t=b&&srm[b.getAttribute('r:embed')];if(!t)continue;const mp=resolve(p,t);
+      if(!/\.(png|jpe?g|gif|bmp|webp)$/i.test(mp)||(mediaUse[mp]||0)>=3)continue;
+      const bx=absBox(pic),ar=bx.cx*bx.cy/(SW*SH);if(ar<0.025)continue;
+      if(ar>0.85&&shp.some(o=>o.x<bx.x+bx.cx&&o.x+o.cx>bx.x&&o.y<bx.y+bx.cy&&o.y+o.cy>bx.y))continue;
+      const f=z.file(mp);if(!f)continue;const im=await mediaAsset(await f.async('uint8array'),mp);if(!im)continue;
+      const ds=(one(pic,'p:cNvPr')?.getAttribute('descr')||'').trim().split('\n')[0];
+      const cap=ds.length<=60&&!/자동 생성|automatically generated|^(그림|사진|Picture|Image|이미지|그래픽|Graphic)\s*\d*$|\.(png|jpe?g|gif|bmp|emf|wmf)$/i.test(ds)?ds:'';
+      pics++;rest.push({x:bx.x,y:bx.y,cx:bx.cx,cy:bx.cy,paras:[],ent:{img:im,cap}})}catch(e){}}
+    rest.sort((a,b)=>a.y-b.y||a.x-b.x);
     const isK=s=>s.paras.length===1&&s.paras[0].length<=10&&/\d/.test(s.paras[0])&&s.sz>=2400;
-    for(const s of rest){if(s.used)continue;const t=s.paras.join(' ');s.used=1;
+    for(const s of rest){if(s.used)continue;if(s.ent){s.used=1;sl.items.push(s.ent);continue}const t=s.paras.join(' ');s.used=1;
       if(/^\d{1,3}$/.test(t))continue;
       if(isK(s)){const lb=rest.filter(o=>!o.used&&o.y>s.y&&Math.abs(o.x-s.x)<300000&&o.paras.length===1&&(!o.sz||o.sz<s.sz)).sort((a,b)=>a.y-b.y)[0];
         if(lb){lb.used=1;sl.items.push({kpi:t,l:lb.paras[0]});continue}}
@@ -1629,8 +1702,116 @@ async function readPptx(buf,fname){
   let title='',sub='';const first=slides[0];
   if(first&&first.n===1&&!first.blocks.length&&first.items.length<=3&&first.title){title=first.title;sub=first.sub||first.items.filter(t=>typeof t==='string'&&t.length>8).join(' ');slides.shift()}
   const md=slides.map(sl=>{const its=sl.items;if(!sl.title){const f=its.findIndex(t=>typeof t==='string');sl.title=f>=0?its.splice(f,1)[0]:'슬라이드 '+sl.n}
-    return [`## ${sl.label?'['+sl.label.replace(/[\[\]]/g,'')+'] ':''}${sl.title}`,...its.slice(0,10).map(t=>typeof t==='object'?`! ${t.kpi} | ${t.l.replace(/\|/g,'/')}`:t.length>90?t:'- '+t),...sl.blocks].join('\n')}).join('\n\n');
-  return {md,summary:`슬라이드 ${slides.length}장`+(tables?` · 표 ${tables}`:'')+(charts?` · 차트 ${charts}`:''),title:title||short(fname),sub}}
+    return [`## ${sl.label?'['+sl.label.replace(/[\[\]]/g,'')+'] ':''}${sl.title}`,...its.slice(0,12).map(t=>typeof t!=='object'?(t.length>90?t:'- '+t):t.img?`![${(t.cap||'').replace(/[\[\]()]/g,'')}](img:${t.img})`:t.flow?'flow: '+t.flow.map(x=>x.replace(/\s*(?:>|→|->)\s*/g,' ')).join(' > '):t.cmp?'compare: '+t.cmp.map(c=>`${c.h.replace(/[|=;]/g,'/')}=${c.list.map(x=>x.replace(/[|;]/g,'/').replace(/=/g,'-')).join('; ')}`).join(' | '):`! ${t.kpi} | ${t.l.replace(/\|/g,'/')}`),...sl.blocks].join('\n')}).join('\n\n');
+  return {md,summary:`슬라이드 ${slides.length}장`+(tables?` · 표 ${tables}`:'')+(charts?` · 차트 ${charts}`:'')+(pics?` · 그림 ${pics}`:''),title:title||short(fname),sub}}
+/* 도형의 실제 위치 (그룹 안이면 그룹 변환 적용) */
+function absBox(el){const xf=one(el,'a:xfrm'),o=one(xf,'a:off'),e=xf&&[...xf.children].find(c=>c.nodeName==='a:ext');
+  let x=+(o?.getAttribute('x')||0),y=+(o?.getAttribute('y')||0),cx=+(e?.getAttribute('cx')||0),cy=+(e?.getAttribute('cy')||0);
+  for(let g=el.parentNode;g&&g.nodeName!=='p:spTree';g=g.parentNode){if(g.nodeName!=='p:grpSp')continue;const gx=one(g,'a:xfrm');if(!gx)continue;
+    const v=n=>{const q=[...gx.children].find(c=>c.nodeName===n);return [+(q?.getAttribute(n==='a:off'||n==='a:chOff'?'x':'cx')||0),+(q?.getAttribute(n==='a:off'||n==='a:chOff'?'y':'cy')||0)]};
+    const [ox,oy]=v('a:off'),[ex,ey]=v('a:ext'),[c0x,c0y]=v('a:chOff'),[cw,ch]=v('a:chExt');const sx=cw?ex/cw:1,sy=ch?ey/ch:1;
+    x=ox+(x-c0x)*sx;y=oy+(y-c0y)*sy;cx*=sx;cy*=sy}
+  return {x,y,cx,cy}}
+/* 슬라이드 도형 배치로 구조 찾기: 화살표로 이어진 상자 줄 → 흐름, 나란한 상자(머리말+내용) → 비교 */
+function pptxStruct(rest,d){
+  const out=[],cand=rest.filter(s=>s.cx>0&&s.cy>0);
+  const arrows=tags(d,'p:cxnSp').length+tags(d,'p:sp').filter(sp=>/Arrow|chevron|homePlate/i.test(one(sp,'a:prstGeom')?.getAttribute('prst')||'')&&!tags(sp,'a:t').some(t=>t.textContent.trim())).length;
+  const rows=[];for(const s of [...cand].sort((a,b)=>a.x-b.x)){const cy=s.y+s.cy/2;
+    const r=rows.find(r=>Math.abs(r.cy-cy)<=Math.min(r.h,s.cy)*0.25&&Math.max(r.h,s.cy)<=Math.min(r.h,s.cy)*1.35);if(r)r.m.push(s);else rows.push({cy,h:s.cy,m:[s]})}
+  for(const r of rows){const m=r.m,n=m.length,ws=m.map(s=>s.cx);if(Math.max(...ws)>Math.min(...ws)*1.6)continue;
+    const chev=m.every(s=>/chevron|homePlate/i.test(s.geom));
+    if(n>=3&&n<=7&&m.every(s=>s.paras.length<=2&&s.paras.every(t=>t.length<=40))&&(chev||(arrows>=n-1&&m.every(s=>s.boxy||s.geom)))){
+      m.forEach(s=>s.used=1);out.push({x:m[0].x,y:Math.min(...m.map(s=>s.y)),paras:[],ent:{flow:m.map(s=>s.paras.length===2?`${s.paras[0]}: ${s.paras[1]}`:s.paras[0])}});continue}
+    if(n>=2&&n<=3&&m.every(s=>s.paras.length>=3&&s.paras[0].length<=20)){
+      m.forEach(s=>s.used=1);out.push({x:m[0].x,y:Math.min(...m.map(s=>s.y)),paras:[],ent:{cmp:m.map(s=>({h:s.paras[0],list:s.paras.slice(1,6)}))}})}}
+  return out}
+/* 슬라이드 그림 → 보고서용 그림 (큰 그림은 줄여서) */
+async function mediaAsset(u8,mp){
+  const jpg=/\.jpe?g$/i.test(mp),type=jpg?'image/jpeg':/\.gif$/i.test(mp)?'image/gif':/\.webp$/i.test(mp)?'image/webp':/\.bmp$/i.test(mp)?'image/bmp':'image/png';
+  const bm=await createImageBitmap(new Blob([u8],{type}));const M=1600,k=Math.min(1,M/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k);
+  let url;if(k===1&&u8.length<600000&&(type==='image/jpeg'||type==='image/png')){let b='';for(let i=0;i<u8.length;i+=0x8000)b+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));url=`data:${type};base64,${btoa(b)}`}
+  else{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);url=jpg?cv.toDataURL('image/jpeg',0.85):cv.toDataURL('image/png')}
+  bm.close&&bm.close();return addAsset(url,w,h)}
+/* 그림 저장: 메모리 + IndexedDB (새로고침해도 변환한 보고서의 그림이 남도록) */
+const IDB=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('dmstudio',1);r.onupgradeneeded=()=>r.result.createObjectStore('assets');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  return {put:async(k,v)=>{try{const db=await open();await new Promise((res,rej)=>{const t=db.transaction('assets','readwrite');t.objectStore('assets').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}},
+    get:async k=>{try{const db=await open();return await new Promise((res,rej)=>{const q=db.transaction('assets').objectStore('assets').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return null}}}})();
+function addAsset(url,w,h){const id=Math.random().toString(36).slice(2,9);ASSETS[id]={url,w,h};IDB.put(id,{url,w,h});return id}
+async function loadAssets(src){const ids=[...String(src||'').matchAll(/\(img:([\w-]+)\)/g)].map(m=>m[1]).filter(id=>!ASSETS[id]);let got=0;
+  for(const id of ids){const v=await IDB.get(id);if(v){ASSETS[id]=v;got++}}return got>0}
+
+/* PDF 쪽에서 그림 영역 찾기: 글자를 뺀 렌더에서 잉크 덩어리를 찾음.
+   사진(색이 많음), 도형+화살표 조합, 막대·선 차트, 표 격자는 그림으로 살리고, 같은 크기 카드만 늘어선 것은 글자로 둠 */
+async function pdfFigures(page,tboxes){
+  const vp=page.getViewport({scale:1}),W=Math.ceil(vp.width),H=Math.ceil(vp.height);if(W*H>5e6||W<50||H<50)return [];
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d',{willReadFrequently:true});
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const PR=CanvasRenderingContext2D.prototype,ft=PR.fillText,st=PR.strokeText;PR.fillText=function(){};PR.strokeText=function(){};
+  try{await page.render({canvasContext:ctx,viewport:vp}).promise}finally{PR.fillText=ft;PR.strokeText=st}
+  const d=ctx.getImageData(0,0,W,H).data,cnt={};
+  const smp=(x,y)=>{const i=(y*W+x)*4,k=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4);cnt[k]=(cnt[k]||0)+1};
+  for(let x=0;x<W;x+=3){smp(x,1);smp(x,H-2)}for(let y=0;y<H;y+=3){smp(1,y);smp(W-2,y)}
+  const bk=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0].split(',').map(v=>v*16+8);
+  const C=4,gw=Math.ceil(W/C),gh=Math.ceil(H/C),ink=new Uint16Array(gw*gh);
+  for(let y=0;y<H;y++){const row=((y/C)|0)*gw;for(let x=0;x<W;x++){const i=(y*W+x)*4;if(Math.abs(d[i]-bk[0])+Math.abs(d[i+1]-bk[1])+Math.abs(d[i+2]-bk[2])>45)ink[row+((x/C)|0)]++}}
+  const on=new Uint8Array(gw*gh);for(let k=0;k<on.length;k++)on[k]=ink[k]>=2?1:0;
+  /* 글자 자리: 둘레가 도형(잉크)이면 도형의 일부로 채우고, 바탕이면 비움 (Type3 글꼴처럼 글자가 그림으로 그려진 PDF 대응) */
+  for(const b of tboxes||[]){const cx0=Math.max(0,Math.floor(b[0]/C)),cy0=Math.max(0,Math.floor(b[1]/C)),cx1=Math.min(gw-1,Math.floor(b[2]/C)),cy1=Math.min(gh-1,Math.floor(b[3]/C));if(cx1<cx0||cy1<cy0)continue;
+    let ring=0,ri=0;for(let x=cx0-1;x<=cx1+1;x++)for(const y of [cy0-1,cy1+1]){if(x<0||y<0||x>=gw||y>=gh)continue;ring++;ri+=on[y*gw+x]}
+    for(let y=cy0;y<=cy1;y++)for(const x of [cx0-1,cx1+1]){if(x<0||x>=gw)continue;ring++;ri+=on[y*gw+x]}
+    const v=ring&&ri/ring>0.6?1:0;for(let y=cy0;y<=cy1;y++)for(let x=cx0;x<=cx1;x++)on[y*gw+x]=v}
+  const label=(grid,R)=>{const lab=new Int32Array(gw*gh).fill(-1),out=[];
+    for(let s=0;s<grid.length;s++){if(!grid[s]||lab[s]>=0)continue;const id=out.length,q=[s];lab[s]=id;let x0=1e9,y0=1e9,x1=-1,y1=-1,n=0;
+      while(q.length){const k=q.pop(),x=k%gw,y=(k/gw)|0;n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+        for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=gw||ny>=gh)continue;const j=ny*gw+nx;if(grid[j]&&lab[j]<0){lab[j]=id;q.push(j)}}}
+      out.push({x0,y0,x1,y1,n,s})}return {lab,out}};
+  const P=label(on,1),G=label(on,3);
+  const pieces=P.out.map((p,id)=>{const w=p.x1-p.x0+1,h=p.y1-p.y0+1,fill=p.n/(w*h);let edge=0;
+    for(let x=p.x0;x<=p.x1;x++){if(P.lab[p.y0*gw+x]===id)edge++;if(P.lab[p.y1*gw+x]===id)edge++}
+    for(let y=p.y0+1;y<p.y1;y++){if(P.lab[y*gw+p.x0]===id)edge++;if(P.lab[y*gw+p.x1]===id)edge++}
+    const per=2*(w+h)-4,outline=w>=4&&h>=4&&edge>=per*0.85&&p.n<=per*1.6;return {...p,w,h,ol:outline,rect:fill>=0.82||outline}});
+  const byG=G.out.map(()=>[]);pieces.forEach(p=>{const g=G.lab[p.s];if(g>=0)byG[g].push(p)});
+  const figs=[];
+  G.out.forEach((g,gi)=>{
+    const x0=g.x0*C,y0=g.y0*C,x1=Math.min(W,(g.x1+1)*C),y1=Math.min(H,(g.y1+1)*C),bw=x1-x0,bh=y1-y0,ar=bw*bh/(W*H);
+    if(ar<0.02||ar>0.85||bw<W*0.04||bh<H*0.04||(bw<W*0.12&&bh<H*0.12))return;
+    const cc=new Map();for(let y=y0;y<y1;y+=3)for(let x=x0;x<x1;x+=3){const i=(y*W+x)*4;if(Math.abs(d[i]-bk[0])+Math.abs(d[i+1]-bk[1])+Math.abs(d[i+2]-bk[2])>45){const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4);cc.set(k,(cc.get(k)||0)+1)}}
+    let cols={size:0};for(const v of cc.values())if(v>=4)cols.size++;
+    const gfill=g.n/((g.x1-g.x0+1)*(g.y1-g.y0+1));
+    const ps=byG[gi].filter(p=>p.n>=2),photo=cols.size>=60&&gfill>=0.8;let fig=photo;
+    if(!fig&&ps.length>=3){const big=ps.filter(p=>p.w*p.h>=4),ws=big.map(p=>p.w),hs=big.map(p=>p.h);
+      const same=big.length>=2&&big.every(p=>p.rect)&&Math.max(...ws)<=Math.min(...ws)*1.2&&Math.max(...hs)<=Math.min(...hs)*1.2&&big.length===ps.length;fig=!same}
+    if(!fig&&ps.length&&ps.length<=2&&ps.some(p=>!p.rect&&p.n>=40))fig=true;
+    if(fig)figs.push({x0,y0,x1,y1,photo})});
+  /* 상자(카드) 찾기: 고른 색으로 칠한 도형, 또는 테두리만 있는 네모 */
+  const key=new Int32Array(gw*gh).fill(-1);
+  for(let cy=0;cy<gh;cy++)for(let cx=0;cx<gw;cx++){const X0=cx*C,Y0=cy*C;if(X0+C>W||Y0+C>H)continue;const i0=(Y0*W+X0)*4,r=d[i0],g=d[i0+1],b=d[i0+2];
+    if(Math.abs(r-bk[0])+Math.abs(g-bk[1])+Math.abs(b-bk[2])<12)continue;let ok=true;
+    for(let y=Y0;y<Y0+C&&ok;y++)for(let x=X0;x<X0+C;x++){const i=(y*W+x)*4;if(Math.abs(d[i]-r)+Math.abs(d[i+1]-g)+Math.abs(d[i+2]-b)>18){ok=false;break}}
+    if(ok)key[cy*gw+cx]=r<<16|g<<8|b}
+  const seen=new Uint8Array(gw*gh),cards=[];
+  for(let s0=0;s0<key.length;s0++){if(key[s0]<0||seen[s0])continue;const k0=key[s0],q=[s0];seen[s0]=1;let a0=1e9,b0=1e9,a1=-1,b1=-1,n=0;
+    while(q.length){const k=q.pop(),x=k%gw,y=(k/gw)|0;n++;if(x<a0)a0=x;if(x>a1)a1=x;if(y<b0)b0=y;if(y>b1)b1=y;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=gw||ny>=gh)continue;const j=ny*gw+nx,kj=key[j];if(!seen[j]&&kj>=0){const kk=key[k];if(Math.abs((kj>>16)-(kk>>16))+Math.abs((kj>>8&255)-(kk>>8&255))+Math.abs((kj&255)-(kk&255))<=12){seen[j]=1;q.push(j)}}}}
+    const bw=a1-a0+1,bh=b1-b0+1,fl=n/(bw*bh);
+    if(bw>=10&&bh>=5&&fl>=0.55&&bw*bh*C*C<W*H*0.6)cards.push({x0:a0*C,y0:b0*C,x1:(a1+1)*C,y1:(b1+1)*C,chev:fl<0.85})}
+  for(const p of pieces)if(p.ol&&p.w>=10&&p.h>=5&&p.w*p.h*C*C<W*H*0.6){const c={x0:p.x0*C,y0:p.y0*C,x1:(p.x1+1)*C,y1:(p.y1+1)*C,chev:false};
+    if(!cards.some(o=>Math.abs(o.x0-c.x0)<=12&&Math.abs(o.x1-c.x1)<=12&&Math.abs(o.y0-c.y0)<=12&&Math.abs(o.y1-c.y1)<=12))cards.push(c)}
+  const ar2=c=>(c.x1-c.x0)*(c.y1-c.y0),leaf=cards.filter(c=>!cards.some(o=>o!==c&&o.x0>=c.x0-2&&o.y0>=c.y0-2&&o.x1<=c.x1+2&&o.y1<=c.y1+2&&ar2(o)<ar2(c)*0.9));
+  const rows=[];for(const c of [...leaf].sort((a,b)=>a.x0-b.x0)){const h=c.y1-c.y0,cy=(c.y0+c.y1)/2;
+    const r=rows.find(r=>Math.abs(r.cy-cy)<=Math.min(r.h,h)*0.25&&Math.max(r.h,h)<=Math.min(r.h,h)*1.35&&c.x0>=r.m[r.m.length-1].x1-6);if(r)r.m.push(c);else rows.push({cy,h,m:[c]})}
+  figs.cards=cards;figs.rows=rows.filter(r=>r.m.length>=2).map(r=>({idx:r.m.map(c=>cards.indexOf(c)),arrows:r.m.slice(1).map((c,j)=>{const a=r.m[j];if(c.x0-a.x1<=16)return true;
+    const g0=Math.ceil((a.x1+8)/C),g1=Math.floor((c.x0-8)/C)-1,y0=Math.floor((r.cy-r.h/4)/C),y1=Math.ceil((r.cy+r.h/4)/C);
+    for(let gy=Math.max(0,y0);gy<=Math.min(gh-1,y1);gy++)for(let gx=g0;gx<=g1;gx++)if(on[gy*gw+gx])return true;return false})}));
+  return figs}
+if(/[?&]debug/.test(location.search))window.__dbg={pdfFigures,loadPdf,get KoCMapReader(){return KoCMapReader}};
+/* 그림 영역을 글자 포함 고화질로 잘라 저장 */
+async function cropFigures(page,figs){
+  if(!figs.length)return [];const s=2,vp=page.getViewport({scale:s}),cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+  const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);await page.render({canvasContext:ctx,viewport:vp}).promise;
+  return figs.map(f=>{const m=4,x=Math.max(0,(f.x0-m)*s),y=Math.max(0,(f.y0-m)*s),w=Math.min(cv.width-x,(f.x1-f.x0+2*m)*s),h=Math.min(cv.height-y,(f.y1-f.y0+2*m)*s);
+    const k=Math.min(1,1600/Math.max(w,h)),o=document.createElement('canvas');o.width=Math.round(w*k);o.height=Math.round(h*k);o.getContext('2d').drawImage(cv,x,y,w,h,0,0,o.width,o.height);
+    return {...f,id:addAsset(f.photo?o.toDataURL('image/jpeg',0.88):o.toDataURL('image/png'),o.width,o.height)}})}
 /* PDF: 페이지마다 가장 큰 글자 줄을 제목으로, 나머지를 불릿·문단으로 */
 const PDFCDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';let PDFSRC='';
 async function loadPdf(){
@@ -1650,31 +1831,65 @@ async function readPdf(buf,fname){
   let doc;
   try{doc=await pdfjsLib.getDocument({data:new Uint8Array(buf),cMapUrl:'cmaps/',cMapPacked:true,CMapReaderFactory:KoCMapReader,useWorkerFetch:false,isEvalSupported:false}).promise}
   catch(e){throw new Error(/password/i.test(e&&e.name||'')?'암호가 걸린 PDF라 못 읽음':'PDF를 열지 못함')}
-  const N=Math.min(doc.numPages,60),pages=[];
+  const N=Math.min(doc.numPages,60),pages=[];let nfig=0;
   for(let i=1;i<=N;i++){
-    const tc=await (await doc.getPage(i)).getTextContent();const rows=[];
+    const page=await doc.getPage(i),tc=await page.getTextContent();const rows=[];
     for(const it of tc.items){const s=it.str;if(!s||!s.trim())continue;const t=it.transform,h=Math.hypot(t[2],t[3])||it.height||10,x=t[4],y=t[5];
       let r=rows.find(r=>Math.abs(r.y-y)<=Math.min(r.h,h)*0.5);if(!r){r={y,h,parts:[]};rows.push(r)}r.h=Math.max(r.h,h);r.parts.push({x,w:it.width||0,s,h})}
     rows.sort((a,b)=>b.y-a.y);
-    const lines=rows.map(r=>{r.parts.sort((a,b)=>a.x-b.x);let out='',end=null;
-        for(const p of r.parts){if(end!=null&&p.x-end>p.h*0.2&&!/\s$/.test(out)&&!/^\s/.test(p.s))out+=' ';out+=p.s;end=p.x+p.w}
-        const lp=r.parts[r.parts.length-1];return {h:Math.round(r.h*10)/10,t:out.replace(/\s+/g,' ').trim(),x0:r.parts[0].x,x1:lp.x+lp.w}})
+    const lines=rows.flatMap(r=>{r.parts.sort((a,b)=>a.x-b.x);const segs=[];let cur=null,end=null;
+        for(const p of r.parts){if(!cur||p.x-end>Math.max(p.h*3,24)){cur={parts:[]};segs.push(cur)}cur.parts.push(p);end=p.x+p.w}
+        return segs.map(g=>{let out='',e=null;for(const p of g.parts){if(e!=null&&p.x-e>p.h*0.2&&!/\s$/.test(out)&&!/^\s/.test(p.s))out+=' ';out+=p.s;e=p.x+p.w}
+          const lp=g.parts[g.parts.length-1];return {h:Math.round(r.h*10)/10,t:out.replace(/\s+/g,' ').trim(),x0:g.parts[0].x,x1:lp.x+lp.w,y:r.y,seg:segs.length>1}})})
       .filter(l=>l.t&&!/^[-–—\s]*\d{1,3}[-–—\s]*$/.test(l.t)&&!/^\d+\s*\/\s*\d+$/.test(l.t));
+    /* 그림·도식·차트 영역은 그림으로 살리고, 그 안의 글자는 빼기 */
+    let figs=[],lay=null;if(i<=30){try{const v1=page.getViewport({scale:1}),tb=tc.items.filter(it=>it.str&&it.str.trim()).map(it=>{const t=it.transform,fs=Math.hypot(t[2],t[3])||10,[ax,ay]=v1.convertToViewportPoint(t[4],t[5]);return [ax,ay-fs*0.95,ax+(it.width||fs),ay+fs*0.3,it.str]});
+      const raw=await pdfFigures(page,tb);
+      /* 그림 바로 옆 짧은 글자(축 이름·도형 라벨)는 그림에 포함. 제목·캡션·긴 문장은 제외 */
+      const hs=lines.map(l=>l.h).sort((a,b)=>a-b),mh=hs[hs.length>>1]||10,CAPX=/^(\[?(그림|사진|도표|차트|표)\s*\d|(Figure|Fig\.?|Chart|Table)\s*\d)/i;
+      const lb=lines.filter(l=>l.t.length<=24&&!CAPX.test(l.t)&&l.h<=mh*1.15).map(l=>{const [ax,ay]=v1.convertToViewportPoint(l.x0,l.y),[bx]=v1.convertToViewportPoint(l.x1,l.y);return [Math.min(ax,bx),ay-l.h*0.95,Math.max(ax,bx),ay+l.h*0.3]});
+      for(const f of raw)for(let pass=0;pass<2;pass++)for(const b of lb){if(b[2]-b[0]>(f.x1-f.x0)*0.9)continue;
+        const ox=b[2]>f.x0-12&&b[0]<f.x1+12,oy=b[3]>f.y0-14&&b[1]<f.y1+14;if(ox&&oy){f.x0=Math.min(f.x0,b[0]);f.x1=Math.max(f.x1,b[2]);f.y0=Math.min(f.y0,b[1]);f.y1=Math.max(f.y1,b[3])}}
+      lay={cards:raw.cards||[],rows:raw.rows||[],figs:raw.map(f=>({...f}))};
+      figs=await cropFigures(page,raw)}catch(e){figs=[]}}
+    if(figs.length){const vp=page.getViewport({scale:1}),pad=6;
+      for(const f of figs){
+        for(let j=lines.length-1;j>=0;j--){const l=lines[j];if(l.fig)continue;const [ax,ay]=vp.convertToViewportPoint(l.x0,l.y),[bx]=vp.convertToViewportPoint(l.x1,l.y),cx=(ax+bx)/2,cy=ay-l.h*0.35;
+          if(cx>=f.x0-pad&&cx<=f.x1+pad&&cy>=f.y0-pad&&cy<=f.y1+pad)lines.splice(j,1)}
+        const CAP=/^(\[?(그림|사진|도표|차트|표)\s*\d|(Figure|Fig\.?|Chart|Table)\s*\d)/i;
+        let cap='';const ci=lines.findIndex(l=>{if(l.fig||!CAP.test(l.t))return false;const [,ay]=vp.convertToViewportPoint(l.x0,l.y),top=ay-l.h;return (top>=f.y1-4&&top-f.y1<44)||(ay<=f.y0+4&&f.y0-ay<30)});
+        if(ci>=0){cap=lines[ci].t.slice(0,80);lines.splice(ci,1)}
+        const [,ry]=vp.convertToPdfPoint(f.x0,f.y0);lines.push({fig:f.id,cap,t:'',h:0,y:ry,x0:0,x1:0});nfig++}
+      lines.sort((a,b)=>b.y-a.y)}
+    /* 나란한 상자 → 흐름·비교·KPI, 아니면 상자별로 읽기 (열이 섞이지 않게) */
+    if(lay&&lay.rows.length){const vp=page.getViewport({scale:1}),inF=c=>lay.figs.some(f=>c.x0<f.x1&&c.x1>f.x0&&c.y0<f.y1&&c.y1>f.y0);
+      const cs=lay.cards.map(c=>({...c,ls:[]})),A=c=>(c.x1-c.x0)*(c.y1-c.y0);
+      for(const l of lines){if(l.fig)continue;const [ax,ay]=vp.convertToViewportPoint(l.x0,l.y),[bx]=vp.convertToViewportPoint(l.x1,l.y),cx=(ax+bx)/2,cy=ay-l.h*0.35;
+        let best=null;for(const c of cs)if(cx>=c.x0-2&&cx<=c.x1+2&&cy>=c.y0-2&&cy<=c.y1+2&&(!best||A(c)<A(best)))best=c;if(best)best.ls.push(l)}
+      const KN=/^[-+]?[\d.,]+\s?(?:%p?|배|건|대|명|원|억|만|천|시간|h|분|일|개월|년|점|ppm|x|X|pt)?$/;
+      for(const r of lay.rows){const m=r.idx.map(i=>cs[i]);if(m.some(c=>inF(c)||!c.ls.length))continue;
+        m.forEach(c=>c.ls.sort((a,b)=>b.y-a.y||a.x0-b.x0));const top=Math.max(...m.flatMap(c=>c.ls.map(l=>l.y))),n=m.length,cl=t=>t.replace(/\|/g,'/');let md='';
+        if(n<=4&&m.every(c=>c.ls.length===2&&c.ls.filter(l=>KN.test(l.t)).length===1))md=m.map(c=>{const v=c.ls.find(l=>KN.test(l.t)),o=c.ls.find(l=>l!==v);return `! ${v.t} | ${cl(o.t)}`}).join('\n');
+        else if(n>=3&&n<=7&&m.every(c=>c.ls.length<=2&&c.ls.every(l=>l.t.length<=40))&&(r.arrows.every(Boolean)||m.every(c=>c.chev)))md='flow: '+m.map(c=>c.ls.map(l=>l.t.replace(/\s*(?:>|→|->)\s*/g,' ')).join(': ')).join(' > ');
+        else if(n<=3&&m.every(c=>c.ls.length>=3&&c.ls[0].t.length<=20))md='compare: '+m.map(c=>`${c.ls[0].t.replace(/[|=;]/g,'/')}=${c.ls.slice(1,7).map(l=>l.t.replace(/[|;]/g,'/').replace(/=/g,'-')).join('; ')}`).join(' | ');
+        if(md){const used=new Set(m.flatMap(c=>c.ls));for(let j=lines.length-1;j>=0;j--)if(used.has(lines[j]))lines.splice(j,1);lines.push({fig:'ent',md,cap:'',t:'',h:0,hs:[...used].map(l=>l.h),y:top+0.01,x0:0,x1:0});m.forEach(c=>c.ls=[])}
+        else{let k=0;m.forEach(c=>c.ls.forEach(l=>{l.y=top-(k++)*0.001}))}}
+      lines.sort((a,b)=>b.y-a.y)}
     if(lines.length){const mx=Math.max(...lines.map(l=>l.x1));lines.forEach(l=>{l.mx=mx});pages.push(lines)}}
   if(!pages.length)throw new Error('글자를 찾지 못함 (스캔한 이미지 PDF는 못 읽음)');
   const fix=t=>t.replace(/\s+([)\]}.,%])/g,'$1').replace(/([(\[{])\s+/g,'$1');
   pages.forEach(ls=>ls.forEach(l=>{l.t=fix(l.t)}));
   /* 여러 쪽에 반복되는 머리말·꼬리말 줄 제거 */
   if(pages.length>=3){const key=t=>t.replace(/\s*\d+\s*$/,'').trim(),cnt={};
-    pages.forEach(ls=>new Set(ls.map(l=>key(l.t))).forEach(k=>{cnt[k]=(cnt[k]||0)+1}));
+    pages.forEach(ls=>new Set(ls.filter(l=>!l.fig).map(l=>key(l.t))).forEach(k=>{cnt[k]=(cnt[k]||0)+1}));
     const lim=Math.max(2,Math.ceil(pages.length*0.5));
-    pages.forEach((ls,i)=>{if(i===0)return;for(let j=ls.length-1;j>=0;j--)if(cnt[key(ls[j].t)]>=lim)ls.splice(j,1)})}
+    pages.forEach((ls,i)=>{if(i===0)return;for(let j=ls.length-1;j>=0;j--)if(!ls[j].fig&&cnt[key(ls[j].t)]>=lim)ls.splice(j,1)})}
   const safe=t=>t.replace(/^([#!>|])/,m=>({'#':'＃','!':'！','>':'＞','|':'｜'})[m]).replace(/^bar:/i,'bar：');
   const BUL=/^\s*(?:[•●○◦▪■□◆◇▶►‣∙·\-–—*]|\d{1,2}[.)]|[①-⑳]|[가-하][.)])\s*(.+)$/;
   const END=/(?:[.。!?:;]|[다음임함됨요죠]\.?)$/;
   const word=t=>/[가-힣A-Za-z]{2,}/.test(t)&&t.length<=70;
   const all=[];pages.forEach((ls,pi)=>ls.forEach(l=>all.push({...l,p:pi})));
-  const hs=all.map(l=>l.h).sort((x,y)=>x-y),bodyH=hs[Math.floor(hs.length/2)]||10;
+  const hs=all.flatMap(l=>l.fig==='ent'?l.hs:l.fig?[]:[l.h]).sort((x,y)=>x-y),bodyH=hs[Math.floor(hs.length/2)]||10;
   const near=(x,y)=>Math.abs(x-y)<=Math.max(0.6,y*0.04);
   /* 문서 제목: 첫 쪽에서 가장 큰 글자 줄 */
   const p0=all.filter(l=>l.p===0&&word(l.t)),mx0=Math.max(0,...p0.map(l=>l.h));
@@ -1684,13 +1899,20 @@ async function readPdf(buf,fname){
   const secH=Object.keys(sizes).map(Number).filter(z=>sizes[z]>=2).sort((x,y)=>y-x)[0];
   const isHead=l=>l!==tl&&secH!=null&&near(l.h,secH)&&word(l.t);
   const strip=t=>t.replace(/^\s*(?:\d+(?:\.\d+)*[.)]?|[IVX]+\.|제?\s*\d+\s*장)\s+/,'');
-  const body=ls=>{const out=[];let para='',prev=null,bul=false;const flush=()=>{if(para){out.push((bul?'- ':'')+(para.length>400?para.slice(0,400)+'…':para));para='';bul=false}};
-    for(const l of ls){const t=l.t,m=t.match(BUL);
-      const wrap=!m&&prev&&para&&l.p===prev.p&&prev.t.length>=25&&prev.x1>=prev.mx*0.85&&Math.abs(l.x0-(bul?prev.bx:prev.x0))<14&&!END.test(para);
+  const NUM=/^[-+]?[\d.,]+\s?(?:%p?|배|건|대|명|원|억|만|천|시간|h|분|일|개월|년|점|ppm|x|X|pt)?$/;
+  const kpiPass=ls=>{const o=[];for(let i=0;i<ls.length;i++){const l=ls[i];
+      if(!l.fig&&NUM.test(l.t)){let j=i;while(j<ls.length&&!ls[j].fig&&NUM.test(ls[j].t)&&j-i<4)j++;const n=j-i,labs=ls.slice(j,j+n);
+        if(n>=2&&labs.length===n&&labs.every(x=>!x.fig&&!NUM.test(x.t)&&x.t.length<=30)){for(let k=0;k<n;k++)o.push({kpi:ls[i+k].t,t:labs[k].t,p:l.p});i=j+n-1;continue}}
+      o.push(l)}return o};
+  const body=ls0=>{const ls=kpiPass(ls0),out=[];let para='',prev=null,bul=false;const flush=()=>{if(para){out.push((bul?'- ':'')+(para.length>400?para.slice(0,400)+'…':para));para='';bul=false}};
+    for(const l of ls){if(l.fig){flush();out.push(l.fig==='ent'?l.md:`![${(l.cap||'').replace(/[\[\]()]/g,'')}](img:${l.fig})`);prev=null;continue}
+      if(l.kpi){flush();out.push(`! ${l.kpi} | ${safe(l.t).replace(/\|/g,'/')}`);prev=null;continue}
+      const t=l.t,m=t.match(BUL);
+      const wrap=!m&&prev&&para&&l.p===prev.p&&!l.seg&&!prev.seg&&prev.t.length>=25&&prev.x1>=prev.mx*0.85&&Math.abs(l.x0-(bul?prev.bx:prev.x0))<14&&!END.test(para)&&!/^[^\s:：]{1,12}\s*[:：]/.test(t);
       if(m){flush();para=safe(m[1]);bul=true;prev={...l,bx:l.x0+(t.length-m[1].length)*l.h*0.5};continue}
       if(wrap){para+=' '+t;prev={...l,bx:prev.bx};continue}
       flush();para=safe(t);prev=l}
-    flush();return out.slice(0,12)};
+    flush();return out.slice(0,14)};
   let title=tl?tl.t.slice(0,80):'',sub='';const secs=[];let cur=null,pre=[],pend=[];
   const push=()=>{if(cur){secs.push(`## ${cur.lb?`[${safe(cur.lb)}] `:''}${safe(cur.t)}\n${body(cur.b).join('\n')}`);cur=null}};
   const flushPend=()=>{if(pend.length){(cur?cur.b:pre).push(...pend);pend=[]}};
@@ -1698,19 +1920,20 @@ async function readPdf(buf,fname){
     for(const l of all){if(l===tl)continue;
       if(pend.length&&pend[0].p!==l.p)flushPend();
       if(isHead(l)){if(cur&&!cur.b.length&&!pend.length&&cur.p===l.p&&cur.t.length<40){cur.t+=' '+l.t;continue}
-        push();const lb=pend.length===1&&pend[0].t.length<=20?pend.shift().t:'';flushPend();
+        push();const lb=pend.length===1&&!pend[0].fig&&pend[0].t.length<=20?pend.shift().t:'';flushPend();
         cur={t:strip(l.t).slice(0,80)||l.t,lb,b:[],p:l.p};continue}
       if(cur&&l.p!==cur.p)pend.push(l);else if(cur)cur.b.push(l);else pre.push(l)}
     flushPend();push();
-    const pt=pre.map(l=>l.t).filter(t=>!/^[\d.\s\-\/]+$/.test(t));
-    if(pt.length){if(pt.length<=4&&pt.every(t=>t.length<=120))sub=pt.find(t=>t.length>=12)||pt[0];else secs.unshift(`## 개요\n${body(pre).join('\n')}`)}}
+    const pt=pre.filter(l=>!l.fig).map(l=>l.t).filter(t=>t&&!/^[\d.\s\-\/]+$/.test(t)),pf=pre.some(l=>l.fig);
+    if(pt.length&&pt.length<=4&&pt.every(t=>t.length<=120)){sub=pt.find(t=>t.length>=12)||pt[0];if(pf)secs.unshift(`## 개요\n${body(pre.filter(l=>l.fig)).join('\n')}`)}
+    else if(pt.length||pf)secs.unshift(`## 개요\n${body(pre).join('\n')}`)}
   else{
     pages.forEach((ls,i)=>{const rest=ls.filter(l=>!(i===0&&tl&&l.t===tl.t));if(!rest.length)return;
       if(i===0&&tl&&rest.length<=2){sub=rest[0].t.slice(0,120);return}
       const k=rest[0].t.length<=40&&word(rest[0].t)?0:-1;
       secs.push(`## ${safe(k===0?strip(rest[0].t):`${i+1}쪽`)}\n${body(rest.slice(k+1).map(l=>({...l,p:i}))).join('\n')}`)})}
   if(!secs.length)secs.push(`## ${safe(title||short(fname))}\n${body(all).join('\n')}`);
-  return {md:secs.slice(0,40).join('\n\n'),summary:`PDF ${pages.length}쪽`+(doc.numPages>N?` (앞 ${N}쪽만)`:''),title:title||short(fname),sub}}
+  return {md:secs.slice(0,40).join('\n\n'),summary:`PDF ${pages.length}쪽`+(nfig?` · 그림 ${nfig}개`:'')+(doc.numPages>N?` (앞 ${N}쪽만)`:''),title:title||short(fname),sub}}
 
 function parseCSV(t){
   const dl=(t.split('\n')[0].match(/\t/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?'\t':',';
@@ -1724,7 +1947,52 @@ function parseCSV(t){
 function decode(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){try{return new TextDecoder('euc-kr').decode(buf)}catch(_){return new TextDecoder().decode(buf)}}}
 
 let ATT=[],APPLIED=false;
+/* 규칙으로 구조 잡기 (AI 없이): 날짜 목록→타임라인, 단계→흐름, AS-IS/TO-BE→비교, 숫자 목록→KPI */
+const AS_PAIRS=[['AS-IS','TO-BE'],['기존','개선'],['현재','목표'],['현행','개선안'],['Before','After'],['변경 전','변경 후'],['도입 전','도입 후'],['문제점','개선안'],['문제','해결']];
+const AS_RE=new RegExp('^(?:\\*\\*)?('+AS_PAIRS.flat().map(w=>w.replace(/[-\s]/g,'[-\\s]?')).join('|')+')(?:\\*\\*)?\\s*(?:[:：)\\]]\\s*(.*))?$','i');
+const asKey=w=>AS_PAIRS.flat().find(x=>x.replace(/[-\s]/g,'').toLowerCase()===w.replace(/[-\s]/g,'').toLowerCase())||w;
+const DATE_RE=/^((?:\d{4}\s?[.\-/년]\s?\d{1,2}(?:\s?[.\-/월]\s?\d{1,2}일?)?\.?|\d{4}\s?년|\d{4}\s?[Hh][12]|\d{2,4}\s?[Qq][1-4]|[Qq][1-4](?:\s?\d{2,4})?|[1-4]\s?[Qq](?:\s?['’]?\d{2,4})?|[1-4]\s?분기|[상하]반기|\d{1,2}\s?월(?:\s?\d{1,2}\s?일)?|\d{1,2}\/\d{1,2}|W\d{1,2}|\d{1,2}\s?주차|D[-+]\d+))\s*(?:[:：|·\-–—)]\s*)?(.+)$/;
+const STEP_RE=/^(?:STEP\s*\d+|Step\s*\d+|\d+\s*단계|[①-⑳]|\(\d+\)|\d+\))\s*[.:：)\-–]?\s*(.+)$/;
+const NUMU=/([-+]?\d[\d,]*(?:\.\d+)?\s?(?:%p|%|배|건|대|명|원|억원?|만원?|천원?|시간|h|분|초|일|개월|년|점|ppm|pt|x|X|°C|℃|mm|nm|kW|MW))(?![\w가-힣])/g;
+function autoStructure(md){
+  const L=md.split('\n'),out=[];const plain=l=>l.trim()&&!/^(#|!|>|\||bar\s*:|flow\s*:|timeline\s*:|compare\s*:|```)/i.test(l.trim());
+  const txt=l=>l.trim().replace(/^[-*•·]\s+/,'').trim();const esc=t=>t.replace(/[|=]/g,'/').replace(/;/g,',');
+  for(let i=0;i<L.length;){
+    if(!plain(L[i])){out.push(L[i]);i++;continue}
+    const isB=l=>/^\s*[-*•·]\s/.test(l),hdr=l=>AS_RE.test(txt(l));
+    /* 같은 종류(글머리표 줄끼리, 일반 줄끼리)로 묶음. AS-IS 머리말 아래 글머리표는 함께 */
+    let j=i+1;while(j<L.length&&plain(L[j])&&(isB(L[j])===isB(L[i])||hdr(L[i])||hdr(L[j])||run0(L,i,j)))j++;
+    const run=L.slice(i,j),items=run.map(txt);i=j;
+    out.push(...structRun(run,items,esc))}
+  return out.join('\n')}
+function run0(L,i,j){for(let k=i;k<j;k++)if(AS_RE.test(L[k].trim().replace(/^[-*•·]\s+/,'')))return true;return false}
+function structRun(run,items,esc){
+  const n=items.length,res=[];
+  /* AS-IS: … / TO-BE: … 한 줄 형식, 또는 머리말 줄 + 아래 목록 */
+  const cm=[];let k=0,ok=n>=2;
+  while(k<n&&ok){const m=items[k].match(AS_RE);if(!m){ok=false;break}
+    const col={h:asKey(m[1]),list:[]};if(m[2]){col.list=m[2].split(/\s*(?:;|·|,\s|\/\s)\s*/).filter(Boolean)}k++;
+    while(k<n&&!AS_RE.test(items[k])&&/^\s*[-*•·]\s/.test(run[k])){col.list.push(items[k]);k++}
+    if(!col.list.length){ok=false;break}cm.push(col)}
+  if(ok&&cm.length>=2&&cm.length<=3&&k===n&&AS_PAIRS.some(pr=>pr.includes(cm[0].h)&&pr.includes(cm[1].h)))
+    return ['compare: '+cm.map(c=>`${esc(c.h)}=${c.list.slice(0,5).map(esc).join('; ')}`).join(' | ')];
+  if(n>=3&&n<=8){
+    const ds=items.map(t=>t.match(DATE_RE));
+    if(ds.every(m=>m&&m[2].length<=40))return ['timeline: '+ds.map(m=>`${esc(m[1].trim())}=${esc(m[2].trim())}`).join(' | ')];
+    const ss=items.map(t=>t.match(STEP_RE));
+    if(ss.every(m=>m&&(m[1].length<=40||(fsplit(m[1])[1]&&m[1].length<=70)))&&n<=7)return ['flow: '+ss.map(m=>m[1].trim().replace(/\s*(?:>|→|->)\s*/g,' ')).join(' > ')];
+  }
+  if(n>=2&&n<=4){
+    /* "설명 값" 또는 "설명: 값" 처럼 숫자가 끝에 올 때만 (뒤에 말이 붙으면 뜻이 바뀔 수 있어 그대로 둠) */
+    const ks=items.map(t=>{if(t.length>24||DATE_RE.test(t))return null;const nm=t.match(NUMU);if(!nm||nm.length!==1)return null;
+      const m=t.match(new RegExp('^(.{2,20}?)\\s*[:：]?\\s*'+nm[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'));if(!m)return null;
+      const lab=m[1].replace(/[\s:：,·\-]+$/,'').trim();return lab.length>=2&&lab.split(' ').length<=4?[nm[0].replace(/\s/g,''),lab]:null});
+    if(ks.every(Boolean))return ks.map(([v,l])=>`! ${v} | ${l.replace(/\|/g,'/')}`)}
+  /* 한 줄 화살표 사슬: A → B → C */
+  return run.map((l,x)=>{const t=items[x],parts=t.split(/\s*(?:→|->|⇒|▶)\s*/);
+    return parts.length>=3&&parts.length<=7&&parts.every(q=>q&&q.length<=20)?'flow: '+parts.join(' > '):l})}
 const pend=()=>ATT.length?`# ${ATT[0].title}${ATT[0].sub?'\n'+ATT[0].sub:''}\n`+ATT.map(a=>a.chunk).join(''):'';
+if(/[?&]debug/.test(location.search))window.__pend=()=>pend();
 function curName(){const sel=String(S.sel[S.tab]);if(sel.startsWith('my:'))return (pj(sel.slice(3))||{}).name||'내 디자인';const p=preset(S.tab,sel);return p?p.name:'직접 편집한 DESIGN.md'}
 function syncGo(){const has=ATT.length>0,done=has&&!S.sample&&S.src===pend();
   $('smp').textContent=S.sample?'지금은 예시 데이터로 보는 중':'';$('smp').hidden=!$('smp').textContent;
@@ -1749,7 +2017,7 @@ async function attach(files){
       else if(ext==='xls'||ext==='ppt')throw new Error('예전 형식이라 못 읽음, .xlsx / .pptx로 다시 저장해서 첨부');
       else throw new Error('지원하지 않는 형식');
       if(!r.md.trim())throw new Error('읽을 내용이 없음');
-      const chunk=`\n\n${r.md.trim()}\n`;added++;
+      const chunk=`\n\n${autoStructure(r.md.trim())}\n`;added++;
       ATT.push({name:f.name,summary:r.summary,chunk,title:r.title,sub:r.sub||''})}
     catch(e){fails.push(`${f.name}: ${e&&e.message||e}`)}}
   if(added){chips();syncGo()}
@@ -1951,7 +2219,7 @@ function start(data){
   const m={...st,...(data||{})};
   S={...S,...m,sel:{...S.sel,...(m.sel||{})},md:{...S.md,...(m.md||{})}};
   if(!S.src&&S.sample!==false){S.src=SAMPLE;S.sample=true}
-  loadPJ();
+  loadPJ();loadAssets(S.src).then(ok=>{if(ok&&(S.view==='ppt'||S.view==='html'))update()});
   S.view='';const h=location.hash.slice(1);setView(VIEWS.includes(h)?h:'home');
   window.claude?.hot?.snapshot?.(()=>S);
   document.fonts?.ready.then(()=>{if(S.tab==='ppt')fit($('stage'))});
