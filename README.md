@@ -45,7 +45,7 @@ studio/           DESIGN.md 스튜디오
 
 1. 첫 화면에서 보고서 PPT 또는 웹 리포트를 고름
 2. 위쪽 한 줄에서 좌우로 넘기며 DESIGN.md 카드 하나를 고름
-3. 왼쪽 위 **파일 첨부**로 엑셀(.xlsx) · 파워포인트(.pptx) · CSV를 넣음 (화면에 끌어다 놓아도 됨, 안 넣으면 예시 데이터로 보임)
+3. 왼쪽 위 **파일 첨부**로 엑셀(.xlsx) · 파워포인트(.pptx) · PDF · CSV를 넣음 (화면에 끌어다 놓아도 됨, 안 넣으면 예시 데이터로 보임)
 4. `.pptx 받기` / `.html 받기` / `HTML 복사`
 
 ### 내용 형식
@@ -67,6 +67,7 @@ bar: A=10, B=20         → 막대 비교
 
 - 첨부한 파일과 입력한 내용은 **브라우저 안에서만** 처리되고 어디에도 업로드되지 않음.
 - 입력 내용은 같은 브라우저의 localStorage에만 임시 저장됨.
+- 엑셀은 시트마다, 파워포인트는 슬라이드마다, PDF는 제목 크기로 나눈 단락마다 섹션 하나가 됨. PDF는 글자만 읽고(그림·표 모양은 빠짐), 스캔한 이미지 PDF나 암호 걸린 PDF는 못 읽음.
 - 'AI로 형식 맞추기' 버튼은 claude.ai 안에서 열었을 때만 보임 (이 GitHub Pages 버전에는 없음).
 - 서체는 Google Fonts에서 불러옴. 네트워크에서 막혀 있으면 시스템 서체로 대체됨.
 
@@ -81,6 +82,7 @@ DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 �
 
 - [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 3.12.0 — MIT
 - [JSZip](https://github.com/Stuk/jszip) 3.10.1 — MIT 또는 GPLv3 중 선택, 여기서는 MIT
+- [pdf.js](https://github.com/mozilla/pdf.js) 3.11.174 (`pdf.min.js`, `pdf.worker.min.js`, `cmaps/`) — Apache-2.0
 
 ## 배포 메모
 

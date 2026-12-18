@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T16:20">
+<meta name="build" content="2026-12-18T16:40">
 <title>DESIGN.md 스튜디오</title>
-<meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
+<meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap">
@@ -112,8 +112,8 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <section class="box att" id="att" aria-labelledby="h-att">
   <h2 id="h-att">내 자료</h2>
   <label class="btn pri" for="file">파일 첨부</label>
-  <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.csv,.tsv,.txt,.md,.xls,.ppt" hidden>
-  <p class="help">엑셀·파워포인트·CSV, 여러 개 가능. 화면에 끌어다 놓아도 됨</p>
+  <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.pdf,.csv,.tsv,.txt,.md,.xls,.ppt" hidden>
+  <p class="help">엑셀·파워포인트·PDF·CSV, 여러 개 가능. 화면에 끌어다 놓아도 됨</p>
   <p class="smp" id="smp">지금은 예시 데이터로 보는 중</p>
   <p class="ast" id="ast" role="status" aria-live="polite"></p>
   <ul class="chips" id="chips" aria-label="첨부한 파일"></ul>
@@ -1629,6 +1629,80 @@ async function readPptx(buf,fname){
   const md=slides.map(sl=>{const its=sl.items;if(!sl.title){const f=its.findIndex(t=>typeof t==='string');sl.title=f>=0?its.splice(f,1)[0]:'슬라이드 '+sl.n}
     return [`## ${sl.label?'['+sl.label.replace(/[\[\]]/g,'')+'] ':''}${sl.title}`,...its.slice(0,10).map(t=>typeof t==='object'?`! ${t.kpi} | ${t.l.replace(/\|/g,'/')}`:t.length>90?t:'- '+t),...sl.blocks].join('\n')}).join('\n\n');
   return {md,summary:`슬라이드 ${slides.length}장`+(tables?` · 표 ${tables}`:'')+(charts?` · 차트 ${charts}`:''),title:title||short(fname),sub}}
+/* PDF: 페이지마다 가장 큰 글자 줄을 제목으로, 나머지를 불릿·문단으로 */
+const PDFCDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';let PDFSRC='';
+async function loadPdf(){
+  if(window.pdfjsLib&&PDFSRC)return;
+  await loadScript('vendor/pdf.min.js').then(()=>{if(!window.pdfjsLib)throw 0;PDFSRC=new URL('vendor/',location.href).href})
+    .catch(()=>loadScript(PDFCDN+'pdf.min.js').then(()=>{PDFSRC=PDFCDN})).catch(()=>{});
+  if(!window.pdfjsLib)throw new Error('파일을 읽는 도구(pdf.js)를 불러오지 못함. 새로고침 후 다시 해보고, 계속 안 되면 네트워크에서 막힌 것일 수 있음');
+  pdfjsLib.GlobalWorkerOptions.workerSrc=PDFSRC+'pdf.worker.min.js'}
+async function readPdf(buf,fname){
+  await loadPdf();
+  let doc;
+  try{doc=await pdfjsLib.getDocument({data:new Uint8Array(buf),cMapUrl:PDFSRC+'cmaps/',cMapPacked:true,isEvalSupported:false}).promise}
+  catch(e){throw new Error(/password/i.test(e&&e.name||'')?'암호가 걸린 PDF라 못 읽음':'PDF를 열지 못함')}
+  const N=Math.min(doc.numPages,60),pages=[];
+  for(let i=1;i<=N;i++){
+    const tc=await (await doc.getPage(i)).getTextContent();const rows=[];
+    for(const it of tc.items){const s=it.str;if(!s||!s.trim())continue;const t=it.transform,h=Math.hypot(t[2],t[3])||it.height||10,x=t[4],y=t[5];
+      let r=rows.find(r=>Math.abs(r.y-y)<=Math.min(r.h,h)*0.5);if(!r){r={y,h,parts:[]};rows.push(r)}r.h=Math.max(r.h,h);r.parts.push({x,w:it.width||0,s,h})}
+    rows.sort((a,b)=>b.y-a.y);
+    const lines=rows.map(r=>{r.parts.sort((a,b)=>a.x-b.x);let out='',end=null;
+        for(const p of r.parts){if(end!=null&&p.x-end>p.h*0.2&&!/\s$/.test(out)&&!/^\s/.test(p.s))out+=' ';out+=p.s;end=p.x+p.w}
+        const lp=r.parts[r.parts.length-1];return {h:Math.round(r.h*10)/10,t:out.replace(/\s+/g,' ').trim(),x0:r.parts[0].x,x1:lp.x+lp.w}})
+      .filter(l=>l.t&&!/^[-–—\s]*\d{1,3}[-–—\s]*$/.test(l.t)&&!/^\d+\s*\/\s*\d+$/.test(l.t));
+    if(lines.length){const mx=Math.max(...lines.map(l=>l.x1));lines.forEach(l=>{l.mx=mx});pages.push(lines)}}
+  if(!pages.length)throw new Error('글자를 찾지 못함 (스캔한 이미지 PDF는 못 읽음)');
+  const fix=t=>t.replace(/\s+([)\]}.,%])/g,'$1').replace(/([(\[{])\s+/g,'$1');
+  pages.forEach(ls=>ls.forEach(l=>{l.t=fix(l.t)}));
+  /* 여러 쪽에 반복되는 머리말·꼬리말 줄 제거 */
+  if(pages.length>=3){const key=t=>t.replace(/\s*\d+\s*$/,'').trim(),cnt={};
+    pages.forEach(ls=>new Set(ls.map(l=>key(l.t))).forEach(k=>{cnt[k]=(cnt[k]||0)+1}));
+    const lim=Math.max(2,Math.ceil(pages.length*0.5));
+    pages.forEach((ls,i)=>{if(i===0)return;for(let j=ls.length-1;j>=0;j--)if(cnt[key(ls[j].t)]>=lim)ls.splice(j,1)})}
+  const safe=t=>t.replace(/^([#!>|])/,m=>({'#':'＃','!':'！','>':'＞','|':'｜'})[m]).replace(/^bar:/i,'bar：');
+  const BUL=/^\s*(?:[•●○◦▪■□◆◇▶►‣∙·\-–—*]|\d{1,2}[.)]|[①-⑳]|[가-하][.)])\s*(.+)$/;
+  const END=/(?:[.。!?:;]|[다음임함됨요죠]\.?)$/;
+  const word=t=>/[가-힣A-Za-z]{2,}/.test(t)&&t.length<=70;
+  const all=[];pages.forEach((ls,pi)=>ls.forEach(l=>all.push({...l,p:pi})));
+  const hs=all.map(l=>l.h).sort((x,y)=>x-y),bodyH=hs[Math.floor(hs.length/2)]||10;
+  const near=(x,y)=>Math.abs(x-y)<=Math.max(0.6,y*0.04);
+  /* 문서 제목: 첫 쪽에서 가장 큰 글자 줄 */
+  const p0=all.filter(l=>l.p===0&&word(l.t)),mx0=Math.max(0,...p0.map(l=>l.h));
+  const tl=mx0>=bodyH*1.15?p0.find(l=>l.h===mx0):null;
+  /* 섹션 제목 크기: 본문보다 크고 두 번 이상 나오는 크기 중 가장 큰 것 */
+  const sizes={};all.forEach(l=>{if(l!==tl&&word(l.t)&&l.h>=bodyH*1.12){const k=Object.keys(sizes).find(z=>near(+z,l.h))||l.h;sizes[k]=(sizes[k]||0)+1}});
+  const secH=Object.keys(sizes).map(Number).filter(z=>sizes[z]>=2).sort((x,y)=>y-x)[0];
+  const isHead=l=>l!==tl&&secH!=null&&near(l.h,secH)&&word(l.t);
+  const strip=t=>t.replace(/^\s*(?:\d+(?:\.\d+)*[.)]?|[IVX]+\.|제?\s*\d+\s*장)\s+/,'');
+  const body=ls=>{const out=[];let para='',prev=null,bul=false;const flush=()=>{if(para){out.push((bul?'- ':'')+(para.length>400?para.slice(0,400)+'…':para));para='';bul=false}};
+    for(const l of ls){const t=l.t,m=t.match(BUL);
+      const wrap=prev&&para&&l.p===prev.p&&prev.x1>=prev.mx*0.85&&Math.abs(l.x0-(bul?prev.bx:prev.x0))<14&&!END.test(para);
+      if(m&&!wrap){flush();para=safe(m[1]);bul=true;prev={...l,bx:l.x0+(t.length-m[1].length)*l.h*0.5};continue}
+      if(wrap){para+=' '+t;prev={...l,bx:prev.bx};continue}
+      flush();para=safe(t);prev=l}
+    flush();return out.slice(0,12)};
+  let title=tl?tl.t.slice(0,80):'',sub='';const secs=[];let cur=null,pre=[],pend=[];
+  const push=()=>{if(cur){secs.push(`## ${cur.lb?`[${safe(cur.lb)}] `:''}${safe(cur.t)}\n${body(cur.b).join('\n')}`);cur=null}};
+  const flushPend=()=>{if(pend.length){(cur?cur.b:pre).push(...pend);pend=[]}};
+  if(secH!=null){
+    for(const l of all){if(l===tl)continue;
+      if(pend.length&&pend[0].p!==l.p)flushPend();
+      if(isHead(l)){if(cur&&!cur.b.length&&!pend.length&&cur.p===l.p&&cur.t.length<40){cur.t+=' '+l.t;continue}
+        push();const lb=pend.length===1&&pend[0].t.length<=20?pend.shift().t:'';flushPend();
+        cur={t:strip(l.t).slice(0,80)||l.t,lb,b:[],p:l.p};continue}
+      if(cur&&l.p!==cur.p)pend.push(l);else if(cur)cur.b.push(l);else pre.push(l)}
+    flushPend();push();
+    const pt=pre.map(l=>l.t).filter(t=>!/^[\d.\s\-\/]+$/.test(t));
+    if(pt.length){if(pt.length<=4&&pt.every(t=>t.length<=120))sub=pt.find(t=>t.length>=12)||pt[0];else secs.unshift(`## 개요\n${body(pre).join('\n')}`)}}
+  else{
+    pages.forEach((ls,i)=>{const rest=ls.filter(l=>!(i===0&&tl&&l.t===tl.t));if(!rest.length)return;
+      if(i===0&&tl&&rest.length<=2){sub=rest[0].t.slice(0,120);return}
+      const k=rest[0].t.length<=40&&word(rest[0].t)?0:-1;
+      secs.push(`## ${safe(k===0?strip(rest[0].t):`${i+1}쪽`)}\n${body(rest.slice(k+1).map(l=>({...l,p:i}))).join('\n')}`)})}
+  if(!secs.length)secs.push(`## ${safe(title||short(fname))}\n${body(all).join('\n')}`);
+  return {md:secs.slice(0,40).join('\n\n'),summary:`PDF ${pages.length}쪽`+(doc.numPages>N?` (앞 ${N}쪽만)`:''),title:title||short(fname),sub}}
 
 function parseCSV(t){
   const dl=(t.split('\n')[0].match(/\t/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?'\t':',';
@@ -1654,6 +1728,7 @@ async function attach(files){
       const buf=await f.arrayBuffer();let r;
       if(ext==='xlsx'||ext==='xlsm')r=await readXlsx(buf,f.name);
       else if(ext==='pptx')r=await readPptx(buf,f.name);
+      else if(ext==='pdf')r=await readPdf(buf,f.name);
       else if(ext==='csv'||ext==='tsv'){const md=gridToMd(parseCSV(decode(buf)),short(f.name),'CSV');r={md,summary:'표 1개',title:short(f.name)}}
       else if(ext==='txt'||ext==='md'){const t=decode(buf).trim();r={md:/^#{1,2}\s/m.test(t)?t:`## ${short(f.name)}\n${t}`,summary:'텍스트',title:short(f.name)}}
       else if(ext==='xls'||ext==='ppt')throw new Error('예전 형식이라 못 읽음, .xlsx / .pptx로 다시 저장해서 첨부');
