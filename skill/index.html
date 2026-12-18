@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-19T00:10">
+<meta name="build" content="2026-12-19T00:30">
 <title>디자인 스킬 만들기</title>
 <meta name="claude:search" content="디자인 스킬 만들기. 보고서 PPT 또는 웹 리포트를 고르고, DESIGN.md 디자인과 템플릿(1장 1주제, 4분할)을 고르면 디자인이 입혀진 완성 템플릿 HTML, 쓰는 법, DESIGN.md 원문을 합친 SKILL.md 파일을 바로 받음. 받은 파일은 회사 AI에 스킬로 설치함. 미리보기 화면이 있음.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +40,16 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 48px;display:grid;gap:14px
 .tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .tp{border:1.5px solid var(--ln);border-radius:12px;background:var(--pa);padding:12px 14px;text-align:left;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
 .tp[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent)}
+/* 고른 칸: 진한 테두리 + 옅은 바탕 + 오른쪽 위 체크 */
+.cd,.tp{position:relative}
+.cd[aria-pressed=true],.tp[aria-pressed=true]{border-width:2.5px;background:color-mix(in srgb,var(--ac) 9%,var(--pa))}
+.cd[aria-pressed=true]::after,.tp[aria-pressed=true]::after{content:"✓";position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 3px rgb(0 0 0/.25)}
+.tp[aria-pressed=false]{opacity:.85}
+.tp[hidden],.cd[hidden]{display:none}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.sum span{background:color-mix(in srgb,var(--ac) 10%,var(--pa));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));border-radius:999px;padding:4px 12px;font-size:14px}
+.sum span em{font-style:normal;color:var(--mu);margin-right:6px}
+.sum span b{color:var(--ac)}
 .tp b{display:block;font-size:16px}.tp small{display:block;color:var(--mu);font-size:13px;line-height:1.4;margin-top:2px}
 .ico{width:72px;aspect-ratio:16/9;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);display:grid;gap:3px;padding:4px}
 .ico.one{grid-template-rows:1fr 2fr}.ico.q4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.ico.web{grid-template-rows:1fr 1fr 1fr}
@@ -73,14 +83,16 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 48px;display:grid;gap:14px
  </section>
  <section class="box" id="tplbox">
   <h2><i>3</i>템플릿 고르기</h2>
-  <p class="hint">슬라이드를 어떤 모양으로 나눌지 골라요.</p>
+  <p class="hint" id="tplhint">슬라이드를 어떤 모양으로 나눌지 골라요. 고른 템플릿에 ✓ 표시가 붙어요.</p>
   <div class="tpls" id="tpls">
    <button class="tp" data-t="one" aria-pressed="true"><span class="ico one"><i></i><i></i></span><span><b>1장 1주제</b><small>슬라이드 한 장에 주제 하나. 화면 발표용</small></span></button>
    <button class="tp" data-t="q4" aria-pressed="false"><span class="ico q4"><i></i><i></i><i></i><i></i></span><span><b>4분할</b><small>한 장을 네 칸으로, 칸마다 주제 하나. 본문 12pt. 인쇄·요약 보고용</small></span></button>
+   <button class="tp" data-t="web" aria-pressed="false" hidden><span class="ico web"><i></i><i></i><i></i></span><span><b>웹 페이지</b><small>위에서 아래로 읽는 한 페이지 리포트</small></span></button>
   </div>
  </section>
  <section class="box">
-  <h2><i id="n4">4</i>스킬 받기</h2>
+  <h2><i>4</i>스킬 받기</h2>
+  <div class="sum" id="sum" aria-live="polite"></div>
   <div class="go"><button class="dl" id="dl" disabled>SKILL.md 받기</button><span class="st" id="st">준비 중…</span></div>
   <ol class="how"><li>받은 파일을 회사 AI에 스킬로 설치해요.</li><li>AI에게 자료를 주고 "이 자료로 보고서 만들어 줘"라고 하면 돼요.</li></ol>
   <div class="pvh"><b>미리보기</b><span>스킬에 들어가는 템플릿이에요. 예시 글은 견본이고, AI가 내 자료로 바꿔 채워요.</span></div>
@@ -101,14 +113,17 @@ function card(d){let T={};try{T=E.tokens(d.md)}catch(e){}
 function render(){
   $('cards').innerHTML=LIST[S.tab].map(card).join('')+(S.up?card(S.up):'')+`<button class="cd up" id="upb"><span class="sw" aria-hidden="true">+</span><span class="nm">DESIGN.md 올리기</span></button>`;
   $('minebox').hidden=!MINE.length;$('mine').innerHTML=MINE.map(card).join('');
-  $('tplbox').hidden=S.tab!=='ppt';$('n4').textContent=S.tab==='ppt'?'4':'3';
-  press($('kind'),'data-k',S.tab);press($('tpls'),'data-t',S.kind);preview()}
-let pt=0;function preview(){clearTimeout(pt);pt=setTimeout(()=>{const d=cur();if(!d)return;
-  try{const f=$('pvf'),old=f.dataset.u;f.dataset.u=URL.createObjectURL(new Blob([E.template(S.kind,S.tab,d.md)],{type:'text/html'}));f.src=f.dataset.u;if(old)setTimeout(()=>URL.revokeObjectURL(old),3000);$('st').textContent=`${d.name} · ${S.tab==='ppt'?(S.kind==='q4'?'4분할':'1장 1주제'):'웹 리포트'}`}catch(e){$('st').textContent='미리보기를 만들지 못했어요: '+(e.message||e)}},60)}
+  const ppt=S.tab==='ppt';document.querySelectorAll('#tpls .tp').forEach(b=>b.hidden=(b.dataset.t==='web')===ppt);
+  $('tplhint').textContent=ppt?'슬라이드를 어떤 모양으로 나눌지 골라요. 고른 템플릿에 ✓ 표시가 붙어요.':'웹 리포트는 템플릿이 하나예요. 그대로 다음 단계로 가면 돼요.';
+  press($('kind'),'data-k',S.tab);press($('tpls'),'data-t',ppt?S.kind:'web');preview()}
+const TPN={one:'1장 1주제',q4:'4분할',web:'웹 페이지'};
+function sum(){const d=cur();$('sum').innerHTML=`<span><em>만들 것</em><b>${S.tab==='ppt'?'보고서 PPT':'웹 리포트'}</b></span><span><em>디자인</em><b>${esc(d?d.name:'-')}</b></span><span><em>템플릿</em><b>${TPN[S.tab==='ppt'?S.kind:'web']}</b></span>`}
+let pt=0;function preview(){sum();clearTimeout(pt);pt=setTimeout(()=>{const d=cur();if(!d)return;
+  try{const f=$('pvf'),old=f.dataset.u;f.dataset.u=URL.createObjectURL(new Blob([E.template(S.kind,S.tab,d.md)],{type:'text/html'}));f.src=f.dataset.u;if(old)setTimeout(()=>URL.revokeObjectURL(old),3000);$('st').textContent=''}catch(e){$('st').textContent='미리보기를 만들지 못했어요: '+(e.message||e)}},60)}
 function fitPv(){const w=$('pv').clientWidth,f=$('pvf'),k=w/1280;f.style.transform=`scale(${k})`;const h=S.tab==='ppt'&&S.kind==='q4'?1280*9/16*2+48:S.tab==='ppt'?5000:6000;f.style.height=h+'px';$('pvw').style.height=Math.round(h*k)+'px'}
 new ResizeObserver(fitPv).observe($('pv'));
 $('kind').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.tab=b.dataset.k;if(S.sel!=='upload'&&!S.sel.startsWith('my:')&&!LIST[S.tab].some(d=>d.id===S.sel))S.sel=LIST[S.tab][0].id;render();fitPv()};
-$('tpls').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.kind=b.dataset.t;press($('tpls'),'data-t',S.kind);preview();fitPv()};
+$('tpls').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t==='web')return;S.kind=b.dataset.t;press($('tpls'),'data-t',S.kind);preview();fitPv()};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.cd');if(!b)return;if(b.id==='upb'){$('file').click();return}S.sel=b.dataset.id;document.querySelectorAll('.cd[data-id]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===S.sel));preview()});
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const md=await f.text();$('file').value='';
   if(!/---|colors|#\s/.test(md)){$('st').textContent='DESIGN.md 형식이 아닌 것 같아요';return}
