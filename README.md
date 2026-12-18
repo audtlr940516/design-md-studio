@@ -28,6 +28,7 @@ studio/           DESIGN.md 스튜디오
 - 주소: https://audtlr940516.github.io/design-md-studio/studio/
 - 보고서 PPT: IBM Carbon · SAP · Oracle 스타일
 - 웹 리포트: Coinbase · Al Jazeera · Cohere 스타일
+- 두 화면 공통: Stripe · ClickHouse · PostHog · NVIDIA · Airtable 스타일
 - 보고서·데이터용 촘촘한 레이아웃: 작은 본문, 2단 배치, 머리말·꼬리말, 작성일
 - 내 DESIGN.md를 붙여넣어 적용 가능 (Google Stitch 형식의 colors / typography / rounded 읽음)
 
@@ -71,7 +72,7 @@ bar: A=10, B=20         → 막대 비교
 
 DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 옮겨 요약한 것이며, 원문을 그대로 싣지 않음. 전용 서체는 공개 서체(IBM Plex Sans KR, Inter, Roboto, Noto Sans/Serif KR 등)로 대체함. 브랜드 이름은 각 소유자의 것이며 이 도구는 해당 회사와 무관함.
 
-- IBM · SAP · Oracle · Coinbase · Al Jazeera · Cohere 스타일 — [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT, 비공식 분석 자료)
+- IBM · SAP · Oracle · Coinbase · Al Jazeera · Cohere · Stripe · ClickHouse · PostHog · NVIDIA · Airtable 스타일 — [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT, Copyright (c) 2026 VoltAgent, 비공식 분석 자료)
 - DESIGN.md 형식 — [google-labs-code/design.md](https://github.com/google-labs-code/design.md)
 
 포함한 라이브러리 (`vendor/`):
