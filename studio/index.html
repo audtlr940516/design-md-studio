@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T22:00">
+<meta name="build" content="2026-12-18T22:30">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,7 +126,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <div class="lab"><h2 id="h-pick">DESIGN.md 고르기</h2><div class="pkn"><button class="btn ic" id="pkp" aria-label="이전 디자인 보기" aria-controls="cards">‹</button><button class="btn ic" id="pkx" aria-label="다음 디자인 보기" aria-controls="cards">›</button></div></div>
   <div class="pk" id="cards"></div>
   <p class="srcl" id="srcl"></p>
-  <details id="mdbox" class="mdx">
+  <details id="mdbox" class="mdx" hidden>
     <summary>DESIGN.md 보기·편집</summary>
     <textarea id="md" spellcheck="false" aria-label="DESIGN.md 편집"></textarea>
     <div class="row"><button class="btn" id="mdr">선택한 프리셋으로 되돌리기</button></div>
@@ -1473,12 +1473,14 @@ const RCSS=`
 .sl:not(.cv) .bd{flex:1 1 auto;min-height:0}
 .sl.L-split:not(.cv) .bd,.sl.L-statement:not(.cv) .bd{align-self:stretch}
 .sl.L-statement:not(.cv) .bd{padding:1.5cqw 0}
-.sl .bd:not(.two)>.blk.gr{flex:1 0 auto}
-.sl .bd:not(.two)>.blk[data-h]{flex:0 0 calc(var(--h)*1%)}
-.sl .bd.two>.blk[data-h]{height:calc(var(--h)*.36cqw)}
+.sl .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.2cqw;flex:0 0 auto}.sl .cg.gr{flex:1 0 auto}
+.sl .cl{display:flex;flex-direction:column;gap:calc(1.4cqw*var(--z,1));min-width:0}
+.sl :is(.bd,.cl)>.blk.gr{flex:1 0 auto}
+.sl .bd>.blk[data-h]{flex:0 0 calc(var(--h)*1%)}
+.sl .cl>.blk[data-h]{flex:0 0 calc(var(--h)*.36cqw)}
 .sl .blk.gr{display:flex;flex-direction:column}
 .sl .blk.gr>*{flex:1 0 auto}
-.sl .bd>.blk{min-height:min-content}
+.sl :is(.bd,.cl)>.blk{min-height:min-content}
 .sl .blk.gr .k{display:flex;flex-direction:column;justify-content:center}
 .sl .blk.gr>.br{align-content:space-evenly}
 .sl .blk.gr .fl li{justify-content:center}
@@ -1486,10 +1488,10 @@ const RCSS=`
 .sl .blk.gr>.fl{max-height:27cqw}.sl.dense .blk.gr>.fl{max-height:22.5cqw}
 .sl .blk.gr>.ul.cards{grid-auto-rows:1fr}
 .sl .blk.gr>.ul.cards li{display:flex;align-items:center}
-.sl .bd:not(.two)>.blk.t-img{flex:1 1 0;min-height:12cqw}
-.sl .bd:not(.two)>.blk.t-img .fg{height:100%;grid-template-rows:minmax(0,1fr)}
-.sl .bd:not(.two)>.blk.t-img .fi{grid-template-rows:minmax(0,1fr) auto;height:100%;min-height:0}
-.sl .bd:not(.two)>.blk.t-img .fi img{width:100%;height:100%;max-height:none;object-fit:contain}
+.sl :is(.bd,.cl)>.blk.t-img{flex:1 1 0;min-height:12cqw}
+.sl :is(.bd,.cl)>.blk.t-img .fg{height:100%;grid-template-rows:minmax(0,1fr)}
+.sl :is(.bd,.cl)>.blk.t-img .fi{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;min-height:0}
+.sl :is(.bd,.cl)>.blk.t-img .fi img{flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 .sl .ct{color:var(--mu);font-weight:400;font-size:.6em}
 .bd .full,.pb .full{grid-column:1/-1}
 .dense .kp{gap:.6em;grid-template-columns:repeat(auto-fit,minmax(7em,1fr))}
@@ -1531,9 +1533,11 @@ function coverHTML(d,T){
   return `<section class="sl cv ${cls(T)}" style="${scv(T,0)}">${conf(T)}${T.sticker?`<div class="stk">${esc(T.sticker)}</div>`:''}<div class="si">${d.kicker||EDR?`<div class="lb"${ed('K','라벨')}>${il(d.kicker)}</div>`:''}<h1${ed('T')}>${hlw(d.title||'제목 없음',T.hlOn)}</h1>${d.sub||EDR?`<p class="sub"${ed('SUB','부제')}>${il(d.sub)}</p>`:''}${T.dense?`<div class="meta">${today()}</div>`:''}</div></section>`}
 const labTxt=(T,i,s)=>T.label==='number'?String(i).padStart(2,'0')+(s.label?' · '+s.label:''):T.label==='section'?s.label:'';
 function slidesHTML(d,T){
-  const pages=paginate(d,T),n=pages.length;
-  return coverHTML(d,T)+pages.map((pg,i)=>{const s=pg.sec,si=pg.si,lt=labTxt(T,si+1,s),auto=twoCol(pg.bs.map(e=>e.b),T),two=pg.bs.some(e=>isHalf(e.b,auto));
-    return `<section class="sl ${cls(T)}${pg.cont?' cont':''}" style="${scv(T,si+1)}"${EDR?` data-s="${si}"`:''}>${conf(T)}<div class="si"><div class="hd">${lt?`<div class="lb">${il(lt)}</div>`:''}<h2${pg.cont?'':ed(si+':H')}>${pg.cont?il(s.title)+' <span class="ct">(계속)</span>':hlw(s.title,T.hlOn)}</h2></div><div class="bd${two?' two':''}">${blocksP(pg.bs,T,si,auto)}</div></div>${T.prog?`<div class="prg" style="width:${((i+1)/n*100).toFixed(1)}%"></div>`:''}<span class="pn">${i+2}</span>${T.dense?`<div class="rf"><span>${il(d.title||'')}</span><span>${i+2}</span></div>`:''}</section>`}).join('')}
+  const L=mkLay(T),pages=paginate(d,T),n=pages.length;
+  return coverHTML(d,T)+pages.map((pg,i)=>{const s=pg.sec,si=pg.si,lt=labTxt(T,si+1,s),auto=twoCol(pg.bs.map(e=>e.b),T),G=L.plan(pg.bs,L.box(lt)).G;
+    // pptx와 같은 2단 나눔: 왼쪽·오른쪽 칸을 직접 만들어 그림과 글이 섞이지 않게 함
+    const body=G.map(g=>g.full?blocksP([g.full],T,si,auto):`<div class="cg${g.all.some(e=>STRETCH(e.b,T))?' gr':''}">${g.cols.map(c=>`<div class="cl">${blocksP(c,T,si,auto)}</div>`).join('')}</div>`).join('');
+    return `<section class="sl ${cls(T)}${pg.cont?' cont':''}" style="${scv(T,si+1)}"${EDR?` data-s="${si}"`:''}>${conf(T)}<div class="si"><div class="hd">${lt?`<div class="lb">${il(lt)}</div>`:''}<h2${pg.cont?'':ed(si+':H')}>${pg.cont?il(s.title)+' <span class="ct">(계속)</span>':hlw(s.title,T.hlOn)}</h2></div><div class="bd">${body}</div></div>${T.prog?`<div class="prg" style="width:${((i+1)/n*100).toFixed(1)}%"></div>`:''}<span class="pn">${i+2}</span>${T.dense?`<div class="rf"><span>${il(d.title||'')}</span><span>${i+2}</span></div>`:''}</section>`}).join('')}
 function meshCSS(T){const g=T.grad.length?T.grad:[T.pr,T.ac];const pos=[[62,0],[74,30],[86,6],[95,38],[100,12]];
   return `linear-gradient(to right,${T.bg} 42%,transparent 74%),linear-gradient(to top,${T.bg} 0%,transparent 45%),`+g.slice(0,5).map((c,j)=>`radial-gradient(30% 70% at ${pos[j][0]}% ${pos[j][1]}%,${c} 0%,transparent 72%)`).join(',')}
 function heroHTML(d,T,withAside){
@@ -1577,10 +1581,10 @@ const loadLib=(local,cdn,g)=>loadScript(local).then(()=>{if(g&&!window[g])throw 
    2) 남는 공간이 있으면 글씨를 키우고(z), 그래도 남으면 그래프·표·그림·카드를 늘림 (cap까지)
    3) 넘치면 다음 "(계속)" 슬라이드로 넘김 (표·목록·문단은 중간에서 나눔) */
 const PW=13.333,PH=7.5;
-const chW=ch=>{const c=ch.codePointAt(0);if(c>=0x1100&&(c<=0x11ff||c>=0x2e80))return .94;if(ch===' ')return .28;if(/[A-Z0-9%#@&]/.test(ch))return .64;if(/[iljfrt.,:;'|!()\[\]]/.test(ch))return .32;return .52};
+const chW=ch=>{const c=ch.codePointAt(0);if(c>=0x1100&&(c<=0x11ff||c>=0x2e80))return 1;if(ch===' ')return .28;if(/[A-Z0-9%#@&]/.test(ch))return .64;if(/[iljfrt.,:;'|!()\[\]]/.test(ch))return .32;return .52};
 const twIn=(s,pt)=>{let e=0;for(const ch of String(s).replace(/\*\*/g,''))e+=chW(ch);return e*pt/72};
-const nLines=(s,w,pt)=>String(s).split('\n').reduce((a,seg)=>a+Math.max(1,Math.ceil(twIn(seg,pt)*1.06/Math.max(.25,w)-.03)),0);
-const lhIn=pt=>pt/72*1.2;
+const nLines=(s,w,pt)=>String(s).split('\n').reduce((a,seg)=>a+Math.max(1,Math.ceil(twIn(seg,pt)*1.1/Math.max(.25,w)-.03)),0);
+const lhIn=pt=>pt/72*1.28;
 const STRETCH=(b,T)=>['kpi','tb','bar','img','flow','tl','cmp'].includes(b.t)||(b.t==='ul'&&T.list==='cards');
 const GROW=(b,T)=>STRETCH(b,T)||b.t==='ul'||b.t==='p';
 const isHalf=(b,auto)=>!!b.o&&b.o.w==='half'||(!(b.o&&b.o.w==='full')&&auto&&!isFull(b));
@@ -1650,7 +1654,7 @@ function mkLay(T){
       else u.cols.forEach((c,ci)=>{if(!c.length)return;const hh=share(c.map(v=>({n:v.h,c:v.c})),Math.max(0,H-colSum(c,v=>v.h)));let yy=y;
         c.forEach((v,j)=>{P.push({e:v.e,x:bx.x+ci*(cw+cg),y:yy,w:cw,h:hh[j],k:kOf(v.e.b,z)});yy+=hh[j]+gap})});
       y+=H+g2});
-    return {P,z,fits:total(ZPAGE)<=room+.01}}
+    return {P,z,G,fits:total(ZPAGE)<=room+.01}}
   return {F,box,plan,nat,M:M_,bottom}}
 /* 넘치는 블록 나누기: 표는 행, 목록·문단은 항목 단위. off = 원래 항목 번호와의 차이 (편집용) */
 const SPLIT=b=>(b.t==='tb'&&b.items.length>2)||((b.t==='ul'||b.t==='p')&&b.items.length>1);
