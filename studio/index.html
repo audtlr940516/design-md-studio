@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T22:45">
+<meta name="build" content="2026-12-18T23:10">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +110,19 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .att .chips li b{grid-area:1/1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.att .chips li span{grid-area:2/1;font-size:12px}.att .chips li button{grid-area:1/2/3/3;align-self:center}
 .ast{font-size:13px;margin:0;color:var(--ink)}.ast:empty{display:none}.ast.err{color:#c8371e;font-weight:600}
 .att label.busy{opacity:.7;pointer-events:none}
+.aib{margin-top:4px;padding-top:10px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:6px;font-size:13px}
+.aib>b{font-size:14px}
+.aib ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.aib li small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.aib .btn{min-height:36px;font-size:13px;padding:0 10px;width:100%}
+.aib .pri2{border-color:var(--ink);font-weight:700}
+.aik{font-size:12px;color:var(--mu)}
+#aidlg{border:0;border-radius:14px;padding:0;width:min(720px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#aidlg::backdrop{background:rgba(0,0,0,.4)}
+.aid{padding:20px;display:flex;flex-direction:column;gap:10px}.aid h3{margin:0;font-size:18px}.aid p{margin:0;font-size:13px;color:var(--mu)}
+#aitx{width:100%;min-height:340px;border:1px solid var(--ln);border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+.aid .aier{color:#c8371e;font-weight:600}.aid .aier:empty{display:none}
+.aid .row{justify-content:flex-end;gap:8px}
 .att .row{margin:0;gap:6px}.att .row .btn{min-height:36px;font-size:13px;padding:0 10px}
 </style>
 <section class="box att" id="att" aria-labelledby="h-att">
@@ -121,7 +134,25 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <ul class="chips" id="chips" aria-label="첨부한 파일"></ul>
   <div class="cvt" id="cvt" hidden><button class="btn pri" id="go">변환하기</button><small id="cvd"></small></div>
   <div class="row"><button class="btn" id="ai" hidden>AI로 형식 맞추기</button><button class="btn" id="undo" hidden>되돌리기</button><button class="btn" id="ex" hidden>예시 데이터로 되돌리기</button></div>
+  <div class="aib" aria-labelledby="h-aib">
+    <b id="h-aib">AI로 더 좋게 만들기</b>
+    <ol>
+      <li><button class="btn" id="aicp">AI에게 보낼 글 복사</button><small>파일을 먼저 첨부하면 그림까지 같이 들어감</small></li>
+      <li>회사에서 쓰는 AI 채팅에 붙여넣기<small>원본 파일도 같이 올리면 더 정확함</small></li>
+      <li><button class="btn pri2" id="aips">AI 결과 붙여넣기</button></li>
+    </ol>
+    <a class="aik" href="skill/SKILL.md" download="SKILL.md">SKILL.md 받기</a>
+  </div>
 </section>
+<dialog id="aidlg" aria-labelledby="h-aidlg">
+  <form method="dialog" class="aid">
+    <h3 id="h-aidlg">AI 결과 붙여넣기</h3>
+    <p>AI가 준 답을 통째로 붙여넣으면 됨. 앞뒤 인사말이나 ``` 표시는 알아서 뺌.</p>
+    <textarea id="aitx" spellcheck="false" aria-label="AI 결과" placeholder="# [키커] 제목&#10;부제&#10;&#10;## [라벨] 슬라이드 제목&#10;- 내용"></textarea>
+    <p class="aier" id="aier" role="alert"></p>
+    <div class="row"><button class="btn" value="cancel" id="aino">취소</button><button class="btn pri" type="button" id="aiok">적용하기</button></div>
+  </form>
+</dialog>
 <section class="box pick" aria-labelledby="h-pick">
   <div class="lab"><h2 id="h-pick">DESIGN.md 고르기</h2><div class="pkn"><button class="btn ic" id="pkp" aria-label="이전 디자인 보기" aria-controls="cards">‹</button><button class="btn ic" id="pkx" aria-label="다음 디자인 보기" aria-controls="cards">›</button></div></div>
   <div class="pk" id="cards"></div>
@@ -2645,6 +2676,21 @@ $('ai').onclick=async()=>{
     undoSrc=S.src;S.src=t;S.sample=false;$('undo').hidden=false;update();status('정리 완료 — 마음에 안 들면 되돌리기')}
   catch(e){if(e.code==='not_granted'){b.hidden=true;status('AI 사용 권한 없음')}else status(e.code==='rate_limited'?'요청이 많음, 잠시 후 다시':'AI 정리 실패: '+(e.message||e.code||e))}
   finally{b.disabled=false}};
+
+/* AI + SKILL.md: 지시문과 원본을 복사해 회사 AI에 붙여넣고, 받은 결과를 다시 붙여넣음 */
+let SKILL=null;
+const skillText=async()=>{if(SKILL)return SKILL;const r=await fetch('skill/SKILL.md',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);SKILL=(await r.text()).replace(/^---[\s\S]*?\n---\s*/,'');return SKILL};
+$('aicp').onclick=async()=>{let sk;try{sk=await skillText()}catch(e){astatus('지시문을 불러오지 못함. "SKILL.md 받기"로 파일을 받아 AI에 같이 올려 주세요',1);return}
+  const raw=ATT.length&&!APPLIED?pend():S.sample?'':S.src;
+  const txt=sk.trim()+'\n\n---\n\n'+(raw?`## 원본 자료 (스튜디오가 첨부 파일에서 뽑은 내용, img:ID는 그림)\n\n${raw.trim()}\n`:'## 원본 자료\n\n이 메시지와 함께 올린 파일을 원본으로 사용.\n')+'\n위 원본 자료를 지시에 따라 내용 형식 텍스트로만 출력해 줘.';
+  try{await navigator.clipboard.writeText(txt);astatus(raw?'복사됨. 회사 AI 채팅에 붙여넣고 원본 파일도 같이 올리면 더 정확함':'복사됨. AI 채팅에 붙여넣고 원본 파일을 같이 올려 주세요')}catch(e){astatus('클립보드 접근이 막혀 있음',1)}};
+$('aips').onclick=()=>{$('aitx').value='';$('aier').textContent='';$('aidlg').showModal();$('aitx').focus()};
+$('aiok').onclick=()=>{let t=$('aitx').value.replace(/\r/g,'').trim().replace(/^```[\w-]*[ \t]*\n?/,'').replace(/\n?```\s*$/,'');
+  const i=t.search(/^#\s/m);if(i>0)t=t.slice(i);const j=t.search(/\n```/);if(j>0)t=t.slice(0,j);t=t.trim();
+  const d=parseContent(t);if(i<0||!d.secs.length){$('aier').textContent='형식이 맞지 않음: "# 제목" 줄과 "## 슬라이드" 줄이 있어야 함';return}
+  const ids=s=>new Set([...String(s).matchAll(/img:([\w-]+)/g)].map(m=>m[1])),before=ids(ATT.length&&!APPLIED?pend():S.src),after=ids(t),lost=[...before].filter(x=>!after.has(x));
+  undoSrc=S.src;S.src=t+'\n';S.sample=false;$('undo').hidden=false;$('aidlg').close();update();loadAssets(S.src).then(n=>{if(n)update()}).catch(()=>{});
+  astatus(`AI 결과 적용함 (슬라이드 ${d.secs.length}장)`+(lost.length?` · 원본 그림 ${lost.length}개가 빠졌음`:'')+'. 마음에 안 들면 되돌리기')};
 
 if(STANDALONE){$('dlh').hidden=false;$('dlp').hidden=false}
 window.claude?.use?.('downloads').then(x=>{DL=x;if(x){$('dlh').hidden=false;$('dlp').hidden=false;$('dlp').style.display=S.tab==='ppt'?'':'none'}}).catch(()=>{});
