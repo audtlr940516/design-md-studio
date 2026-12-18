@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T15:40">
+<meta name="build" content="2026-12-18T16:00">
 <title>DESIGN.md 스튜디오</title>
-<meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 내용이나 엑셀·파워포인트·CSV를 넣으면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
+<meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap">
@@ -25,18 +25,21 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .top{background:var(--ink);color:var(--bg)}
-.top .in{max-width:1400px;margin:0 auto;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-.top h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.05;font-weight:700}
+.top .in{max-width:1400px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:20px;line-height:1.2;font-weight:700}
+.tt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.tt .sep{opacity:.5;font-size:14px}.up[hidden]+.sep{display:none}
+#crumb-t{font-size:15px;font-weight:700;opacity:.85}@media(max-width:600px){#crumb-t{display:none}.top h1{font-size:18px}}#crumb-t:not(:empty)::before{content:"›";opacity:.6;margin-right:8px;font-weight:400}
 .top p{margin:6px 0 0;opacity:.72;font-size:14px}
-.tabs{display:flex;border:2px solid currentColor;border-radius:10px;overflow-x:auto;max-width:100%}
-.tabs a{display:flex;align-items:center;padding:0 16px;min-height:44px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap;flex:none}
+.tabs{display:flex;border:1.5px solid currentColor;border-radius:9px;overflow-x:auto;max-width:100%}
+.tabs a{display:flex;align-items:center;padding:0 14px;min-height:40px;font-size:14px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap;flex:none}
 .tabs a+a{border-left:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .tabs a[aria-current=page]{background:var(--ac);color:#fff}
 .top h1 a{color:inherit;text-decoration:none}
-.up{display:inline-flex;align-items:center;min-height:32px;font-size:14px;font-weight:600;color:inherit;opacity:.75;text-decoration:none}.up:hover{opacity:1}.up[hidden]{display:none}
+.up{display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:600;color:inherit;opacity:.75;text-decoration:none}.up:hover{opacity:1}.up[hidden]{display:none}
 </style>
 <header class="top"><div class="in">
-  <div><a class="up" id="upl" href="../" hidden>← NRD설비기술그룹 AX</a><h1><a href="#home" data-go="home">DESIGN.md 스튜디오</a></h1></div>
+  <div class="tt"><a class="up" id="upl" href="../" hidden>NRD설비기술그룹 AX</a><span class="sep" aria-hidden="true">›</span><h1><a href="#home" data-go="home">DESIGN.md 스튜디오</a></h1><span id="crumb-t"></span></div>
   <nav class="tabs" aria-label="메뉴">
     <a href="#home" data-go="home">처음</a>
     <a href="#mine" data-go="mine">내 프로젝트</a>
@@ -69,34 +72,64 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </section>
 
 <style>
-.app{max-width:1400px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"crumb" "pick" "prev" "edit"}
-@media(min-width:980px){.app{grid-template-columns:400px minmax(0,1fr);grid-template-areas:"crumb crumb" "pick pick" "edit prev";align-items:start}.prev{position:sticky;top:16px}}
+.app{max-width:1400px;margin:0 auto;padding:14px 20px 20px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"att" "pick" "prev"}
+@media(min-width:980px){.app{grid-template-columns:260px minmax(0,1fr);grid-template-areas:"att pick" "prev prev";align-items:start}}
 .box{background:var(--pa);border:1px solid var(--ln);border-radius:12px;padding:16px}
 .box>h2,.lab h2{margin:0 0 12px;font-size:17px;line-height:1.3}
-.pick{grid-area:pick}.edit{grid-area:edit}.prev{grid-area:prev}
-.pk{display:grid;grid-auto-flow:column;grid-auto-columns:176px;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:thin;padding:2px 2px 10px;align-items:start}
+.pick{grid-area:pick}.prev{grid-area:prev}.att{grid-area:att}
+.pick,.att{padding:12px 14px}.pick .lab h2,.att h2{font-size:15px;margin:0 0 8px}
+.pkn .btn.ic{min-height:36px;width:36px;font-size:20px}
+.pk{display:grid;grid-auto-flow:column;grid-auto-columns:148px;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:thin;padding:2px 2px 8px;align-items:start}
 .pk .cd{scroll-snap-align:start}
 .pkn{display:flex;gap:8px}
-@media(min-width:980px){.pk{grid-auto-columns:224px;gap:12px}}
-.cd{display:flex;flex-direction:column;gap:5px;text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:6px}
+@media(min-width:980px){.pk{grid-auto-columns:172px;gap:10px}}
+.cd{display:flex;flex-direction:column;gap:3px;text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:4px}
 .cd:hover{border-color:var(--ln)}.cd[aria-pressed=true]{border-color:var(--ac)}
 .th2,.th3{display:block;border-radius:6px;overflow:hidden;aspect-ratio:16/9;position:relative;border:1px solid var(--ln)}
 .th2 .sl{width:100%;border-radius:0;box-shadow:none;border:0}
 .mini{position:absolute;left:0;top:0;width:1100px;transform-origin:0 0;pointer-events:none}
-.cn{font-weight:700;font-size:14px;margin-top:2px}.cs{font-size:13px;color:var(--ac);font-weight:600}.cx{font-size:13px;color:var(--mu);line-height:1.35}
-.cd.add .th2{display:grid;place-items:center;border:2px dashed var(--ln);color:var(--mu);font-size:26px}
-.srcl{font-size:13px;color:var(--mu);margin:10px 2px 0}.srcl a{color:var(--ink)}
+.cn{font-weight:700;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs{font-size:13px;color:var(--ac);font-weight:600}.cx{font-size:13px;color:var(--mu);line-height:1.35}
+.cd.add .th2{display:grid;place-items:center;border:2px dashed var(--ln);color:var(--mu);font-size:24px}
+.cs{font-size:12px}
+.srcl{font-size:13px;color:var(--mu);margin:6px 2px 0}
+.mdx{margin-top:6px}.mdx summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mu);min-height:28px}
+#md{width:100%;min-height:300px;margin-top:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);padding:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}.srcl a{color:var(--ink)}
 </style>
 <main class="app" id="v-app" hidden>
-<nav class="crumb" aria-label="현재 위치"><a href="#home" data-go="home">← 처음으로</a><b id="crumb-t">보고서 PPT</b><small id="crumb-s"></small></nav>
+<style>
+.att{display:flex;flex-direction:column;gap:8px}
+.att .btn.pri{width:100%;justify-content:center}
+.att.drop{outline:3px dashed var(--ac);outline-offset:-3px}
+.att .help{margin:0}
+.smp{font-size:13px;margin:0;color:var(--ink);font-weight:600}
+.att .chips{margin:0;flex-direction:column;align-items:stretch}
+.att .chips li{justify-content:space-between}
+.att .chips li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att .row{margin:0;gap:6px}.att .row .btn{min-height:36px;font-size:13px;padding:0 10px}
+</style>
+<section class="box att" id="att" aria-labelledby="h-att">
+  <h2 id="h-att">내 자료</h2>
+  <label class="btn pri" for="file">파일 첨부</label>
+  <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.csv,.tsv,.txt,.md" hidden>
+  <p class="help">엑셀·파워포인트·CSV, 여러 개 가능. 화면에 끌어다 놓아도 됨</p>
+  <p class="smp" id="smp">지금은 예시 데이터로 보는 중</p>
+  <ul class="chips" id="chips" aria-label="첨부한 파일"></ul>
+  <div class="row"><button class="btn" id="ai" hidden>AI로 형식 맞추기</button><button class="btn" id="undo" hidden>되돌리기</button><button class="btn" id="ex" hidden>예시 데이터로 되돌리기</button></div>
+</section>
 <section class="box pick" aria-labelledby="h-pick">
   <div class="lab"><h2 id="h-pick">DESIGN.md 고르기</h2><div class="pkn"><button class="btn ic" id="pkp" aria-label="이전 디자인 보기" aria-controls="cards">‹</button><button class="btn ic" id="pkx" aria-label="다음 디자인 보기" aria-controls="cards">›</button></div></div>
   <div class="pk" id="cards"></div>
   <p class="srcl" id="srcl"></p>
+  <details id="mdbox" class="mdx">
+    <summary>DESIGN.md 보기·편집</summary>
+    <textarea id="md" spellcheck="false" aria-label="DESIGN.md 편집"></textarea>
+    <div class="row"><button class="btn" id="mdr">선택한 프리셋으로 되돌리기</button></div>
+    <p class="help">Google Stitch 형식(--- 블록의 colors / typography / rounded)을 읽고, 이 도구 전용 render 블록으로 레이아웃·장식을 정함. awesome-design-md 원본 파일을 통째로 붙여넣어도 색·서체·라운드는 그대로 읽힘.</p>
+  </details>
 </section>
 
 <style>
-.prev .tb2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.prev .tb2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.prev .tb2 h2{margin:0 8px 0 0;font-size:15px}
 .btn{min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:var(--pa);font-weight:600;font-size:15px}
 .btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
 .pri{background:var(--ac);color:#fff;border-color:var(--ac)}.pri:hover{border-color:var(--ink)}
@@ -109,8 +142,8 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .dk:fullscreen .sl{flex-basis:min(100vw,177.7vh);margin:auto 0}
 </style>
 <section class="box prev" aria-labelledby="h-prev">
-  <h2 id="h-prev">미리보기</h2>
   <div class="tb2">
+    <h2 id="h-prev">미리보기</h2>
     <span class="pptonly" style="display:contents">
       <button class="btn ic" id="pv" aria-label="이전 슬라이드">‹</button>
       <span class="cnt" id="cnt">1 / 1</span>
@@ -127,63 +160,16 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </section>
 
 <style>
-.edit details{border-top:1px solid var(--ln);padding-top:10px;margin-top:4px}
-.edit summary{cursor:pointer;font-weight:600;min-height:32px}
-.edit textarea{width:100%;border:1px solid var(--ln);border-radius:8px;background:var(--bg);padding:12px;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
-@media(min-width:980px){.edit textarea{font-size:14px}}
-#src{min-height:340px}#md{min-height:320px;margin-top:8px}
-#src.drop{outline:3px dashed var(--ac);outline-offset:-3px}
-.att{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
 label.btn{display:inline-flex;align-items:center;cursor:pointer}
-.att small{font-size:13px;color:var(--mu);flex:1 1 200px}
 .chips{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .chips li{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;padding:2px 4px 2px 12px;font-size:13px;background:var(--bg)}
 .chips b{font-weight:600}.chips span{color:var(--mu)}
-.chips button{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:16px;color:var(--mu)}.chips button:hover{background:var(--ln);color:var(--ink)}
+.chips button{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:16px;color:var(--mu);flex:none}.chips button:hover{background:var(--ln);color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .help{font-size:13px;color:var(--mu);margin:8px 0 0}
-.help pre{background:var(--bg);border-radius:8px;padding:10px;margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--ink)}
 .lab{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .lab small{color:var(--mu);font-size:13px}
 </style>
-<section class="box edit" aria-labelledby="h-edit">
-  <div class="lab"><h2 id="h-edit">내 내용 넣기</h2><small id="smp">가상의 예시 데이터로 채워져 있음</small></div>
-  <div class="att">
-    <label class="btn pri" for="file">파일 첨부</label>
-    <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.csv,.tsv,.txt,.md" hidden>
-    <small>엑셀(.xlsx) · 파워포인트(.pptx) · CSV, 여러 개 가능. 아래 상자에 끌어다 놓아도 됨</small>
-  </div>
-  <ul class="chips" id="chips" aria-label="첨부한 파일"></ul>
-  <textarea id="src" spellcheck="false" aria-label="내용 입력"></textarea>
-  <div class="row">
-    <button class="btn" id="ai" hidden>AI로 형식 맞추기</button>
-    <button class="btn" id="undo" hidden>되돌리기</button>
-    <button class="btn" id="ex">예시 넣기</button>
-    <button class="btn" id="clr">비우기</button>
-  </div>
-  <details class="help">
-    <summary>입력 형식</summary>
-    <pre># 제목                → 표지
-# [키커] 제목          → 표지 위 작은 라벨
-제목 아래 문장          → 부제
-## 섹션 제목           → 슬라이드 1장 / 페이지 섹션 1개
-## [라벨] 섹션 제목     → 섹션 라벨 (THE PROBLEM 같은)
-- 항목                → 불릿
-&gt; 문장                → 강조 문구
-! 81% | 라벨           → 핵심 수치 카드
-bar: A=10, B=20       → 막대 비교
-| 머리 | 머리 |         → 표 (마크다운 표)
-**굵게**</pre>
-    <p>첨부한 엑셀은 시트마다 섹션 하나(표 + 막대), 파워포인트는 슬라이드마다 섹션 하나(제목·본문·표·차트)로 바뀌어 상자에 추가됨. 이미지는 빠짐.</p>
-    <p>형식 없이 원본 자료(메모, 표, 수치)를 그대로 붙여넣고 'AI로 형식 맞추기'를 누르면 위 형식으로 바꿔줌.</p>
-  </details>
-  <details id="mdbox">
-    <summary>DESIGN.md 보기·편집</summary>
-    <textarea id="md" spellcheck="false" aria-label="DESIGN.md 편집"></textarea>
-    <div class="row"><button class="btn" id="mdr">선택한 프리셋으로 되돌리기</button></div>
-    <p class="help">Google Stitch 형식(--- 블록의 colors / typography / rounded)을 읽고, 이 도구 전용 render 블록으로 레이아웃·장식을 정함. awesome-design-md 원본 파일을 통째로 붙여넣어도 색·서체·라운드는 그대로 읽힘.</p>
-  </details>
-</section>
 </main>
 
 <style>
@@ -1675,8 +1661,8 @@ async function attach(files){
       S.src=base.replace(/\s+$/,'')+chunk;S.sample=false;added++;
       ATT.push({name:f.name,summary:r.summary,chunk})}
     catch(e){fails.push(`${f.name}: ${e.message||e}`)}}
-  if(added){undoSrc=before;$('undo').hidden=false;$('src').value=S.src;chips();update()}
-  status((added?`파일 ${added}개 내용을 추가함. 형식을 다듬으려면 'AI로 형식 맞추기'를 눌러도 됨.`:'')+(fails.length?' 못 읽은 파일 — '+fails.join(' / '):''))}
+  if(added){undoSrc=before;$('undo').hidden=false;chips();update()}
+  status((added?`파일 ${added}개 내용을 추가함.`+(SM?" 형식을 다듬으려면 'AI로 형식 맞추기'를 눌러도 됨.":''):'')+(fails.length?' 못 읽은 파일 — '+fails.join(' / '):''))}
 
 
 /* ---------- 내 프로젝트 · 공개 갤러리 ---------- */
@@ -1797,7 +1783,7 @@ function renderHome(){
 function setView(v){
   if(v==='ppt'||v==='html'){setTab(v);return}
   if(!VIEWS.includes(v))v='home';
-  S.view=v;$('v-app').hidden=true;$('v-home').hidden=v!=='home';$('v-mine').hidden=v!=='mine';$('v-gal').hidden=v!=='gal';
+  S.view=v;$('crumb-t').textContent='';$('v-app').hidden=true;$('v-home').hidden=v!=='home';$('v-mine').hidden=v!=='mine';$('v-gal').hidden=v!=='gal';
   navTo(v);scrollTo(0,0);
   if(v==='home')renderHome();
   if(v==='mine'){renderMine();openProject(msel||PJ[0]?.id||'')}
@@ -1811,19 +1797,19 @@ function renderCards(){
   $('h-pick').textContent=tab==='ppt'?'보고서 PPT용 DESIGN.md':'웹 리포트용 DESIGN.md';
   $('cards').innerHTML=P[tab].map(p=>{const T=tokens(p.md);loadFonts(T);const d={title:p.name,kicker:'',sub:'',secs:[]};
     const th=tab==='ppt'?`<span class="th2" style="${vars(T)}">${coverHTML({...d,sub:''},T)}</span>`:`<span class="th3" style="${vars(T)}"><span class="mini">${pageHTML({...d,sub:'DESIGN.md 미리보기',secs:[]},T).replace('<header','<header aria-hidden="true"')}</span></span>`;
-    return `<button class="cd" data-id="${p.id}" aria-pressed="${S.sel[tab]===p.id}">${th}<span class="cn">${esc(p.name)}</span><span class="cs">${esc(p.src)}</span><span class="cx">${esc(p.desc)}</span></button>`}).join('')+
+    return `<button class="cd" data-id="${p.id}" aria-pressed="${S.sel[tab]===p.id}" title="${esc(p.desc)}">${th}<span class="cn">${esc(p.name)}</span></button>`}).join('')+
   PJ.map(p=>{const T=tokens(p.md);loadFonts(T);const id='my:'+p.id;const d={title:p.name,kicker:'',sub:'',secs:[]};
     const th=tab==='ppt'?`<span class="th2" style="${vars(T)}">${coverHTML(d,T)}</span>`:`<span class="th3" style="${vars(T)}"><span class="mini">${pageHTML({...d,sub:'DESIGN.md 미리보기'},T).replace('<header','<header aria-hidden="true"')}</span></span>`;
-    return `<button class="cd" data-id="${id}" aria-pressed="${S.sel[tab]===id}">${th}<span class="cn">${esc(p.name)}</span><span class="cs">내 프로젝트</span><span class="cx">${p.src?esc(p.src.n)+'에서 가져옴':'직접 만듦'}</span></button>`}).join('')+
-  `<button class="cd add" data-id="new"><span class="th2">+</span><span class="cn">새 디자인</span><span class="cx">내 프로젝트에서 색·서체를 골라 만들기</span></button>`+
-  `<button class="cd add" data-id="gal"><span class="th2">★</span><span class="cn">갤러리에서 찾기</span><span class="cx">공개 DESIGN.md ${GAL.length}개 중 골라 가져오기</span></button>`;
+    return `<button class="cd" data-id="${id}" aria-pressed="${S.sel[tab]===id}">${th}<span class="cn">${esc(p.name)}</span><span class="cs">내 프로젝트</span></button>`}).join('')+
+  `<button class="cd add" data-id="new" title="내 프로젝트에서 색·서체를 골라 만들기"><span class="th2">+</span><span class="cn">새 디자인</span></button>`+
+  `<button class="cd add" data-id="gal" title="공개 DESIGN.md ${GAL.length}개 중 골라 가져오기"><span class="th2">★</span><span class="cn">갤러리에서 찾기</span></button>`;
   requestAnimationFrame(()=>{scaleMinis();const pk=$('cards'),sel=pk.querySelector('[aria-pressed=true]');if(sel){const d=sel.getBoundingClientRect().left-pk.getBoundingClientRect().left;if(d<0||d+sel.offsetWidth>pk.clientWidth)pk.scrollLeft+=d-4}pkBtns()});srcLine()}
 function pkBtns(){const pk=$('cards');$('pkp').disabled=pk.scrollLeft<=2;$('pkx').disabled=pk.scrollLeft+pk.clientWidth>=pk.scrollWidth-2}
 function pkStep(dir){const pk=$('cards'),c=pk.querySelector('.cd');const w=c?c.getBoundingClientRect().width+12:200;pk.scrollBy({left:dir*w*Math.max(1,Math.floor(pk.clientWidth/w)-1),behavior:'smooth'})}
 function srcLine(){const sel=S.sel[S.tab],p=preset(S.tab,sel);const el=$('srcl');
   if(String(sel).startsWith('my:')){const q=pj(sel.slice(3));el.innerHTML=q?`내 프로젝트: <b>${esc(q.name)}</b>${q.src?` · 출처 ${esc(q.src.n)} — <a href="${SITE(q.src.s)}" target="_blank" rel="noopener">원본 페이지 ↗</a> · ${q.src.l==='g'?'getdesign 라이선스(개인·사내용)':'MIT'}`:''}`:'';return}
   if(!p){el.textContent='직접 붙여넣은 DESIGN.md 적용 중';return}
-  el.innerHTML=`출처: ${esc(p.src)} — <a href="${p.url}" target="_blank" rel="noopener">원본 보기 ↗</a> · 원본에서 색·서체·규칙만 옮겨 요약했고, 전용 서체는 공개 서체로 대체함`}
+  el.innerHTML=`<b>${esc(p.name)}</b> · ${esc(p.desc)} · 출처 <a href="${p.url}" target="_blank" rel="noopener">${esc(p.src)} ↗</a> (요약본, 전용 서체는 공개 서체로 대체)`}
 
 const slideW=dk=>(dk.firstElementChild?.getBoundingClientRect().width||1)+16;
 function curIdx(){const dk=$('stage').querySelector('.dk');return dk?Math.round(dk.scrollLeft/slideW(dk)):0}
@@ -1841,12 +1827,12 @@ function update(){
     const top=st.querySelector('.pv')?.scrollTop||0;
     st.innerHTML=`<div class="pv">${pageHTML(d,T)}</div>`;st.firstElementChild.scrollTop=top;
   }
-  $('smp').hidden=!S.sample;save()}
+  $('smp').textContent=S.sample?'지금은 예시 데이터로 보는 중':(ATT.length?'':'전에 넣은 자료로 보는 중');$('smp').hidden=!$('smp').textContent;$('ex').hidden=S.sample;save()}
 const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,220)};
 
 function setTab(t){
   if(t!=='ppt'&&t!=='html')return;const was=S.view;S.tab=t;S.view=t;$('v-app').hidden=false;$('v-home').hidden=true;$('v-mine').hidden=true;$('v-gal').hidden=true;
-  $('crumb-t').textContent=t==='ppt'?'보고서 PPT 만들기':'웹 리포트 만들기';$('crumb-s').textContent=t==='ppt'?'16:9 슬라이드 · .pptx':'한 장짜리 리포트 · .html';
+  $('crumb-t').textContent=t==='ppt'?'보고서 PPT':'웹 리포트';
   if(was!==t)scrollTo(0,0);
   document.querySelectorAll('.pptonly').forEach(e=>e.style.display=t==='ppt'?(e.tagName==='SPAN'?'contents':''):'none');
   if(t==='ppt'&&!DL&&!STANDALONE)$('dlp').style.display='none';
@@ -1873,7 +1859,7 @@ function start(data){
   const m={...st,...(data||{})};
   S={...S,...m,sel:{...S.sel,...(m.sel||{})},md:{...S.md,...(m.md||{})}};
   if(!S.src&&S.sample!==false){S.src=SAMPLE;S.sample=true}
-  $('src').value=S.src;loadPJ();
+  loadPJ();
   S.view='';const h=location.hash.slice(1);setView(VIEWS.includes(h)?h:'home');
   window.claude?.hot?.snapshot?.(()=>S);
   document.fonts?.ready.then(()=>{if(S.tab==='ppt')fit($('stage'))});
@@ -1903,21 +1889,20 @@ $('mdel').onclick=()=>{const p=pj(msel);if(!p)return;const b=$('mdel');if(b.data
   PJ=PJ.filter(x=>x!==p);savePJ();b.dataset.c='';b.textContent='삭제';['ppt','html'].forEach(t=>{if(S.sel[t]==='my:'+p.id){S.sel[t]=P[t][0].id;S.md[t]=P[t][0].md}});msel='';renderMine();openProject(PJ[0]?.id||'')};
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.cd');if(b)pick(b.dataset.id)});
 $('md').addEventListener('input',e=>{S.md[S.tab]=e.target.value;const sel=S.sel[S.tab];if(String(sel).startsWith('my:')){const p=pj(sel.slice(3));if(p){p.md=e.target.value;p.kind='md';p.t=Date.now();savePJ()}}later()});
-$('src').addEventListener('input',e=>{S.src=e.target.value;S.sample=false;later()});
 $('mdr').onclick=()=>{const t=S.tab,sel=S.sel[t];S.md[t]=sel==='custom'?TPL:sel.startsWith('my:')?((pj(sel.slice(3))||{}).md||P[t][0].md):preset(t,sel).md;$('md').value=S.md[t];update()};
-$('ex').onclick=()=>{undoSrc=S.src;S.src=SAMPLE;S.sample=true;$('src').value=S.src;$('undo').hidden=false;update()};
-$('clr').onclick=()=>{undoSrc=S.src;S.src='';S.sample=false;$('src').value='';$('undo').hidden=false;update();$('src').focus()};
-$('undo').onclick=()=>{if(undoSrc==null)return;S.src=undoSrc;undoSrc=null;$('src').value=S.src;$('undo').hidden=true;update()};
+$('ex').onclick=()=>{undoSrc=S.src;S.src=SAMPLE;S.sample=true;ATT=[];chips();$('undo').hidden=false;update()};
+$('undo').onclick=()=>{if(undoSrc==null)return;S.src=undoSrc;S.sample=S.src===SAMPLE;undoSrc=null;$('undo').hidden=true;update()};
 
 $('file').addEventListener('change',e=>{attach(e.target.files).finally(()=>{e.target.value=''})});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const a=ATT[+b.dataset.i];
-  if(S.src.includes(a.chunk)){undoSrc=S.src;S.src=S.src.replace(a.chunk,'\n');$('src').value=S.src;$('undo').hidden=false;update();status(`${a.name} 내용을 뺌`)}
+  if(S.src.includes(a.chunk)){undoSrc=S.src;S.src=S.src.replace(a.chunk,'\n');$('undo').hidden=false;status(`${a.name} 내용을 뺌`)}
   else status(`${a.name} 내용이 편집돼서 자동으로 못 뺌, 상자에서 직접 지워야 함`);
-  ATT.splice(+b.dataset.i,1);chips()});
-const srcEl=$('src');
-['dragenter','dragover'].forEach(t=>srcEl.addEventListener(t,e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();srcEl.classList.add('drop')}}));
-['dragleave','drop'].forEach(t=>srcEl.addEventListener(t,()=>srcEl.classList.remove('drop')));
-srcEl.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();attach(e.dataTransfer.files)}});
+  ATT.splice(+b.dataset.i,1);chips();if(!ATT.length){S.src=SAMPLE;S.sample=true}update()});
+/* 작업 화면 어디에 끌어다 놓아도 첨부 */
+const hasFiles=e=>!$('v-app').hidden&&[...(e.dataTransfer?.types||[])].includes('Files');
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{if(hasFiles(e)){e.preventDefault();$('att').classList.add('drop')}}));
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('att').classList.remove('drop')});
+document.addEventListener('drop',e=>{$('att').classList.remove('drop');if(hasFiles(e)&&e.dataTransfer.files.length){e.preventDefault();attach(e.dataTransfer.files)}});
 $('pv').onclick=()=>go(curIdx()-1);$('nx').onclick=()=>go(curIdx()+1);
 $('fs').onclick=()=>{const dk=$('stage').querySelector('.dk');if(!dk)return;try{const r=dk.requestFullscreen?.();r&&r.catch(()=>status('전체화면이 막혀 있음'))}catch(e){status('전체화면이 막혀 있음')}};
 $('stage').addEventListener('scroll',e=>{if(e.target.classList?.contains('dk'))count()},true);
@@ -1948,7 +1933,7 @@ $('ai').onclick=async()=>{
   try{const r=await SM(prompt,{onText:({text})=>status(`AI가 정리 중… ${text.length}자`)});
     const t=(r.text||'').replace(/^```[a-z]*\s*/i,'').replace(/```\s*$/,'').trim();
     if(!t)throw new Error('빈 응답');
-    undoSrc=S.src;S.src=t;S.sample=false;$('src').value=t;$('undo').hidden=false;update();status('정리 완료 — 마음에 안 들면 되돌리기')}
+    undoSrc=S.src;S.src=t;S.sample=false;$('undo').hidden=false;update();status('정리 완료 — 마음에 안 들면 되돌리기')}
   catch(e){if(e.code==='not_granted'){b.hidden=true;status('AI 사용 권한 없음')}else status(e.code==='rate_limited'?'요청이 많음, 잠시 후 다시':'AI 정리 실패: '+(e.message||e.code||e))}
   finally{b.disabled=false}};
 
