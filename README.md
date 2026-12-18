@@ -10,8 +10,18 @@
 index.html        첫 화면 (그룹 제목 + 앱 아이콘)
 studio/           DESIGN.md 스튜디오
   index.html
-  vendor/         PptxGenJS, JSZip
+  vendor/         PptxGenJS, JSZip, pdf.js (다른 앱도 같이 씀)
+nukki/            누끼 따기 — 사진 배경 지우기
+  lib/            onnxruntime-web (wasm)
+  model/          IS-Net 배경 분리 모델 (8비트, 46MB)
+pdf2ppt/          PDF → PPT 변환
 ```
+
+## 앱
+
+- **DESIGN.md 스튜디오** (`studio/`): DESIGN.md를 골라 보고서 PPT·웹 리포트 만들기
+- **누끼 따기** (`nukki/`): 사진을 넣으면 AI가 배경을 지움. 배경 투명·흰색·원하는 색, 가장자리 부드럽게·또렷하게, 여백 잘라내기, PNG·ZIP 받기. 모델은 처음 한 번 46MB를 받고 브라우저에 저장됨. 사진은 밖으로 나가지 않음
+- **PDF → PPT** (`pdf2ppt/`): 쪽마다 슬라이드 한 장. "편집 가능"은 글자를 텍스트 상자(위치·크기·색 유지)로, 나머지를 배경 그림으로 넣고, "모양 그대로"는 쪽을 그림 한 장으로 넣음. 최대 200쪽
 
 ## 앱 추가하는 법
 
@@ -83,6 +93,8 @@ DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 �
 - [PptxGenJS](https://github.com/gitbrent/PptxGenJS) 3.12.0 — MIT
 - [JSZip](https://github.com/Stuk/jszip) 3.10.1 — MIT 또는 GPLv3 중 선택, 여기서는 MIT
 - [pdf.js](https://github.com/mozilla/pdf.js) 3.11.174 (`pdf.min.js`, `pdf.worker.min.js`, 한글 CMap을 묶은 `pdf-cmaps-ko.js`) — Apache-2.0
+- [onnxruntime-web](https://github.com/microsoft/onnxruntime) 1.20.1 (`nukki/lib/`) — MIT
+- IS-Net 배경 분리 모델 ([xuebinqin/DIS](https://github.com/xuebinqin/DIS), Apache-2.0) — [rembg](https://github.com/danielgatis/rembg)의 ONNX 변환본을 8비트로 줄임 (`nukki/model/README.txt`)
 
 ## 배포 메모
 

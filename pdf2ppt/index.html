@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="build" content="2026-12-18T17:30">
+<title>PDF → PPT 변환</title>
+<meta name="claude:search" content="PDF를 파워포인트(.pptx)로 바꾸는 도구. PDF를 끌어다 놓으면 브라우저 안에서 쪽마다 슬라이드를 만들고, 글자는 고칠 수 있는 텍스트 상자로, 나머지는 배경 그림으로 넣거나 쪽 모양 그대로 그림으로 넣음. 변환 진행률과 쪽 미리보기를 보여주고 .pptx로 받음. PDF to PowerPoint 변환기와 비슷함.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe1,#16191d);--pa:light-dark(#ffffff,#22272d);--ink:light-dark(#18202b,#e8ecf1);--mu:light-dark(#5a6472,#9aa4b1);--ln:light-dark(#c3cad3,#343b44);--ac:#4b5bd6;--top:light-dark(#18202b,#0d1013)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--top);color:#eef1f5}
+.top .in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.top a{color:inherit;opacity:.7;text-decoration:none;font-size:13px;min-height:32px;display:inline-flex;align-items:center}.top a:hover{opacity:1}
+.top .sep{opacity:.5;font-size:14px}
+.top h1{margin:0;font-size:20px;line-height:1.2}
+</style>
+<header class="top"><div class="in"><a href="../">NRD설비기술그룹 AX</a><span class="sep" aria-hidden="true">›</span><h1>PDF → PPT 변환</h1></div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px 20px 40px;display:grid;gap:14px}
+.box{background:var(--pa);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.drop{display:grid;place-items:center;text-align:center;gap:8px;min-height:170px;border:2px dashed var(--ln);background:var(--pa);border-radius:14px;padding:20px;cursor:pointer;transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--pa))}
+.drop svg{width:44px;height:44px;color:var(--ac)}
+.drop b{font-size:18px}
+.drop p{margin:0;color:var(--mu);font-size:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ln);border-radius:9px;background:var(--pa);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.45;cursor:default}
+.btn[hidden]{display:none}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff}.pri:hover{border-color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lbl{font-size:13px;color:var(--mu);font-weight:600}
+.seg{display:flex;border:1px solid var(--ln);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:none;min-height:40px;padding:0 12px;font-size:14px;font-weight:600}
+.seg button+button{border-left:1px solid var(--ln)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--pa)}
+.gap{flex:1}
+.help{margin:8px 0 0;font-size:13px;color:var(--mu)}
+.st{margin:8px 0 0;font-size:14px;font-weight:600;min-height:1.4em}
+.st.err{color:#c8371e}
+.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+.bar[hidden]{display:none}
+.pages{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pages figure{margin:0;background:var(--pa);border:1px solid var(--ln);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.pages img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--ln);background:#fff}
+.pages figcaption{font-size:12px;color:var(--mu);text-align:center}
+</style>
+<main>
+  <label class="drop" id="drop" for="file">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h16l9 9v27H11z"/><path d="M27 6v9h9"/><path d="M17 27h14M27 22l5 5-5 5"/></svg>
+    <b>PDF를 끌어다 놓거나 눌러서 고르기</b>
+    <p>한 번에 PDF 하나 · 파일은 이 컴퓨터 밖으로 나가지 않음</p>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+
+  <section class="box" aria-label="변환 옵션">
+    <div class="opts">
+      <div class="grp"><span class="lbl">방식</span>
+        <div class="seg" id="mode"><button data-v="edit" aria-pressed="true">편집 가능</button><button data-v="image" aria-pressed="false">모양 그대로</button></div>
+      </div>
+      <div class="grp"><span class="lbl">화질</span>
+        <div class="seg" id="q"><button data-v="2" aria-pressed="true">보통</button><button data-v="3" aria-pressed="false">높음</button></div>
+      </div>
+      <span class="gap"></span>
+      <button class="btn" id="again" hidden>이 옵션으로 다시 변환</button>
+      <button class="btn pri" id="dl" disabled>.pptx 받기</button>
+    </div>
+    <p class="help" id="help"></p>
+    <p class="st" id="st" role="status" aria-live="polite"></p>
+    <div class="bar" id="bar" hidden><i id="barv"></i></div>
+  </section>
+
+  <div class="pages" id="pages"></div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const V='../studio/vendor/',MAXP=200;
+const opt={mode:'edit',q:2};let file=null,result=null,running=false;
+const HELP={edit:'글자는 고칠 수 있는 텍스트 상자로, 도형·그림·배경은 한 장의 그림으로 넣음. PC에 같은 글꼴이 없으면 비슷한 글꼴로 바뀌어 위치가 조금 어긋날 수 있음.',
+  image:'쪽 모양을 그대로 그림 한 장으로 넣음. 글자는 고칠 수 없지만 원본과 똑같이 보임.'};
+const st=(t,err)=>{$('st').textContent=t;$('st').classList.toggle('err',!!err)};
+const bar=v=>{$('bar').hidden=v==null;if(v!=null)$('barv').style.width=Math.round(v*100)+'%'};
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('도구를 불러오지 못함: '+src.split('/').pop()));document.head.append(s)});
+$('help').textContent=HELP.edit;
+
+/* ---------- 도구 불러오기 ---------- */
+class KoCMap{async fetch({name}){const b=window.PDF_CMAPS_KO&&PDF_CMAPS_KO[name];if(!b)throw new Error('CMap '+name);
+  const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return {cMapData:u,compressionType:pdfjsLib.CMapCompressionType.BINARY}}}
+async function libs(){
+  if(!window.pdfjsLib){await loadScript(V+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=V+'pdf.worker.min.js'}
+  if(!window.PDF_CMAPS_KO)await loadScript(V+'pdf-cmaps-ko.js').catch(()=>{});
+  if(!window.PptxGenJS)await loadScript(V+'pptxgen.bundle.js')}
+
+/* ---------- 글꼴 이름 → PPT 글꼴 ---------- */
+const FONTS=[[/malgun/i,'맑은 고딕'],[/nanum.?square/i,'나눔스퀘어'],[/nanum.?myeongjo/i,'나눔명조'],[/nanum.?barun/i,'나눔바른고딕'],[/nanum/i,'나눔고딕'],
+  [/gulim/i,'굴림'],[/dotum/i,'돋움'],[/batang/i,'바탕'],[/gungsuh/i,'궁서'],[/noto.?sans.?(cjk|kr)/i,'Noto Sans KR'],[/noto.?serif/i,'Noto Serif KR'],[/pretendard/i,'Pretendard'],
+  [/samsung.?one/i,'SamsungOne'],[/arial|helvetica/i,'Arial'],[/times/i,'Times New Roman'],[/calibri/i,'Calibri'],[/cambria/i,'Cambria'],[/segoe/i,'Segoe UI'],
+  [/verdana/i,'Verdana'],[/tahoma/i,'Tahoma'],[/georgia/i,'Georgia'],[/courier|consol|mono/i,'Courier New']];
+function fontOf(page,it,styles){let f=null;try{if(page.commonObjs.has(it.fontName))f=page.commonObjs.get(it.fontName)}catch(e){}
+  const raw=String(f&&f.name||'').replace(/^[A-Z]{6}\+/,'');let face='';for(const [re,n] of FONTS)if(re.test(raw)){face=n;break}
+  const fam=(styles[it.fontName]||{}).fontFamily||'';if(!face)face=(f&&f.isSerifFont)||/serif/.test(fam)&&!/sans/.test(fam)?'바탕':/mono/.test(fam)?'Courier New':'맑은 고딕';
+  return {face,bold:!!(f&&(f.bold||f.black))||/bold|black|heavy|semibold|-B$|-EB$/i.test(raw),italic:!!(f&&f.italic)||/italic|oblique/i.test(raw)}}
+
+/* ---------- 쪽 그리기 (글자 포함 / 글자 빼고) ---------- */
+async function draw(page,q,noText){
+  const vp=page.getViewport({scale:q}),cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+  const P=CanvasRenderingContext2D.prototype,ft=P.fillText,stt=P.strokeText;
+  if(noText){P.fillText=function(){};P.strokeText=function(){}}
+  try{await page.render({canvasContext:ctx,viewport:vp}).promise}finally{P.fillText=ft;P.strokeText=stt}
+  return cv}
+
+/* ---------- 글자 상자 만들기 ---------- */
+function boxes(page,tc,A,B,q){
+  const vp=page.getViewport({scale:1}),W=A.width,H=A.height;
+  const a=A.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,b=B.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data;
+  const its=[];
+  for(const it of tc.items){if(!it.str||!it.str.trim())continue;
+    const t=pdfjsLib.Util.transform(vp.transform,it.transform),fs=Math.hypot(t[2],t[3]);if(fs<1)continue;
+    const ang=Math.atan2(t[1],t[0]),w=(it.width||0)*vp.scale;
+    /* 이 글자가 그림에서 빠졌는지, 무슨 색인지 */
+    let n=0,r=0,g=0,bl=0,wt=0,sn=0,sr=0,sg=0,sb=0;
+    if(Math.abs(ang)<0.02){const x0=Math.max(0,Math.floor(t[4]*q)),x1=Math.min(W-1,Math.ceil((t[4]+w)*q)),y0=Math.max(0,Math.floor((t[5]-fs*0.9)*q)),y1=Math.min(H-1,Math.ceil((t[5]+fs*0.25)*q));
+      const step=fs*q>40?2:1;
+      for(let y=y0;y<=y1;y+=step)for(let x=x0;x<=x1;x+=step){const i=(y*W+x)*4,d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+        if(d>60){n++;const k=d*d;r+=a[i]*k;g+=a[i+1]*k;bl+=a[i+2]*k;wt+=k;if(d>=400){sn++;sr+=a[i];sg+=a[i+1];sb+=a[i+2]}}}}
+    else n=1;
+    if(!n)continue; /* 그림 쪽에 글자가 남아 있으면(도형으로 그린 글자) 상자를 만들지 않음 */
+    const col=sn>=3?[sr,sg,sb].map(v=>Math.round(v/sn).toString(16).padStart(2,'0')).join(''):wt?[r,g,bl].map(v=>Math.round(v/wt).toString(16).padStart(2,'0')).join(''):'000000';
+    its.push({x:t[4],y:t[5],fs,ang,w,s:it.str,col,f:fontOf(page,it,tc.styles)})}
+  /* 같은 줄 이어붙이기 */
+  its.sort((p,q2)=>Math.abs(p.y-q2.y)>Math.min(p.fs,q2.fs)*0.35?p.y-q2.y:p.x-q2.x);
+  const out=[];let cur=null;
+  for(const it of its){
+    const flat=Math.abs(it.ang)<0.02;
+    if(cur&&flat&&cur.flat&&Math.abs(it.y-cur.y)<=Math.min(it.fs,cur.fs)*0.35){const gap=it.x-cur.x1;
+      if(gap>-it.fs*0.5&&gap<Math.max(it.fs,cur.fs)*1.6){if(gap>it.fs*0.18&&!/\s$/.test(cur.runs[cur.runs.length-1].text)&&!/^\s/.test(it.s))cur.runs.push({...cur.runs[cur.runs.length-1],text:' '});
+        cur.runs.push({text:it.s,fs:it.fs,f:it.f,col:it.col});cur.x1=Math.max(cur.x1,it.x+it.w);cur.fs=Math.max(cur.fs,it.fs);continue}}
+    cur={x:it.x,y:it.y,x1:it.x+it.w,fs:it.fs,ang:it.ang,flat,runs:[{text:it.s,fs:it.fs,f:it.f,col:it.col}]};out.push(cur)}
+  return out}
+
+/* ---------- 변환 ---------- */
+async function convert(){
+  if(!file||running)return;running=true;result=null;$('dl').disabled=true;$('again').hidden=true;$('pages').innerHTML='';
+  const mode=opt.mode,q=opt.q,t0=performance.now();
+  try{
+    st('도구 준비 중…');await libs();
+    let doc;try{doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),cMapUrl:'cmaps/',cMapPacked:true,CMapReaderFactory:KoCMap,useWorkerFetch:false,isEvalSupported:false}).promise}
+    catch(e){throw new Error(/password/i.test(e&&e.name||'')?'암호가 걸린 PDF라 열 수 없음':'PDF를 열지 못함')}
+    const N=Math.min(doc.numPages,MAXP);const p1=await doc.getPage(1),v1=p1.getViewport({scale:1});
+    const SW=Math.min(56,v1.width/72),SH=Math.min(56,v1.height/72),k0=Math.min(SW/(v1.width/72),SH/(v1.height/72));
+    const pptx=new PptxGenJS();pptx.defineLayout({name:'PDF',width:SW,height:SH});pptx.layout='PDF';
+    pptx.title=file.name.replace(/\.pdf$/i,'');let tb=0,baked=0;
+    for(let i=1;i<=N;i++){
+      st(`${i} / ${N}쪽 변환 중…`);bar((i-1)/N);await new Promise(r=>setTimeout(r,0));
+      const page=i===1?p1:await doc.getPage(i),vp=page.getViewport({scale:1});
+      const k=Math.min(SW/(vp.width/72),SH/(vp.height/72)),pw=vp.width/72*k,ph=vp.height/72*k,ox=(SW-pw)/2,oy=(SH-ph)/2;
+      const A=await draw(page,q,false);const slide=pptx.addSlide();slide.background={color:'FFFFFF'};
+      if(mode==='image'){slide.addImage({data:A.toDataURL('image/jpeg',0.9),x:ox,y:oy,w:pw,h:ph})}
+      else{
+        const tc=await page.getTextContent();const B=await draw(page,q,true);
+        slide.addImage({data:B.toDataURL('image/jpeg',0.9),x:ox,y:oy,w:pw,h:ph});
+        const bx=boxes(page,tc,A,B,q),s=k/72;
+        for(const bo of bx){const top=bo.y-bo.fs*0.9,txt=bo.runs.map(r=>({text:r.text,options:{fontSize:Math.max(1,Math.round(r.fs*k*2)/2),fontFace:r.f.face,bold:r.f.bold,italic:r.f.italic,color:r.col}}));
+          const o={x:ox+bo.x*s,y:oy+top*s,w:Math.max(0.2,(bo.x1-bo.x)*s*1.08+bo.fs*s*0.6),h:bo.fs*s*1.3,margin:0,valign:'top',wrap:false,fit:'none',paraSpaceBefore:0,paraSpaceAfter:0};
+          if(!bo.flat)o.rotate=Math.round(bo.ang*180/Math.PI);
+          slide.addText(txt,o);tb++}
+        baked+=tc.items.filter(x=>x.str&&x.str.trim()).length>0&&!bx.length?1:0}
+      const th=document.createElement('canvas'),tw=300;th.width=tw;th.height=Math.round(A.height*tw/A.width);th.getContext('2d').drawImage(A,0,0,th.width,th.height);
+      $('pages').insertAdjacentHTML('beforeend',`<figure><img alt="${i}쪽" src="${th.toDataURL('image/jpeg',0.8)}"><figcaption>${i}쪽</figcaption></figure>`);
+      page.cleanup()}
+    bar(1);st('파일 만드는 중…');
+    result=await pptx.write({outputType:'blob'});
+    const secs=((performance.now()-t0)/1000).toFixed(1);
+    st(`완료 — ${N}쪽 → 슬라이드 ${N}장${mode==='edit'?`, 텍스트 상자 ${tb}개`:''} (${secs}초)`+(doc.numPages>N?` · 앞 ${MAXP}쪽까지만 변환함`:'')+(mode==='edit'&&baked?` · ${baked}쪽은 글자가 그림으로만 되어 있어 그대로 둠`:''));
+    $('dl').disabled=false;$('dl').focus()}
+  catch(e){st('변환하지 못함: '+(e&&e.message||e),true)}
+  finally{running=false;bar(null)}}
+
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+$('dl').onclick=()=>{if(result&&file)download(result,file.name.replace(/\.pdf$/i,'')+'.pptx')};
+function take(f){if(!f)return;if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){st('PDF 파일만 넣을 수 있음',true);return}file=f;convert()}
+$('file').addEventListener('change',e=>{take(e.target.files[0]);e.target.value=''});
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();dz.classList.add('on')}}));
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)dz.classList.remove('on')});
+document.addEventListener('drop',e=>{dz.classList.remove('on');if(e.dataTransfer?.files?.length){e.preventDefault();take(e.dataTransfer.files[0])}});
+function seg(id,key,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt[key]=key==='q'?+b.dataset.v:b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb();if(file&&!running)$('again').hidden=false})}
+seg('mode','mode',()=>{$('help').textContent=HELP[opt.mode]});seg('q','q');
+$('again').onclick=convert;
+}
+</script>
+<script>
+/* GitHub Pages가 예전 버전을 캐시로 보여주면, 새 버전을 확인해서 한 번만 다시 불러옴 */
+{const cur=document.querySelector('meta[name=build]')?.content;
+ if(cur&&/^https?:$/.test(location.protocol)){
+  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+    const m=t.match(/<meta name="build" content="([^"]+)"/);
+    let done='';try{done=sessionStorage.getItem('pp-build')||''}catch(e){}
+    if(m&&m[1]!==cur&&done!==m[1]){try{sessionStorage.setItem('pp-build',m[1])}catch(e){}location.reload()}
+  }).catch(()=>{})}}
+</script>
+</body>
+</html>
