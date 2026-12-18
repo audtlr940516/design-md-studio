@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T18:10">
+<meta name="build" content="2026-12-18T18:20">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +115,6 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <h2 id="h-att">내 자료</h2>
   <label class="btn pri" for="file">파일 첨부</label>
   <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.pdf,.csv,.tsv,.txt,.md,.xls,.ppt" hidden>
-  <p class="help">엑셀·파워포인트·PDF·CSV, 여러 개 가능. 화면에 끌어다 놓아도 됨. 넣은 뒤 <b>변환하기</b>를 누르면 고른 디자인으로 만들어짐</p>
   <p class="smp" id="smp">지금은 예시 데이터로 보는 중</p>
   <p class="ast" id="ast" role="status" aria-live="polite"></p>
   <ul class="chips" id="chips" aria-label="첨부한 파일"></ul>
@@ -1728,7 +1727,7 @@ let ATT=[],APPLIED=false;
 const pend=()=>ATT.length?`# ${ATT[0].title}${ATT[0].sub?'\n'+ATT[0].sub:''}\n`+ATT.map(a=>a.chunk).join(''):'';
 function curName(){const sel=String(S.sel[S.tab]);if(sel.startsWith('my:'))return (pj(sel.slice(3))||{}).name||'내 디자인';const p=preset(S.tab,sel);return p?p.name:'직접 편집한 DESIGN.md'}
 function syncGo(){const has=ATT.length>0,done=has&&!S.sample&&S.src===pend();
-  $('smp').textContent=S.sample?'지금은 예시 데이터로 보는 중':done?'':'전에 넣은 자료로 보는 중';$('smp').hidden=!$('smp').textContent;
+  $('smp').textContent=S.sample?'지금은 예시 데이터로 보는 중':'';$('smp').hidden=!$('smp').textContent;
   $('cvt').hidden=!has;if(!has)return;
   $('go').disabled=done;$('go').textContent=done?'변환됨 ✓':APPLIED?'다시 변환하기':'변환하기';
   $('cvd').textContent=done?'디자인을 바꾸면 미리보기가 바로 바뀜':`→ ${curName()} 디자인으로`}
