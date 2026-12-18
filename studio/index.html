@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T23:45">
+<meta name="build" content="2026-12-19T00:10">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,8 +92,6 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .cn{font-weight:700;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs{font-size:13px;color:var(--ac);font-weight:600}.cx{font-size:13px;color:var(--mu);line-height:1.35}
 .cd.add .th2{display:grid;place-items:center;border:2px dashed var(--ln);color:var(--mu);font-size:24px}
 .cs{font-size:12px}
-.pkn .sk{min-height:36px;font-size:13px;padding:0 12px;margin-right:4px}
-.sksel{min-height:36px;font:inherit;font-size:13px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px}
 .srcl{font-size:13px;color:var(--mu);margin:6px 2px 0}
 .mdx{margin-top:6px}.mdx summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mu);min-height:28px}
 #md{width:100%;min-height:300px;margin-top:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);padding:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}.srcl a{color:var(--ink)}
@@ -156,7 +154,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
   </form>
 </dialog>
 <section class="box pick" aria-labelledby="h-pick">
-  <div class="lab"><h2 id="h-pick">DESIGN.md 고르기</h2><div class="pkn"><select class="sksel" id="sktpl" aria-label="스킬에 넣을 템플릿" title="스킬에 넣을 템플릿"><option value="one">1장 1주제</option><option value="q4">4분할</option></select><button class="btn sk" id="skdl" title="고른 디자인과 템플릿을 합쳐 회사 AI(OpenCode)에 스킬로 설치할 수 있는 SKILL.md로 받기">스킬 받기</button><button class="btn ic" id="pkp" aria-label="이전 디자인 보기" aria-controls="cards">‹</button><button class="btn ic" id="pkx" aria-label="다음 디자인 보기" aria-controls="cards">›</button></div></div>
+  <div class="lab"><h2 id="h-pick">DESIGN.md 고르기</h2><div class="pkn"><button class="btn ic" id="pkp" aria-label="이전 디자인 보기" aria-controls="cards">‹</button><button class="btn ic" id="pkx" aria-label="다음 디자인 보기" aria-controls="cards">›</button></div></div>
   <div class="pk" id="cards"></div>
   <p class="srcl" id="srcl" hidden></p>
   <details id="mdbox" class="mdx" hidden>
@@ -1598,8 +1596,8 @@ const preset=(tab,id)=>P[tab].find(p=>p.id===id);
 const curMd=()=>S.md[S.tab];
 function save(){try{localStorage.setItem('dmstudio.v3',JSON.stringify({sel:S.sel,md:S.md,src:S.src,sample:S.sample}))}catch(e){}}
 
-function exportHTML(kind,src=S.src){
-  const T=tokens(curMd()),d=parseContent(src);
+function exportHTML(kind,src=S.src,md=curMd()){
+  const T=tokens(md),d=parseContent(src);
   const links=fontHrefs(T).concat('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap').map(h=>`<link rel="stylesheet" href="${h}">`).join('');
   const deck=kind==='ppt';
   const extra=deck?`.dk{flex-direction:column;overflow:visible;scroll-snap-type:none;max-width:1200px;margin:0 auto;padding:24px}@page{size:13.333in 7.5in;margin:0}@media print{body{background:none}.dk{padding:0;gap:0;max-width:none}.sl{break-after:page;border:0;width:13.333in;height:7.5in;aspect-ratio:auto}}`:'';
@@ -2573,7 +2571,7 @@ $('ed').onclick=()=>{activeEd()?.blur();EDIT=!EDIT;$('ed').setAttribute('aria-pr
 
 function setTab(t){
   if(t!=='ppt'&&t!=='html')return;const was=S.view;S.tab=t;S.view=t;$('v-app').hidden=false;$('v-home').hidden=true;$('v-mine').hidden=true;$('v-gal').hidden=true;
-  $('crumb-t').textContent=t==='ppt'?'보고서 PPT':'웹 리포트';$('sktpl').hidden=t!=='ppt';
+  $('crumb-t').textContent=t==='ppt'?'보고서 PPT':'웹 리포트';
   if(was!==t)scrollTo(0,0);
   document.querySelectorAll('.pptonly').forEach(e=>e.style.display=t==='ppt'?(e.tagName==='SPAN'?'contents':''):'none');
   if(t==='ppt'&&!DL&&!STANDALONE)$('dlp').style.display='none';
@@ -2853,7 +2851,7 @@ const Q4BODY=`
 `;
 const Q4FIT=`function fitAll(){document.querySelectorAll('.c').forEach(c=>{let lo=.8,hi=1;const over=()=>c.scrollHeight>c.clientHeight+1;c.style.setProperty('--z',1);if(!over())return;for(let i=0;i<12;i++){const m=(lo+hi)/2;c.style.setProperty('--z',m);over()?hi=m:lo=m}c.style.setProperty('--z',lo)})}
 addEventListener('load',fitAll);addEventListener('resize',fitAll);addEventListener('beforeprint',fitAll);document.fonts&&document.fonts.ready.then(fitAll);`;
-function q4HTML(){const T=tokens(curMd());
+function q4HTML(md){const T=tokens(md);
   const links=fontHrefs(T).concat('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap').map(h=>`<link rel="stylesheet" href="${h}">`).join('\n');
   return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사내 데이터 교육 운영 결과</title>\n${links}\n<style>\n:root{${vars(T)}}\n*{box-sizing:border-box}\n${Q4CSS}\n</style></head><body>\n${Q4BODY}\n<script>\n${Q4FIT}\n<\/script>\n</body></html>`}
 const SKFMT=`## 내용 형식 (스튜디오로 .pptx를 만들 때만)
@@ -2877,7 +2875,7 @@ const SKRULE=`- 원본에 있는 사실·숫자·이름만 쓴다. 숫자를 지
 - 흐름: 요약(핵심 수치) → 배경·문제 → 방법 → 결과 → 다음 단계.
 - 블록 고르기: 강조 숫자 2~4개 → 수치 카드, 항목별 숫자 비교 → 막대, 행·열 데이터 → 표, 절차 → 단계 흐름, 날짜 있는 계획 → 일정, 전/후 → 비교, 한 문장 결론 → 강조 문구, 나머지 → 글머리표.`;
 const SKTPL={
-  one:{label:'1장 1주제',what:'보고서 슬라이드',html:()=>exportHTML('ppt',SKSAMPLE),steps:()=>`3. \`<div class="dk">\` 안의 \`<section class="sl …">\`들만 원고에 맞게 바꾼다.
+  one:{label:'1장 1주제',what:'보고서 슬라이드',html:md=>exportHTML('ppt',SKSAMPLE,md),steps:()=>`3. \`<div class="dk">\` 안의 \`<section class="sl …">\`들만 원고에 맞게 바꾼다.
    - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`).
    - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.
    - 막대(\`.bf\`)의 \`style="width:…%"\`는 가장 큰 값을 100%로 한 비율로 바꾼다.
@@ -2895,9 +2893,9 @@ const SKTPL={
    - 표는 한 칸에 5행 이하. 그림은 \`.fig\` 안에 \`<img>\`. 큰 그림은 칸에 \`class="c tall"\`을 붙여 위아래 두 칸을 합친다.
 6. 칸 사이에 선이나 상자를 넣지 않는다(여백으로만 나눈다). 본문 글씨는 12pt, 칸 제목은 18pt로 고정이고, 칸이 넘칠 때만 스크립트가 그 칸을 10pt까지 줄인다.`,
    rules:`- 칸이 작으니 글은 짧게. 글머리표 한 줄 25자 안팎, 칸 하나에 글머리표 3개 이하.`}};
-function designSkill(kind){const t=S.tab,ppt=t==='ppt',name=curName(),K=ppt?(SKTPL[kind]||SKTPL.one):null;
-  const slug=(String(S.sel[t]).replace(/^my:/,'my-')+'-'+(ppt?kind:'web')).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-');
-  const what=ppt?K.what:'웹 리포트',tpl=ppt?K.html():exportHTML('html',SKSAMPLE);
+function designSkill(kind,o={}){const t=o.tab||S.tab,ppt=t==='ppt',name=o.name||curName(),md=o.md||curMd(),K=ppt?(SKTPL[kind]||SKTPL.one):null;kind=ppt?(SKTPL[kind]?kind:'one'):'web';
+  const slug=(String(o.id||S.sel[t]).replace(/^my:/,'my-')+'-'+kind).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')||'custom-'+kind;
+  const what=ppt?K.what:'웹 리포트',tpl=ppt?K.html(md):exportHTML('html',SKSAMPLE,md);
   const steps=ppt?K.steps():`3. \`<section class="hero …">\`과 \`<section class="ps …">\`들만 원고에 맞게 바꾼다.
    - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`).
    - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.`;
@@ -2941,11 +2939,13 @@ ${tpl}
 템플릿에 이미 반영돼 있다. 템플릿에 없는 색·모양이 꼭 필요할 때만 아래 값을 쓴다.
 
 \`\`\`\`markdown
-${curMd().trim()}
+${md.trim()}
 \`\`\`\`
 `}
-$('skdl').onclick=async()=>{const t=S.tab,kind=$('sktpl').value,ppt=t==='ppt',base=(String(S.sel[t]).replace(/^my:/,'my-')+'-'+(ppt?kind:'web')).replace(/[^\w-]/g,'-');
-  try{await saveFile(`SKILL-${base}.md`,new Blob([designSkill(kind)],{type:'text/markdown'}));status(`"${curName()}"${ppt?` · ${SKTPL[kind].label}`:''} 스킬 파일 받기 요청 보냄. 회사 AI에 스킬로 설치하면 됨`)}catch(e){status('저장 안 됨: '+(e.message||e.code||e))}};
+/* 스킬 만들기 페이지(../skill/)가 숨은 창으로 이 파일을 열어 아래 기능만 씀 */
+window.DMS={list:t=>P[t].map(p=>({id:p.id,name:p.name,md:p.md})),mine:()=>{loadPJ();return PJ.filter(p=>p.md).map(p=>({id:'my:'+p.id,name:p.name,md:p.md}))},skill:(kind,o)=>designSkill(kind,o),tokens:md=>tokens(md),
+  template:(kind,tab,md)=>tab==='ppt'?(SKTPL[kind]||SKTPL.one).html(md):exportHTML('html',SKSAMPLE,md),
+  slug:(id,kind)=>(String(id).replace(/^my:/,'my-')+'-'+kind).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')};
 /* AI + SKILL.md: 지시문과 원본을 복사해 회사 AI에 붙여넣고, 받은 결과를 다시 붙여넣음 */
 let SKILL=null;
 const skillText=async()=>{if(SKILL)return SKILL;const r=await fetch('skill/SKILL.md',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);SKILL=(await r.text()).replace(/^---[\s\S]*?\n---\s*/,'');return SKILL};
