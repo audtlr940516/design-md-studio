@@ -1,8 +1,31 @@
+# NRD설비기술그룹 AX
+
+그룹 업무용 웹 앱 모음. 첫 화면에서 앱 아이콘을 눌러 들어감.
+
+- 주소: https://audtlr940516.github.io/design-md-studio/
+
+## 구성
+
+```
+index.html        첫 화면 (그룹 제목 + 앱 아이콘)
+studio/           DESIGN.md 스튜디오
+  index.html
+  vendor/         PptxGenJS, JSZip
+```
+
+## 앱 추가하는 법
+
+1. 새 폴더를 만들고 그 안에 앱의 `index.html`을 넣음 (예: `myapp/index.html`)
+2. 첫 화면 `index.html`의 `<a class="app">` 블록 하나를 복사해서 `href`(폴더 이름 + `/`), `--c`(아이콘 색), 아이콘 SVG, 이름을 바꿈
+3. 첫 화면과 앱의 `<meta name="build">` 값을 바꿔서 올리면 캐시된 예전 화면이 자동으로 새로고침됨
+
+---
+
 # DESIGN.md 스튜디오
 
 공개된 DESIGN.md(디자인 규칙 문서)를 고르고 내용을 넣으면, 그 규칙대로 **슬라이드(PPT)** 와 **웹페이지(HTML)** 를 만들어 주는 단일 페이지 도구.
 
-- 주소: https://audtlr940516.github.io/design-md-studio/
+- 주소: https://audtlr940516.github.io/design-md-studio/studio/
 - 보고서 PPT: IBM Carbon · SAP · Oracle 스타일
 - 웹 리포트: Coinbase · Al Jazeera · Cohere 스타일
 - 보고서·데이터용 촘촘한 레이아웃: 작은 본문, 2단 배치, 머리말·꼬리말, 작성일
@@ -58,4 +81,4 @@ DESIGN.md 프리셋은 아래 자료에서 색·서체·레이아웃 규칙만 �
 
 ## 배포 메모
 
-- `index.html`의 `<meta name="build" content="...">` 값을 바꿔서 올리면, 예전 버전이 캐시에 남은 브라우저도 들어올 때 새 버전을 확인하고 한 번 자동으로 새로고침함 (GitHub Pages는 10분 캐시).
+- `studio/index.html`의 `<meta name="build" content="...">` 값을 바꿔서 올리면, 예전 버전이 캐시에 남은 브라우저도 들어올 때 새 버전을 확인하고 한 번 자동으로 새로고침함 (GitHub Pages는 10분 캐시).
