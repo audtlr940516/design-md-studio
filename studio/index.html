@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T16:00">
+<meta name="build" content="2026-12-18T16:20">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,16 +103,19 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .att .help{margin:0}
 .smp{font-size:13px;margin:0;color:var(--ink);font-weight:600}
 .att .chips{margin:0;flex-direction:column;align-items:stretch}
-.att .chips li{justify-content:space-between}
-.att .chips li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att .chips li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px;border-radius:10px;padding:6px 4px 6px 12px}
+.att .chips li b{grid-area:1/1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.att .chips li span{grid-area:2/1;font-size:12px}.att .chips li button{grid-area:1/2/3/3;align-self:center}
+.ast{font-size:13px;margin:0;color:var(--ink)}.ast:empty{display:none}.ast.err{color:#c8371e;font-weight:600}
+.att label.busy{opacity:.7;pointer-events:none}
 .att .row{margin:0;gap:6px}.att .row .btn{min-height:36px;font-size:13px;padding:0 10px}
 </style>
 <section class="box att" id="att" aria-labelledby="h-att">
   <h2 id="h-att">내 자료</h2>
   <label class="btn pri" for="file">파일 첨부</label>
-  <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.csv,.tsv,.txt,.md" hidden>
+  <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.csv,.tsv,.txt,.md,.xls,.ppt" hidden>
   <p class="help">엑셀·파워포인트·CSV, 여러 개 가능. 화면에 끌어다 놓아도 됨</p>
   <p class="smp" id="smp">지금은 예시 데이터로 보는 중</p>
+  <p class="ast" id="ast" role="status" aria-live="polite"></p>
   <ul class="chips" id="chips" aria-label="첨부한 파일"></ul>
   <div class="row"><button class="btn" id="ai" hidden>AI로 형식 맞추기</button><button class="btn" id="undo" hidden>되돌리기</button><button class="btn" id="ex" hidden>예시 데이터로 되돌리기</button></div>
 </section>
@@ -1439,6 +1442,7 @@ let DL=null,SM=null,undoSrc=null,tmr=0;
 const STANDALONE=!window.claude;
 const saveFile=async(filename,blob)=>{if(DL)return DL.save({filename,data:blob});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)};
 const status=t=>{$('st').textContent=t};
+const astatus=(t,err)=>{const e=$('ast');e.textContent=t;e.classList.toggle('err',!!err)};
 const preset=(tab,id)=>P[tab].find(p=>p.id===id);
 const curMd=()=>S.md[S.tab];
 function save(){try{localStorage.setItem('dmstudio.v3',JSON.stringify({sel:S.sel,md:S.md,src:S.src,sample:S.sample}))}catch(e){}}
@@ -1453,9 +1457,9 @@ function exportHTML(kind){
 
 /* ---------- pptx ---------- */
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej(new Error('라이브러리 로드 실패: '+src.split('/').pop()))};document.head.appendChild(s)});
-const loadLib=(local,cdn)=>loadScript(local).catch(()=>loadScript(cdn));
+const loadLib=(local,cdn,g)=>loadScript(local).then(()=>{if(g&&!window[g])throw 0}).catch(()=>loadScript(cdn)).then(()=>{if(g&&!window[g])throw 0}).catch(()=>{throw new Error(`파일을 읽는 도구(${g})를 불러오지 못함. 새로고침 후 다시 해보고, 계속 안 되면 네트워크에서 막힌 것일 수 있음`)});
 async function makePptx(){
-  if(!window.PptxGenJS)await loadLib('vendor/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
+  if(!window.PptxGenJS)await loadLib('vendor/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','PptxGenJS');
   const T=tokens(curMd()),d=parseContent(S.src),p=new PptxGenJS();p.layout='LAYOUT_WIDE';
   const W=13.333,H=7.5,c=h=>String(h).slice(1,7),bold=T.hw>=600,hf=T.hf,bf=T.bf,lf=T.lf,op=on(T.pr),D=T.dense;
   const F=n=>Math.max(8,Math.round(n*(D?0.68:1)*2)/2);
@@ -1517,7 +1521,7 @@ async function makePptx(){
   return p.write({outputType:'blob'})}
 
 /* ---------- 첨부 파일 (xlsx / pptx / csv) ---------- */
-const loadZip=()=>window.JSZip?Promise.resolve():loadLib('vendor/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+const loadZip=()=>window.JSZip?Promise.resolve():loadLib('vendor/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');
 const X=s=>new DOMParser().parseFromString(s,'application/xml');
 const tags=(el,n)=>el?[...el.getElementsByTagName(n)]:[];
 const one=(el,n)=>el?el.getElementsByTagName(n)[0]:null;
@@ -1641,10 +1645,10 @@ let ATT=[];
 function chips(){$('chips').innerHTML=ATT.map((a,i)=>`<li><b>${esc(a.name)}</b><span>${esc(a.summary)}</span><button data-i="${i}" aria-label="${esc(a.name)} 빼기">✕</button></li>`).join('')}
 async function attach(files){
   const list=[...files];if(!list.length)return;
-  const before=S.src;let added=0;const fails=[];
+  const before=S.src;let added=0;const fails=[];const lb=document.querySelector('label[for=file]');lb.classList.add('busy');lb.textContent='읽는 중…';
   for(const f of list){
     const ext=(f.name.match(/\.([^.]+)$/)||[])[1]?.toLowerCase()||'';
-    status(`${f.name} 읽는 중…`);
+    astatus(`${f.name} 읽는 중…`);
     try{
       if(f.size>25*1024*1024)throw new Error('25MB 넘음');
       const buf=await f.arrayBuffer();let r;
@@ -1660,9 +1664,10 @@ async function attach(files){
       const chunk=`\n\n${r.md.trim()}\n`;
       S.src=base.replace(/\s+$/,'')+chunk;S.sample=false;added++;
       ATT.push({name:f.name,summary:r.summary,chunk})}
-    catch(e){fails.push(`${f.name}: ${e.message||e}`)}}
-  if(added){undoSrc=before;$('undo').hidden=false;chips();update()}
-  status((added?`파일 ${added}개 내용을 추가함.`+(SM?" 형식을 다듬으려면 'AI로 형식 맞추기'를 눌러도 됨.":''):'')+(fails.length?' 못 읽은 파일 — '+fails.join(' / '):''))}
+    catch(e){fails.push(`${f.name}: ${e&&e.message||e}`)}}
+  if(added){undoSrc=before;$('undo').hidden=false;chips();try{update()}catch(e){fails.push('미리보기 오류: '+(e&&e.message||e))}}
+  lb.classList.remove('busy');lb.textContent='파일 첨부';
+  astatus(((added?`파일 ${added}개 내용을 추가함.`+(SM?" 형식을 다듬으려면 'AI로 형식 맞추기'를 눌러도 됨.":''):'')+(fails.length?' 못 읽은 파일 — '+fails.join(' / '):'')).trim(),fails.length&&!added)}
 
 
 /* ---------- 내 프로젝트 · 공개 갤러리 ---------- */
@@ -1895,7 +1900,7 @@ $('undo').onclick=()=>{if(undoSrc==null)return;S.src=undoSrc;S.sample=S.src===SA
 
 $('file').addEventListener('change',e=>{attach(e.target.files).finally(()=>{e.target.value=''})});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const a=ATT[+b.dataset.i];
-  if(S.src.includes(a.chunk)){undoSrc=S.src;S.src=S.src.replace(a.chunk,'\n');$('undo').hidden=false;status(`${a.name} 내용을 뺌`)}
+  if(S.src.includes(a.chunk)){undoSrc=S.src;S.src=S.src.replace(a.chunk,'\n');$('undo').hidden=false;astatus(`${a.name} 내용을 뺌`)}
   else status(`${a.name} 내용이 편집돼서 자동으로 못 뺌, 상자에서 직접 지워야 함`);
   ATT.splice(+b.dataset.i,1);chips();if(!ATT.length){S.src=SAMPLE;S.sample=true}update()});
 /* 작업 화면 어디에 끌어다 놓아도 첨부 */
