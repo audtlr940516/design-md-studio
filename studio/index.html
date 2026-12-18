@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T16:50">
+<meta name="build" content="2026-12-18T18:10">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,6 +99,8 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 .att{display:flex;flex-direction:column;gap:8px}
 .att .btn.pri{width:100%;justify-content:center}
+.cvt{display:flex;flex-direction:column;gap:4px}.cvt[hidden]{display:none}.cvt small{font-size:12px;color:var(--mu);text-align:center}
+#go{min-height:48px;font-size:16px}#go:disabled{opacity:.55}
 .att.drop{outline:3px dashed var(--ac);outline-offset:-3px}
 .att .help{margin:0}
 .smp{font-size:13px;margin:0;color:var(--ink);font-weight:600}
@@ -113,10 +115,11 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <h2 id="h-att">내 자료</h2>
   <label class="btn pri" for="file">파일 첨부</label>
   <input type="file" id="file" multiple accept=".xlsx,.xlsm,.pptx,.pdf,.csv,.tsv,.txt,.md,.xls,.ppt" hidden>
-  <p class="help">엑셀·파워포인트·PDF·CSV, 여러 개 가능. 화면에 끌어다 놓아도 됨</p>
+  <p class="help">엑셀·파워포인트·PDF·CSV, 여러 개 가능. 화면에 끌어다 놓아도 됨. 넣은 뒤 <b>변환하기</b>를 누르면 고른 디자인으로 만들어짐</p>
   <p class="smp" id="smp">지금은 예시 데이터로 보는 중</p>
   <p class="ast" id="ast" role="status" aria-live="polite"></p>
   <ul class="chips" id="chips" aria-label="첨부한 파일"></ul>
+  <div class="cvt" id="cvt" hidden><button class="btn pri" id="go">변환하기</button><small id="cvd"></small></div>
   <div class="row"><button class="btn" id="ai" hidden>AI로 형식 맞추기</button><button class="btn" id="undo" hidden>되돌리기</button><button class="btn" id="ex" hidden>예시 데이터로 되돌리기</button></div>
 </section>
 <section class="box pick" aria-labelledby="h-pick">
@@ -1721,7 +1724,14 @@ function parseCSV(t){
   return rows.map(r=>r.map(v=>{const x=v.trim().replace(/,/g,'');return x!==''&&isFinite(+x)?+x:v}))}
 function decode(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){try{return new TextDecoder('euc-kr').decode(buf)}catch(_){return new TextDecoder().decode(buf)}}}
 
-let ATT=[];
+let ATT=[],APPLIED=false;
+const pend=()=>ATT.length?`# ${ATT[0].title}${ATT[0].sub?'\n'+ATT[0].sub:''}\n`+ATT.map(a=>a.chunk).join(''):'';
+function curName(){const sel=String(S.sel[S.tab]);if(sel.startsWith('my:'))return (pj(sel.slice(3))||{}).name||'내 디자인';const p=preset(S.tab,sel);return p?p.name:'직접 편집한 DESIGN.md'}
+function syncGo(){const has=ATT.length>0,done=has&&!S.sample&&S.src===pend();
+  $('smp').textContent=S.sample?'지금은 예시 데이터로 보는 중':done?'':'전에 넣은 자료로 보는 중';$('smp').hidden=!$('smp').textContent;
+  $('cvt').hidden=!has;if(!has)return;
+  $('go').disabled=done;$('go').textContent=done?'변환됨 ✓':APPLIED?'다시 변환하기':'변환하기';
+  $('cvd').textContent=done?'디자인을 바꾸면 미리보기가 바로 바뀜':`→ ${curName()} 디자인으로`}
 function chips(){$('chips').innerHTML=ATT.map((a,i)=>`<li><b>${esc(a.name)}</b><span>${esc(a.summary)}</span><button data-i="${i}" aria-label="${esc(a.name)} 빼기">✕</button></li>`).join('')}
 async function attach(files){
   const list=[...files];if(!list.length)return;
@@ -1740,15 +1750,12 @@ async function attach(files){
       else if(ext==='xls'||ext==='ppt')throw new Error('예전 형식이라 못 읽음, .xlsx / .pptx로 다시 저장해서 첨부');
       else throw new Error('지원하지 않는 형식');
       if(!r.md.trim())throw new Error('읽을 내용이 없음');
-      let base=S.sample?'':S.src.trim();
-      if(!/^#\s/m.test(base))base=`# ${r.title}${r.sub?'\n'+r.sub:''}\n`+(base?'\n'+base:'');
-      const chunk=`\n\n${r.md.trim()}\n`;
-      S.src=base.replace(/\s+$/,'')+chunk;S.sample=false;added++;
-      ATT.push({name:f.name,summary:r.summary,chunk})}
+      const chunk=`\n\n${r.md.trim()}\n`;added++;
+      ATT.push({name:f.name,summary:r.summary,chunk,title:r.title,sub:r.sub||''})}
     catch(e){fails.push(`${f.name}: ${e&&e.message||e}`)}}
-  if(added){undoSrc=before;$('undo').hidden=false;chips();try{update()}catch(e){fails.push('미리보기 오류: '+(e&&e.message||e))}}
+  if(added){chips();syncGo()}
   lb.classList.remove('busy');lb.textContent='파일 첨부';
-  astatus(((added?`파일 ${added}개 내용을 추가함.`+(SM?" 형식을 다듬으려면 'AI로 형식 맞추기'를 눌러도 됨.":''):'')+(fails.length?' 못 읽은 파일 — '+fails.join(' / '):'')).trim(),fails.length&&!added)}
+  astatus(((added?`파일 ${added}개를 읽었음. 아래 '변환하기'를 누르면 고른 디자인으로 만들어짐.`:'')+(fails.length?' 못 읽은 파일 — '+fails.join(' / '):'')).trim(),fails.length&&!added)}
 
 
 /* ---------- 내 프로젝트 · 공개 갤러리 ---------- */
@@ -1913,7 +1920,7 @@ function update(){
     const top=st.querySelector('.pv')?.scrollTop||0;
     st.innerHTML=`<div class="pv">${pageHTML(d,T)}</div>`;st.firstElementChild.scrollTop=top;
   }
-  $('smp').textContent=S.sample?'지금은 예시 데이터로 보는 중':(ATT.length?'':'전에 넣은 자료로 보는 중');$('smp').hidden=!$('smp').textContent;$('ex').hidden=S.sample;save()}
+  $('ex').hidden=S.sample;syncGo();save()}
 const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,220)};
 
 function setTab(t){
@@ -1976,14 +1983,15 @@ $('mdel').onclick=()=>{const p=pj(msel);if(!p)return;const b=$('mdel');if(b.data
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.cd');if(b)pick(b.dataset.id)});
 $('md').addEventListener('input',e=>{S.md[S.tab]=e.target.value;const sel=S.sel[S.tab];if(String(sel).startsWith('my:')){const p=pj(sel.slice(3));if(p){p.md=e.target.value;p.kind='md';p.t=Date.now();savePJ()}}later()});
 $('mdr').onclick=()=>{const t=S.tab,sel=S.sel[t];S.md[t]=sel==='custom'?TPL:sel.startsWith('my:')?((pj(sel.slice(3))||{}).md||P[t][0].md):preset(t,sel).md;$('md').value=S.md[t];update()};
-$('ex').onclick=()=>{undoSrc=S.src;S.src=SAMPLE;S.sample=true;ATT=[];chips();$('undo').hidden=false;update()};
+$('ex').onclick=()=>{undoSrc=S.src;S.src=SAMPLE;S.sample=true;ATT=[];APPLIED=false;chips();$('undo').hidden=false;update();astatus('')};
+$('go').onclick=()=>{if(!ATT.length)return;undoSrc=S.src;S.src=pend();S.sample=false;APPLIED=true;$('undo').hidden=false;update();
+  astatus(`${curName()} 디자인으로 변환함`);$('h-prev').closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 $('undo').onclick=()=>{if(undoSrc==null)return;S.src=undoSrc;S.sample=S.src===SAMPLE;undoSrc=null;$('undo').hidden=true;update()};
 
 $('file').addEventListener('change',e=>{attach(e.target.files).finally(()=>{e.target.value=''})});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const a=ATT[+b.dataset.i];
-  if(S.src.includes(a.chunk)){undoSrc=S.src;S.src=S.src.replace(a.chunk,'\n');$('undo').hidden=false;astatus(`${a.name} 내용을 뺌`)}
-  else status(`${a.name} 내용이 편집돼서 자동으로 못 뺌, 상자에서 직접 지워야 함`);
-  ATT.splice(+b.dataset.i,1);chips();if(!ATT.length){S.src=SAMPLE;S.sample=true}update()});
+  ATT.splice(+b.dataset.i,1);chips();syncGo();update();
+  const same=!ATT.length||S.sample||S.src===pend();astatus(same||!APPLIED?`${a.name}을(를) 뺌`:`${a.name}을(를) 뺌. '다시 변환하기'를 누르면 반영됨`)});
 /* 작업 화면 어디에 끌어다 놓아도 첨부 */
 const hasFiles=e=>!$('v-app').hidden&&[...(e.dataTransfer?.types||[])].includes('Files');
 ['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{if(hasFiles(e)){e.preventDefault();$('att').classList.add('drop')}}));
