@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-18T15:20">
+<meta name="build" content="2026-12-18T15:30">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 내용이나 엑셀·파워포인트·CSV를 넣으면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,7 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .box>h2,.lab h2{margin:0 0 12px;font-size:17px;line-height:1.3}
 .pick{grid-area:pick}.edit{grid-area:edit}.prev{grid-area:prev}
 .pk{display:grid;grid-auto-flow:column;grid-auto-columns:176px;gap:10px;overflow-x:auto;padding:2px 2px 8px}
-@media(min-width:980px){.pk{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}.pk .cd{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:2px;align-items:start}.pk .cd>.th2,.pk .cd>.th3{grid-row:1/4}.pk .cn{margin-top:0}}
+@media(min-width:980px){.pk{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));grid-auto-columns:auto;overflow:visible}.pk .cd{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:2px;align-items:start}.pk .cd>.th2,.pk .cd>.th3{grid-row:1/4}.pk .cn{margin-top:0}}
 .cd{display:flex;flex-direction:column;gap:5px;text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:6px}
 .cd:hover{border-color:var(--ln)}.cd[aria-pressed=true]{border-color:var(--ac)}
 .th2,.th3{display:block;border-radius:6px;overflow:hidden;aspect-ratio:16/9;position:relative;border:1px solid var(--ln)}
