@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-19T14:00">
+<meta name="build" content="2026-12-19T21:00">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2931,7 +2931,7 @@ function draw(el){var W=el.clientWidth,H=el.clientHeight;if(W<40||H<40)return;va
     var hl=el.dataset.hl;v.forEach(function(val,i){var a=Math.max(0,val)/tot*Math.PI*2,a1=a0+a,col=hl?hlc(el,D,i,C[i]):(D.other&&i===v.length-1?DIM:C[i]);
       if(a>=Math.PI*2-1e-6){mk('circle',{cx:cx,cy:cy,r:r-th/2,style:'fill:none;stroke-width:'+th+';stroke:'+col},svg)}
       else if(a>0){var R=r-th/2,lg=a>Math.PI?1:0;mk('path',{d:'M'+(cx+R*Math.cos(a0))+' '+(cy+R*Math.sin(a0))+'A'+R+' '+R+' 0 '+lg+' 1 '+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1)),style:'fill:none;stroke-width:'+th+';stroke:'+col},svg)}a0=a1});
-    var c=el.dataset.c||fmt(tot,D.d,u);tx(svg,cx,cy-(el.dataset.c?0:fs*.45),c,{a:'middle',fs:Math.min(1.7,r/fs*.42),w:700,c:'var(--ink)'});if(!el.dataset.c)tx(svg,cx,cy+fs*.75,'합계',{a:'middle',fs:.8,c:'var(--mu)'});
+    var c=el.dataset.c||fmt(tot,D.d,u);tx(svg,cx,cy-(el.dataset.c?0:fs*.45),c,{a:'middle',fs:Math.min(1.7,r/fs*.42,(r-th)*1.8/(fs*Math.max(1,cw(c)))),w:700,c:'var(--ink)'});if(!el.dataset.c)tx(svg,cx,cy+fs*.75,'합계',{a:'middle',fs:.8,c:'var(--mu)'});
     var lx=cx+r+fs*1.2,rows=v.length,lh=Math.min(fs*1.7,(H-fs*.4)/rows),ly=cy-lh*(rows-1)/2;v.forEach(function(val,i){var col=el.dataset.hl?hlc(el,D,i,C[i]):(D.other&&i===v.length-1?DIM:C[i]),y=ly+i*lh;
       mk('rect',{x:lx,y:y-fs*.35,width:fs*.7,height:fs*.7,rx:fs*.15,style:'fill:'+col},svg);var nm=D.x[i],mx=Math.max(3,Math.floor((W-lx-fs*(W-lx>fs*12?6.5:3.6))/fs));if(cw(nm)>mx)nm=nm.slice(0,mx-1)+'…';
       tx(svg,lx+fs*1.1,y,nm,{fs:.9});tx(svg,W,y,Math.round(val/tot*100)+'%',{a:'end',fs:.9,w:700,c:'var(--ink)'});if(W-lx>fs*12)tx(svg,W-fs*2.6,y,fmt(val,D.d,u),{a:'end',fs:.8,c:'var(--mu)'})});return}
@@ -3461,6 +3461,8 @@ ${md.trim()}
 /* 스킬 만들기 페이지(../skill/)가 숨은 창으로 이 파일을 열어 아래 기능만 씀 */
 window.DMS={list:t=>P[t].map(p=>({id:p.id,name:p.name,md:p.md})),mine:()=>{loadPJ();return PJ.filter(p=>p.md).map(p=>({id:'my:'+p.id,name:p.name,md:p.md}))},skill:(kind,o)=>designSkill(kind,o),tokens:md=>tokens(md),
   template:(kind,tab,md)=>tplOf(kind,tab,md),
+  /* 그래프 대시보드 앱(../dash/)용: 디자인 변수·공통 CSS·그래프 스크립트로 페이지 한 장을 만듦. js는 그래프 스크립트보다 먼저 실행됨 */
+  page:(md,o)=>o.mode==='ppt'?pageOf(md,o.title,Q4CSS+'\n'+PXCSS+'\n'+(o.css||''),o.body,[Q4FIT].concat(o.js||[],[CHJS])):pageOf(md,o.title,WCSS+'\n'+QBLK+'\n'+(o.css||''),o.body,(o.js||[]).concat([CHJS])),
   templates:tab=>Object.entries(SKTPL).filter(([k,v])=>v.tab===tab).map(([k,v])=>({id:k,label:v.label,desc:v.desc,ico:v.ico})),
   slug:(id,kind)=>(String(id).replace(/^my:/,'my-')+'-'+kind).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')};
 /* AI + SKILL.md: 지시문과 원본을 복사해 회사 AI에 붙여넣고, 받은 결과를 다시 붙여넣음 */
