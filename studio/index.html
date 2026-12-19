@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-19T01:00">
+<meta name="build" content="2026-12-19T02:00">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2728,14 +2728,14 @@ const Q4CSS=`body{margin:0;background:#1c1c1c;font-family:var(--bf);padding:16px
 .cb{flex:1;display:flex;flex-direction:column;gap:.6em;min-height:0}
 .cb.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2em;align-items:start;align-content:start}
 .fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.fig img{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--rc);display:block}
+.fig img{max-width:100%;max-height:100%;object-fit:contain;border-radius:min(var(--rc),.8em);display:block}
 .ul{margin:0;padding:0;list-style:none;display:grid;gap:.28em}
 .ul li{padding-left:1em;position:relative}
 .ul li::before{content:"";position:absolute;left:.1em;top:.58em;width:.36em;height:.36em;border-radius:50%;background:var(--ac)}
 .ul b{color:var(--ink);font-weight:700}
 .q{margin:0;padding:.1em 0 .1em .7em;border-left:.2em solid var(--ac);color:var(--ink);font-family:var(--hf);font-size:1.12em;line-height:1.35}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:.5em}
-.k{background:var(--sf);border-radius:var(--rc);padding:.5em .7em}
+.k{background:var(--sf);border-radius:min(var(--rc),.8em);padding:.5em .7em}
 .kv{font-family:var(--nf);font-size:2em;font-weight:var(--hw);line-height:1;color:var(--kc);letter-spacing:var(--ls);font-variant-numeric:tabular-nums}
 .kl{font-size:.85em;color:var(--mu);margin-top:.3em}
 .br{display:grid;gap:.4em}
@@ -2749,12 +2749,12 @@ const Q4CSS=`body{margin:0;background:#1c1c1c;font-family:var(--bf);padding:16px
 .tb th,.tb td{padding:.28em .6em}
 .tb tbody tr:nth-child(even) td{background:var(--sf)}
 .fl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.4em}
-.fs{background:var(--sf);border-radius:var(--rc);padding:.45em .55em}
+.fs{background:var(--sf);border-radius:min(var(--rc),.8em);padding:.45em .55em}
 .fs em{display:block;font-style:normal;color:var(--ac);font-size:.8em;font-weight:700}
 .fs b{display:block;color:var(--ink);font-weight:700;line-height:1.25}
 .fs small{display:block;color:var(--mu);font-size:.82em;margin-top:.2em;line-height:1.3}
 .cm{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
-.cm>div{border-radius:var(--rc);padding:.5em .7em;background:var(--sf)}
+.cm>div{border-radius:min(var(--rc),.8em);padding:.5em .7em;background:var(--sf)}
 .cm>div.to{background:color-mix(in srgb,var(--ac) 16%,var(--sf))}
 .cm h4{margin:0 0 .3em;font-size:.85em;letter-spacing:.06em;color:var(--mu)}
 .cm .to h4{color:var(--ac)}
@@ -2933,8 +2933,8 @@ function draw(el){var W=el.clientWidth,H=el.clientHeight;if(W<40||H<40)return;va
       else if(a>0){var R=r-th/2,lg=a>Math.PI?1:0;mk('path',{d:'M'+(cx+R*Math.cos(a0))+' '+(cy+R*Math.sin(a0))+'A'+R+' '+R+' 0 '+lg+' 1 '+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1)),style:'fill:none;stroke-width:'+th+';stroke:'+col},svg)}a0=a1});
     var c=el.dataset.c||fmt(tot,D.d,u);tx(svg,cx,cy-(el.dataset.c?0:fs*.45),c,{a:'middle',fs:Math.min(1.7,r/fs*.42),w:700,c:'var(--ink)'});if(!el.dataset.c)tx(svg,cx,cy+fs*.75,'합계',{a:'middle',fs:.8,c:'var(--mu)'});
     var lx=cx+r+fs*1.2,rows=v.length,lh=Math.min(fs*1.7,(H-fs*.4)/rows),ly=cy-lh*(rows-1)/2;v.forEach(function(val,i){var col=el.dataset.hl?hlc(el,D,i,C[i]):(D.other&&i===v.length-1?DIM:C[i]),y=ly+i*lh;
-      mk('rect',{x:lx,y:y-fs*.35,width:fs*.7,height:fs*.7,rx:fs*.15,style:'fill:'+col},svg);var nm=D.x[i],mx=Math.max(3,Math.floor((W-lx-fs*6.5)/fs));if(cw(nm)>mx)nm=nm.slice(0,mx-1)+'…';
-      tx(svg,lx+fs*1.1,y,nm,{fs:.9});tx(svg,W,y,Math.round(val/tot*100)+'%',{a:'end',fs:.9,w:700,c:'var(--ink)'});tx(svg,W-fs*2.6,y,fmt(val,D.d,u),{a:'end',fs:.8,c:'var(--mu)'})});return}
+      mk('rect',{x:lx,y:y-fs*.35,width:fs*.7,height:fs*.7,rx:fs*.15,style:'fill:'+col},svg);var nm=D.x[i],mx=Math.max(3,Math.floor((W-lx-fs*(W-lx>fs*12?6.5:3.6))/fs));if(cw(nm)>mx)nm=nm.slice(0,mx-1)+'…';
+      tx(svg,lx+fs*1.1,y,nm,{fs:.9});tx(svg,W,y,Math.round(val/tot*100)+'%',{a:'end',fs:.9,w:700,c:'var(--ink)'});if(W-lx>fs*12)tx(svg,W-fs*2.6,y,fmt(val,D.d,u),{a:'end',fs:.8,c:'var(--mu)'})});return}
   if(type==='bar'){D=topN(D,el);var n=D.x.length,top=D.S.length>1?legend(svg,D.S,C,W,fs):0,lab=Math.min(W*.34,fs*(Math.max.apply(null,D.x.map(cw))+.8)),vw=fs*(fmt(Math.max.apply(null,D.S.map(function(s){return Math.max.apply(null,s.v)})),D.d,u).length*.6+.6);
     var vv=function(s){return D.other?s.v.slice(0,-1):s.v},mx=Math.max.apply(null,D.S.map(function(s){return Math.max.apply(null,vv(s))}))||1,mn=Math.min(0,Math.min.apply(null,D.S.map(function(s){return Math.min.apply(null,vv(s))}))),rh=(H-top)/n,bh=Math.min(rh*.66,fs*1.4)/D.S.length,x0=lab,x1=W-vw,sc=function(v){return x0+(v-mn)/(mx-mn)*(x1-x0)};
     var lfs=Math.min(1,rh/fs/1.25);D.x.forEach(function(nm,i){var y=top+rh*i+rh/2,mc=Math.floor((lab-fs*.5)/(fs*lfs));if(cw(nm)>lab/(fs*lfs)-.5)nm=nm.slice(0,Math.max(2,mc-1))+'…';tx(svg,0,y,nm,{fs:lfs,c:'var(--tx)'});
@@ -3002,7 +3002,6 @@ function addCharts(html,kind){const ulc=(html.match(/<ul class="(ul[^"]*)"/)||[,
   else{let n=(html.match(/<section class="ps/g)||[]).length;const sec=CHEX.map(e=>{const k=n++;return `<section class="ps${k%2?' alt':''}" id="ps${k}"><div class="w"><div class="lb">${e.lb}</div><h2>${e.h}</h2><div class="pb"><div class="blk full"><div class="ch" ${e.ch}></div></div><div class="blk">${lis(e)}</div></div></div></section>`}).join('');
     const i=html.lastIndexOf('</section>')+10;html=html.slice(0,i)+'<!-- 그래프 섹션 예시 -->'+sec+html.slice(i)}
   return html.replace('</body>',`<script>\n${CHJS}\n<\/script></body>`)}
-const tplOf=(kind,tab,md)=>tab==='ppt'?(SKTPL[kind]||SKTPL.one).html(md):addCharts(exportHTML('html',SKSAMPLE,md),'web');
 const SKRULE=`- 원본에 있는 사실·숫자·이름만 쓴다. 숫자를 지어내거나 새로 계산하지 않는다. (비율·합계·정렬·"기타" 묶기는 그래프가 알아서 하니 원본 숫자를 그대로 넣는다.)
 - 표의 값은 그대로 둔다. 행이 많으면 핵심 행만 남기고 "전체 n행 중 m행"이라고 적는다.
 - 흐름: 요약(핵심 수치) → 배경·문제 → 방법 → 결과 → 다음 단계.
@@ -3044,37 +3043,299 @@ const SKCHART=`## 그래프 (표·숫자가 많을 때)
 - 숫자 열이 여러 개인 큰 표는 질문 하나에 그래프 하나로 나눈다: "무엇이 가장 큰가"(bar), "어떻게 변했나"(line), "얼마나 차지하나"(donut).
 - 그래프 아래 글머리표 1~3개로 그래프가 말하는 것(가장 큰 것, 바뀐 시점 등)을 원본 숫자로 쓰고, 제목은 그 결론 한 문장으로 쓴다.
 - 강조할 것이 하나면 \`data-hl\`로 그 항목만 진하게 한다.`;
+/* ---------- 템플릿 모음: PPT(1장 1주제, 4분할, 2분할, 대시보드, 한 장 요약) · HTML(긴 보고서, 대시보드, 한 페이지 요약) ----------
+   새 템플릿은 디자인 변수(vars)와 공통 블록 CSS(QBLK)를 쓰고, 그래프는 CHJS가 그림 */
+const QBLK=Q4CSS.slice(Q4CSS.indexOf('.ul{margin'),Q4CSS.indexOf('@media print'));
+function pageOf(md,title,css,body,scripts){const T=tokens(md);
+  const links=fontHrefs(T).concat('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap').map(h=>`<link rel="stylesheet" href="${h}">`).join('\n');
+  return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>\n${links}\n<style>\n:root{${vars(T)}}\n*{box-sizing:border-box}\n${css}\n${CHCSS}\n</style></head><body>\n${body}\n${scripts.map(s=>`<script>\n${s}\n<\/script>`).join('\n')}\n</body></html>`}
+/* PPT 공통: 4분할 CSS + 슬라이드 제목 줄(.hd2) + 레이아웃 3종 */
+const PXCSS=`.sl.r3{grid-template-rows:auto auto 1fr}
+.hd2{padding:1.4cqw 3.6cqw 0;display:flex;flex-direction:column;gap:.5cqw}
+.hd2 .lb{font-size:.95cqw}
+.hd2 h2{margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:2.3cqw;line-height:1.2;letter-spacing:var(--ls);color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:1.8cqw 3.6cqw 2.6cqw;min-height:0}
+.g2>.c{border-radius:min(var(--rc),1.2cqw);padding:1.4cqw 1.6cqw}
+.g2>.c.hi{background:color-mix(in srgb,var(--ac) 8%,var(--bg))}
+.gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:2cqw 3cqw;padding:1.6cqw 3.6cqw 2.4cqw;min-height:0}
+.gd>.kp{grid-column:1/-1;font-size:1.25cqw;grid-template-columns:repeat(4,1fr);gap:1cqw}
+.gd>.kp .k{padding:.8em 1em}.gd>.kp .kv{font-size:2.3em}
+.gd .c h3{font-size:1.3em}
+.g1s{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:2.4cqw 4.4cqw;padding:2.4cqw 3.6cqw 2.8cqw;min-height:0}
+.g1s>.c:not(.wide){justify-content:center}
+.g1s>.wide{grid-column:1/-1}
+.big{margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:2.4em;line-height:1.22;letter-spacing:var(--ls);color:var(--ink)}
+.ev{display:grid;gap:1.6em;align-content:center}
+.e{display:grid;grid-template-columns:5.6em 1fr;gap:1em;align-items:center}
+.e .kv{font-size:2.5em}
+.e h4{margin:0;color:var(--ink);font-size:1.05em}.e p{margin:.15em 0 0;color:var(--mu)}`;
+const TOPB=(p,n)=>`<div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>${p} / ${n}</span></div>`;
+const H2BODY=`
+<!-- ===== 1쪽: 두 가지를 나란히 비교 (A는 기본, B는 class="c hi"로 강조) ===== -->
+<section class="sl r3">
+ ${TOPB(1,2)}
+ <div class="hd2"><div class="lb">비교</div><h2>실습형으로 바꾸자 만족도가 3.5에서 4.6으로 오름</h2></div>
+ <div class="g2">
+  <div class="c">
+   <div class="lb"><i>A</i>기존 이론 교육</div>
+   <h3>강의 위주라 현업 적용이 거의 없음</h3>
+   <div class="cb">
+    <div class="kp"><div class="k"><div class="kv">3.5</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">2건</div><div class="kl">현업 적용 과제</div></div></div>
+    <ul class="ul"><li>하루 8시간 강의, 실습 10%</li><li>배운 내용을 업무에 옮기기 어려움</li></ul>
+    <div class="ch" data-type="donut" data-unit="시간" data-x="이론,실습" data-s="43,5"></div>
+   </div>
+  </div>
+  <div class="c hi">
+   <div class="lb"><i>B</i>실습형 교육</div>
+   <h3>내 과제를 들고 와서 직접 자동화</h3>
+   <div class="cb">
+    <div class="kp"><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div></div>
+    <ul class="ul"><li>주 1회 6주, 실습 70%</li><li>멘토 1명이 수강생 10명 담당</li></ul>
+    <div class="ch" data-type="donut" data-unit="시간" data-x="실습,이론" data-s="21,9"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 2쪽: 그래프 두 개 나란히 ===== -->
+<section class="sl r3">
+ ${TOPB(2,2)}
+ <div class="hd2"><div class="lb">과정별 비교</div><h2>실습 비중이 클수록 만족도가 높음</h2></div>
+ <div class="g2">
+  <div class="c">
+   <div class="lb"><i>A</i>만족도</div>
+   <h3>데이터 분석 과정이 4.8로 가장 높음</h3>
+   <div class="cb">
+    <div class="ch" data-type="col" data-hl="데이터 분석" data-x="데이터 분석,업무 자동화,시각화,기존 이론 교육" data-s="4.8,4.5,4.4,3.5"></div>
+    <ul class="ul"><li>기존 이론 교육은 3.5</li></ul>
+   </div>
+  </div>
+  <div class="c">
+   <div class="lb"><i>B</i>수업 구성</div>
+   <h3>데이터 분석 과정은 실습이 70%</h3>
+   <div class="cb">
+    <div class="ch" data-type="stack" data-x="데이터 분석,업무 자동화,기존 이론 교육" data-s="실습:70,60,10|이론:20,30,80|발표:10,10,10"></div>
+    <ul class="ul"><li>기존 교육은 이론이 80%</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+`;
+const DASHBODY=`
+<!-- ===== 대시보드 한 장: 위 수치 카드 4개 + 아래 그래프 칸 3개 ===== -->
+<section class="sl r3">
+ ${TOPB(1,1)}
+ <div class="hd2"><div class="lb">대시보드</div><h2>3개월 운영 핵심 지표</h2></div>
+ <div class="gd">
+  <div class="kp"><div class="k"><div class="kv">92%</div><div class="kl">수료율</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">180명</div><div class="kl">수강생</div></div></div>
+  <div class="c">
+   <div class="lb"><i>01</i>월별 추이</div>
+   <h3>적용 과제가 6개월 만에 3배</h3>
+   <div class="cb">
+    <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
+    <ul class="ul"><li>11월부터 표준 채택이 늘어남</li></ul>
+   </div>
+  </div>
+  <div class="c">
+   <div class="lb"><i>02</i>과제 주제</div>
+   <h3>보고서 자동화가 14건으로 1위</h3>
+   <div class="cb">
+    <div class="ch" data-type="bar" data-top="4" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"></div>
+    <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+   </div>
+  </div>
+  <div class="c">
+   <div class="lb"><i>03</i>부서별 비중</div>
+   <h3>생산관리팀이 34%</h3>
+   <div class="cb">
+    <div class="ch" data-type="donut" data-unit="명" data-top="3" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
+    <ul class="ul"><li>상위 2개 부서가 64%</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+`;
+const BRIEFBODY=`
+<!-- ===== 한 장 요약: 왼쪽 결론, 오른쪽 근거 3개, 아래 다음 할 일 ===== -->
+<section class="sl">
+ ${TOPB(1,1)}
+ <div class="g1s">
+  <div class="c">
+   <div class="lb"><i>01</i>결론</div>
+   <p class="big">실습형 교육을 전 부서로 넓히면 현업 적용 과제가 계속 늘어날 것</p>
+   <div class="cb">
+    <p class="q">상반기 전 부서 확대와 사내 강사 양성 예산 승인을 요청드립니다</p>
+    <ul class="ul"><li>3개월 운영으로 효과 확인</li><li>교대 근무자용 녹화 강의 추가 필요</li></ul>
+   </div>
+  </div>
+  <div class="c">
+   <div class="lb"><i>02</i>근거</div>
+   <div class="ev">
+    <div class="e"><div class="kv">92%</div><div><h4>수료율</h4><p>수강생 180명, 3개 과정</p></div></div>
+    <div class="e"><div class="kv">41건</div><div><h4>현업 적용 과제</h4><p>12건은 부서 표준 업무로 채택</p></div></div>
+    <div class="e"><div class="kv">4.6</div><div><h4>만족도(5점)</h4><p>기존 이론 교육 3.5보다 높음</p></div></div>
+   </div>
+  </div>
+  <div class="c wide">
+   <div class="lb"><i>03</i>다음 할 일</div>
+   <div class="tl"><div><em>1월</em>전 부서 과정 개설</div><div><em>2월</em>사내 강사 10명 양성</div><div><em>3월</em>적용 사례집 발간</div></div>
+  </div>
+ </div>
+</section>
+`;
+const pptOf=(md,body)=>pageOf(md,'사내 데이터 교육 운영 결과',Q4CSS+'\n'+PXCSS,body,[Q4FIT,CHJS]);
+/* HTML(웹) 공통 */
+const WCSS=`body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 28px 72px;display:grid;gap:28px}
+.wrap.narrow{max-width:820px}
+.wh .lb{font-size:13px}
+.wh h1{margin:.35em 0 .25em;font-family:var(--hf);font-weight:var(--hw);letter-spacing:var(--ls);font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--ink)}
+.wh p{margin:0;color:var(--mu);font-size:16px}
+.c{display:flex;flex-direction:column;gap:.7em;font-size:16px;line-height:1.55;color:var(--tx);min-width:0}
+.lb{font-family:var(--lf);font-size:.78em;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:var(--lw)}
+.lb i{font-style:normal;color:var(--ac);margin-right:.45em}
+.c h3{margin:0;font-family:var(--hf);font-size:1.3em;line-height:1.3;font-weight:var(--hw);letter-spacing:var(--ls);color:var(--ink)}
+.cb{display:flex;flex-direction:column;gap:.7em}
+.card{background:var(--sf);border-radius:min(var(--r),18px);padding:22px 24px}
+.card.hi{background:color-mix(in srgb,var(--ac) 10%,var(--bg))}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.wg{grid-template-columns:1fr}}
+.wg>.wide{grid-column:1/-1}
+.kp.big{font-size:16px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.kp.big .k{padding:18px 20px}.kp.big .kv{font-size:2.4em}
+.wrap .ch{height:17em;flex:none}
+.big{margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:1.7em;line-height:1.3;letter-spacing:var(--ls);color:var(--ink)}
+.ev{display:grid;gap:1.1em}
+.e{display:grid;grid-template-columns:6em 1fr;gap:1em;align-items:center}
+.e .kv{font-size:2em}
+.e h4{margin:0;color:var(--ink);font-size:1.05em}.e p{margin:.15em 0 0;color:var(--mu)}
+@media print{.wrap{padding:24px 0}.card{break-inside:avoid}}`;
+const WHEAD=`<header class="wh"><div class="lb">교육 결과</div><h1>사내 데이터 교육 3개월 운영 결과</h1><p>교육기획팀 · 2026.12.18</p></header>`;
+const WDASHBODY=`<main class="wrap">
+${WHEAD}
+<!-- 수치 카드 줄 -->
+<div class="kp big"><div class="k"><div class="kv">92%</div><div class="kl">수료율</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">180명</div><div class="kl">수강생</div></div></div>
+<!-- 카드 격자: 카드 하나 = 질문 하나. 넓은 카드는 class="card c wide" -->
+<section class="wg">
+ <div class="card c wide">
+  <div class="lb"><i>01</i>월별 추이</div>
+  <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
+  <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
+  <ul class="ul"><li>11월부터 표준 채택이 빠르게 늘어남</li></ul>
+ </div>
+ <div class="card c">
+  <div class="lb"><i>02</i>과제 주제</div>
+  <h3>보고서 자동화가 14건으로 가장 많음</h3>
+  <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"></div>
+  <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+ </div>
+ <div class="card c">
+  <div class="lb"><i>03</i>부서별 비중</div>
+  <h3>수강생의 34%가 생산관리팀</h3>
+  <div class="ch" data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
+  <ul class="ul"><li>상위 2개 부서가 64%</li></ul>
+ </div>
+ <div class="card c wide">
+  <div class="lb"><i>04</i>부서별 결과</div>
+  <h3>영업지원팀이 적용 과제 16건으로 가장 많음</h3>
+  <table class="tb"><thead><tr><th>부서</th><th>수강</th><th>수료</th><th>적용 과제</th></tr></thead><tbody><tr><td>영업지원팀</td><td>62</td><td>58</td><td>16</td></tr><tr><td>생산관리팀</td><td>70</td><td>64</td><td>15</td></tr><tr><td>재무팀</td><td>48</td><td>44</td><td>10</td></tr></tbody></table>
+ </div>
+</section>
+</main>`;
+const WBRIEFBODY=`<main class="wrap narrow">
+${WHEAD}
+<!-- 결론 -->
+<section class="card hi c">
+ <div class="lb"><i>01</i>결론</div>
+ <p class="big">실습형 교육을 전 부서로 넓히면 현업 적용 과제가 계속 늘어날 것</p>
+ <p class="q">상반기 전 부서 확대와 사내 강사 양성 예산 승인을 요청드립니다</p>
+</section>
+<!-- 근거: 숫자 + 한 줄 설명 -->
+<section class="c">
+ <div class="lb"><i>02</i>근거</div>
+ <div class="ev">
+  <div class="e"><div class="kv">92%</div><div><h4>수료율</h4><p>수강생 180명, 3개 과정</p></div></div>
+  <div class="e"><div class="kv">41건</div><div><h4>현업 적용 과제</h4><p>12건은 부서 표준 업무로 채택</p></div></div>
+  <div class="e"><div class="kv">4.6</div><div><h4>만족도(5점)</h4><p>기존 이론 교육 3.5보다 높음</p></div></div>
+ </div>
+</section>
+<!-- 근거 그래프 (필요할 때 하나만) -->
+<section class="c">
+ <div class="lb"><i>03</i>월별 추이</div>
+ <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
+ <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12"></div>
+</section>
+<!-- 다음 할 일 -->
+<section class="c">
+ <div class="lb"><i>04</i>다음 할 일</div>
+ <div class="tl"><div><em>1월</em>전 부서 과정 개설</div><div><em>2월</em>사내 강사 10명 양성</div><div><em>3월</em>적용 사례집 발간</div></div>
+ <ul class="ul"><li>교대 근무자용 녹화 강의 추가</li></ul>
+</section>
+</main>`;
+const webOf=(md,body)=>pageOf(md,'사내 데이터 교육 운영 결과',WCSS+'\n'+QBLK,body,[CHJS]);
+const KEEP=`2. 아래 템플릿 HTML 전체를 그대로 복사한다. \`<head>\`, \`<style>\`, \`<script>\`는 한 글자도 바꾸지 않는다.`;
+const PPTEND=`결과를 \`.html\` 파일 하나로 저장한다. 브라우저로 열면 바로 보이고, 인쇄(PDF로 저장)하면 슬라이드 한 장이 한 쪽이 된다.`;
+const WEBEND=`결과를 \`.html\` 파일 하나로 저장한다. 브라우저로 열면 바로 보이고, 인쇄도 된다.`;
+const CELLRULE=`칸 구조: \`.lb\` 라벨(\`<i>번호</i>\` + 주제어) → \`h3\` 결론 한 문장 → \`.cb\` 본문(시각 블록 1개 + 글머리표 1~3개). 칸 사이에 선이나 상자를 넣지 않는다. 본문 12pt, 칸 제목 18pt 고정이고 넘칠 때만 스크립트가 줄인다.`;
 const SKTPL={
-  one:{label:'1장 1주제',what:'보고서 슬라이드',html:md=>addCharts(exportHTML('ppt',SKSAMPLE,md),'one'),steps:()=>`3. \`<div class="dk">\` 안의 \`<section class="sl …">\`들만 원고에 맞게 바꾼다.
-   - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`).
+  one:{tab:'ppt',label:'1장 1주제',desc:'슬라이드 한 장에 주제 하나. 화면 발표용',ico:'one',what:'보고서 슬라이드',html:md=>addCharts(exportHTML('ppt',SKSAMPLE,md),'one'),steps:`3. \`<div class="dk">\` 안의 \`<section class="sl …">\`들만 원고에 맞게 바꾼다.
+   - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`), 그래프(\`.ch\`).
    - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.
    - 막대(\`.bf\`)의 \`style="width:…%"\`는 가장 큰 값을 100%로 한 비율로 바꾼다.
    - 슬라이드 번호(\`.pn\`, \`.rf\`)는 2부터 차례로 맞춘다. 표지는 첫 \`<section class="sl cv …">\`.
    - 2단(\`.cg\` 안의 \`.cl\` 두 개)은 그림·그래프와 설명을 나란히 놓을 때 쓴다.
    - 글이 넘치거나 남으면 템플릿 안 스크립트가 글씨 크기를 자동으로 맞춘다.
-4. 한 장에 시각 블록 1개 + 설명 글머리표 2~4개가 가장 보기 좋다. 단계 흐름·일정 슬라이드에도 설명 글머리표를 꼭 붙인다.`,
+4. 한 장에 시각 블록 1개 + 설명 글머리표 2~4개가 가장 보기 좋다. 단계 흐름·일정·그래프 슬라이드에도 설명 글머리표를 꼭 붙인다.
+5. ${PPTEND}`,
    rules:`- 슬라이드 제목은 결론 문장으로 ("과정별 만족도" → "데이터 분석 과정 만족도가 4.8로 가장 높음"). 주제어는 라벨에 둔다.
 - 글머리표는 한 줄 40자 안팎, 한 장에 6개 이하.`},
-  q4:{label:'4분할',what:'4분할 요약 보고서',html:q4HTML,steps:()=>`3. 칸 하나 = 주제 하나(예전 슬라이드 한 장 분량). 칸 4개가 슬라이드 1장이다. 칸 수는 4의 배수로 맞추고(모자라면 "결론" 칸을 넣고, 남으면 합친다), 칸 번호는 01부터 이어서 단다.
+  q4:{tab:'ppt',label:'4분할',desc:'한 장을 네 칸으로, 칸마다 주제 하나. 인쇄·요약 보고용',ico:'q4',what:'4분할 요약 보고서',html:q4HTML,steps:`3. 칸 하나 = 주제 하나(예전 슬라이드 한 장 분량). 칸 4개가 슬라이드 1장이다. 칸 수는 4의 배수로 맞추고(모자라면 "결론" 칸을 넣고, 남으면 합친다), 칸 번호는 01부터 이어서 단다.
 4. \`<section class="sl">\` 안의 \`.top\`(보고서 제목, 부서, 쪽 번호)과 \`.c\` 칸 4개만 바꾼다.
 5. 칸 구조는 항상 같다: \`.lb\` 라벨(\`<i>01</i>\` + 주제어) → \`h3\` 결론 한 문장(30자 안팎) → \`.cb\` 본문.
-   - 본문은 **시각 블록 1개 + 글머리표(.ul) 1~3개**. 둘을 반드시 함께 쓴다. 단계 흐름·일정 칸에도 글머리표를 꼭 붙인다.
+   - 본문은 **시각 블록 1개 + 글머리표(.ul) 1~3개**. 둘을 반드시 함께 쓴다. 단계 흐름·일정·그래프 칸에도 글머리표를 꼭 붙인다.
    - 막대와 글머리표를 나란히 놓으려면 \`class="cb two"\`. 막대는 가장 큰 값을 \`width:100%\`로, 비교 기준(옛 방식 등)은 \`bf dim\`.
    - 표는 한 칸에 5행 이하. 그림은 \`.fig\` 안에 \`<img>\`. 큰 그림은 칸에 \`class="c tall"\`을 붙여 위아래 두 칸을 합친다.
-6. 칸 사이에 선이나 상자를 넣지 않는다(여백으로만 나눈다). 본문 글씨는 12pt, 칸 제목은 18pt로 고정이고, 칸이 넘칠 때만 스크립트가 그 칸을 10pt까지 줄인다.`,
-   rules:`- 칸이 작으니 글은 짧게. 글머리표 한 줄 25자 안팎, 칸 하나에 글머리표 3개 이하.`}};
-function designSkill(kind,o={}){const t=o.tab||S.tab,ppt=t==='ppt',name=o.name||curName(),md=o.md||curMd(),K=ppt?(SKTPL[kind]||SKTPL.one):null;kind=ppt?(SKTPL[kind]?kind:'one'):'web';
+6. 칸 사이에 선이나 상자를 넣지 않는다(여백으로만 나눈다). 본문 글씨는 12pt, 칸 제목은 18pt로 고정이고, 칸이 넘칠 때만 스크립트가 그 칸을 10pt까지 줄인다.
+7. ${PPTEND}`,
+   rules:`- 칸이 작으니 글은 짧게. 글머리표 한 줄 25자 안팎, 칸 하나에 글머리표 3개 이하.`},
+  h2:{tab:'ppt',label:'2분할',desc:'한 장을 둘로 나눠 비교. 전/후, A안/B안, 두 그래프',ico:'h2',what:'비교 보고서',html:md=>pptOf(md,H2BODY),steps:`3. 장 하나 = 비교 하나. 위 \`.hd2\`에 라벨과 그 장의 결론(\`h2\`)을 쓰고, 아래 \`.g2\` 안의 \`.c\` 두 칸에 비교할 두 가지(전/후, A안/B안, 기존/새 방식, 두 그래프)를 같은 순서·같은 모양으로 넣는다.
+4. 추천하거나 새로 바뀐 쪽 칸에 \`class="c hi"\`를 붙여 강조한다. 두 칸의 블록 종류와 순서를 똑같이 맞춰야 비교가 잘 보인다.
+5. ${CELLRULE}
+6. 비교가 아닌 내용(배경, 일정 등)도 두 칸으로 나눠 담는다. 쪽 번호(\`.top\`의 \`1 / 2\`)를 차례로 맞춘다.
+7. ${PPTEND}`,
+   rules:`- 두 칸은 같은 기준으로 비교한다(같은 지표, 같은 단위). 원본에 한쪽 값만 있으면 비교하지 않는다.
+- 글머리표 한 줄 30자 안팎, 칸 하나에 3개 이하.`},
+  dash:{tab:'ppt',label:'대시보드',desc:'위에 큰 숫자 카드 4개, 아래 그래프 3개. 지표 보고용',ico:'dash',what:'대시보드 보고서',html:md=>pptOf(md,DASHBODY),steps:`3. 장 하나 = 대시보드 한 면. 위 \`.kp\`에 가장 중요한 숫자 4개(수치 카드), 아래 \`.gd\` 안의 \`.c\` 칸 3개에 그래프를 하나씩 넣는다.
+4. 칸 3개는 서로 다른 질문을 보여 준다: "어떻게 변했나"(line), "무엇이 큰가"(bar), "얼마나 차지하나"(donut) 등. 그래프가 3개보다 많으면 장을 하나 더 만든다.
+5. ${CELLRULE}
+6. 쪽 번호(\`.top\`의 \`1 / 1\`)를 맞춘다.
+7. ${PPTEND}`,
+   rules:`- 칸 제목은 짧게(20자 안팎). 글머리표는 칸마다 1개.
+- 수치 카드 4개는 원본에 있는 숫자 그대로.`},
+  brief:{tab:'ppt',label:'한 장 요약',desc:'결론·근거·다음 할 일을 한 장에. 임원 보고용',ico:'brief',what:'한 장 요약 보고서',html:md=>pptOf(md,BRIEFBODY),steps:`3. 슬라이드는 한 장. 왼쪽 칸에 결론 한 문장(\`.big\`)과 요청(\`.q\`), 오른쪽 칸에 근거 3개(\`.e\`: 큰 숫자 + 제목 + 한 줄 설명), 아래 넓은 칸에 다음 할 일(\`.tl\` 일정)을 넣는다.
+4. 결론은 자료 전체에서 가장 중요한 한 문장(40자 안팎). 근거는 그 결론을 받쳐 주는 원본 숫자 3개.
+5. 내용이 많아도 한 장에 담는다. 넣지 못한 세부는 빼고, 필요하면 근거 하나를 그래프(\`.ch\`)로 바꿔도 된다.
+6. ${PPTEND}`,
+   rules:`- 근거는 3개, 다음 할 일은 3~4개. 각 설명은 한 줄 25자 안팎.`},
+  web:{tab:'html',label:'긴 보고서',desc:'목차와 섹션으로 위에서 아래로 읽는 보고서',ico:'web',what:'웹 보고서',html:md=>addCharts(exportHTML('html',SKSAMPLE,md),'web'),steps:`3. \`<section class="hero …">\`과 \`<section class="ps …">\`들만 원고에 맞게 바꾼다. 위쪽 \`<nav>\` 목차 링크도 섹션 제목에 맞춘다.
+   - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`), 그래프(\`.ch\`).
+   - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.
+4. ${WEBEND}`,rules:`- 섹션 제목은 결론 문장으로 쓴다. 주제어는 라벨에 둔다.`},
+  wdash:{tab:'html',label:'대시보드',desc:'숫자 카드 줄 + 그래프 카드 격자. 지표 공유용',ico:'dash',what:'웹 대시보드',html:md=>webOf(md,WDASHBODY),steps:`3. 맨 위 \`.wh\`에 제목, 그 아래 \`.kp big\`에 가장 중요한 숫자 4개, \`.wg\` 격자에 카드(\`.card c\`)를 넣는다. 카드 하나 = 질문 하나(그래프 또는 표 1개 + 글머리표 1개).
+4. 꺾은선이나 넓은 표는 \`class="card c wide"\`로 한 줄을 다 쓴다. 나머지는 두 개씩 나란히 놓인다.
+5. ${WEBEND}`,rules:`- 카드 제목은 결론 한 문장. 표는 8행까지.`},
+  wbrief:{tab:'html',label:'한 페이지 요약',desc:'결론·근거·다음 할 일을 한 화면에. 메일·메신저 공유용',ico:'brief',what:'한 페이지 요약',html:md=>webOf(md,WBRIEFBODY),steps:`3. 위에서부터 결론(\`.card hi\`의 \`.big\` + 요청 \`.q\`), 근거 3개(\`.e\`), 필요하면 근거 그래프 1개(\`.ch\`), 다음 할 일(\`.tl\`) 순서로 채운다.
+4. 결론은 자료 전체에서 가장 중요한 한 문장. 근거는 원본 숫자 3개. 세부 내용은 넣지 않는다.
+5. ${WEBEND}`,rules:`- 근거 3개, 다음 할 일 3~4개. 한 줄 30자 안팎.`}};
+const tplOf=(kind,tab,md)=>{const K=SKTPL[kind]&&SKTPL[kind].tab===tab?SKTPL[kind]:SKTPL[tab==='ppt'?'one':'web'];return K.html(md)};
+function designSkill(kind,o={}){const t=o.tab||S.tab,name=o.name||curName(),md=o.md||curMd();if(!(SKTPL[kind]&&SKTPL[kind].tab===t))kind=t==='ppt'?'one':'web';const K=SKTPL[kind];
   const slug=(String(o.id||S.sel[t]).replace(/^my:/,'my-')+'-'+kind).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')||'custom-'+kind;
-  const what=ppt?K.what:'웹 리포트',tpl=tplOf(kind,t,md);
-  const steps=ppt?K.steps():`3. \`<section class="hero …">\`과 \`<section class="ps …">\`들만 원고에 맞게 바꾼다.
-   - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`).
-   - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.`;
+  const tpl=K.html(md);
   return `---
 name: design-${slug}
-description: "${name}" 디자인, "${ppt?K.label:'웹 리포트'}" 템플릿으로 ${what}를 만들 때 사용. 자료를 정리해 디자인이 입혀진 완성 템플릿(HTML)에 채워 넣는다.
+description: "${name}" 디자인, "${K.label}" 템플릿으로 ${K.what}를 만들 때 사용. 자료를 정리해 디자인이 입혀진 완성 템플릿(HTML)에 채워 넣는다.
 ---
 
-# ${name} 디자인 · ${ppt?K.label:'웹 리포트'} 템플릿으로 ${what} 만들기
+# ${name} 디자인 · ${K.label} 템플릿으로 ${K.what} 만들기
 
 이 스킬에는 세 가지가 들어 있다. ① 쓰는 법과 자료 정리 규칙 ② 디자인이 이미 입혀진 완성 템플릿(HTML) ③ 디자인 규칙(DESIGN.md 원문, 참고용).
 **디자인은 템플릿이 다 해 준다.** 너는 CSS를 새로 쓰지 말고, 템플릿의 HTML 구조를 복사해 글만 바꾼다. 템플릿 속 예시 글(사내 교육)은 모양을 보여 주는 견본일 뿐이니 내용은 쓰지 않는다.
@@ -3082,15 +3343,14 @@ description: "${name}" 디자인, "${ppt?K.label:'웹 리포트'}" 템플릿으�
 ## 할 일
 
 1. 사용자 자료(첨부 파일, 붙여넣은 글)를 읽고 원고를 짠다 (아래 "자료 정리 규칙").
-2. 아래 템플릿 HTML 전체를 그대로 복사한다. \`<head>\`, \`<style>\`, \`<script>\`는 한 글자도 바꾸지 않는다.
-${steps}
-${ppt?'7':'4'}. 결과를 \`.html\` 파일 하나로 저장한다. 브라우저로 열면 바로 보이고${ppt?', 인쇄(PDF로 저장)하면 슬라이드 한 장이 한 쪽이 된다':''}.${ppt&&kind==='one'?`
-8. 사용자가 PowerPoint(.pptx)를 원하면 원고를 "내용 형식"으로도 출력해 주고, DESIGN.md 스튜디오(https://audtlr940516.github.io/design-md-studio/studio/)의 "AI 결과 붙여넣기"에 넣은 뒤 "${name}"을 골라 .pptx로 받으라고 안내한다.`:''}
+${KEEP}
+${K.steps}${kind==='one'?`
+6. 사용자가 PowerPoint(.pptx)를 원하면 원고를 "내용 형식"으로도 출력해 주고, DESIGN.md 스튜디오(https://audtlr940516.github.io/design-md-studio/studio/)의 "AI 결과 붙여넣기"에 넣은 뒤 "${name}"을 골라 .pptx로 받으라고 안내한다.`:''}
 
 ## 자료 정리 규칙
 
 ${SKRULE}
-${ppt?K.rules:'- 섹션 제목은 결론 문장으로 쓴다. 주제어는 라벨에 둔다.'}
+${K.rules}
 
 ${SKCHART}
 
@@ -3100,7 +3360,7 @@ ${SKCHART}
 - 그래프를 SVG·CSS로 직접 그리지 않고 \`class="ch"\` 칸에 숫자만 썼는가
 - 템플릿의 \`<style>\`과 \`<script>\`를 그대로 두었는가
 - 번호(슬라이드·칸·쪽)가 차례대로인가
-${ppt&&kind==='one'?'\n'+SKFMT+'\n':''}
+${kind==='one'?'\n'+SKFMT+'\n':''}
 ## 완성 템플릿 (이 파일 전체를 복사해서 글만 바꾼다)
 
 \`\`\`\`html
@@ -3118,6 +3378,7 @@ ${md.trim()}
 /* 스킬 만들기 페이지(../skill/)가 숨은 창으로 이 파일을 열어 아래 기능만 씀 */
 window.DMS={list:t=>P[t].map(p=>({id:p.id,name:p.name,md:p.md})),mine:()=>{loadPJ();return PJ.filter(p=>p.md).map(p=>({id:'my:'+p.id,name:p.name,md:p.md}))},skill:(kind,o)=>designSkill(kind,o),tokens:md=>tokens(md),
   template:(kind,tab,md)=>tplOf(kind,tab,md),
+  templates:tab=>Object.entries(SKTPL).filter(([k,v])=>v.tab===tab).map(([k,v])=>({id:k,label:v.label,desc:v.desc,ico:v.ico})),
   slug:(id,kind)=>(String(id).replace(/^my:/,'my-')+'-'+kind).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')};
 /* AI + SKILL.md: 지시문과 원본을 복사해 회사 AI에 붙여넣고, 받은 결과를 다시 붙여넣음 */
 let SKILL=null;
