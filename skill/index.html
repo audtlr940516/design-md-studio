@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-19T14:00">
+<meta name="build" content="2026-12-19T22:00">
 <title>디자인 스킬 만들기</title>
-<meta name="claude:search" content="디자인 스킬 만들기. 보고서 PPT 또는 웹 리포트를 고르고, DESIGN.md 디자인과 템플릿(1장 1주제, 4분할)을 고르면 디자인이 입혀진 완성 템플릿 HTML, 쓰는 법, DESIGN.md 원문을 합친 SKILL.md 파일을 바로 받음. 받은 파일은 회사 AI에 스킬로 설치함. 미리보기 화면이 있음.">
+<meta name="claude:search" content="디자인 스킬 만들기. 보고서 PPT, 웹 리포트, 그래프 대시보드 중 하나를 고르고, DESIGN.md 디자인과 템플릿(1장 1주제, 4분할)을 고르면 디자인이 입혀진 완성 템플릿 HTML, 쓰는 법, DESIGN.md 원문을 합친 SKILL.md 파일을 바로 받음. 받은 파일은 회사 AI에 스킬로 설치함. 미리보기 화면이 있음.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -55,6 +55,15 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 48px;display:grid;gap:14px
 .ico.one{grid-template-rows:1fr 2fr}.ico.q4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.ico.web{grid-template-rows:1fr 1fr 1fr}
 .ico.h2{grid-template-columns:1fr 1fr}.ico.dash{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 2fr}.ico.dash i:first-child{grid-column:1/-1}.ico.brief{grid-template-columns:1.1fr 1fr;grid-template-rows:2fr 1fr}.ico.brief i:last-child{grid-column:1/-1}
 .ico.auto{grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr}.ico.auto i:first-child{grid-row:1/-1}
+.ico.dweb{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 2fr 2fr}.ico.dweb i:nth-child(n+5){grid-column:span 2}
+.ico.dppt{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 2fr}
+/* 규칙 그림 */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ru{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
+.ru svg{width:44px;height:44px}
+.ru b{display:block;font-size:14px;line-height:1.3}.ru small{display:block;color:var(--mu);font-size:13px;line-height:1.35}
+.keys{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.keys li{padding-left:22px;position:relative}.keys li::before{content:"✓";position:absolute;left:2px;color:var(--ac);font-weight:700}
 .ico i{background:color-mix(in srgb,var(--ac) 55%,transparent);border-radius:2px}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .dl{min-height:52px;padding:0 26px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:17px;font-weight:700}
@@ -73,8 +82,8 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 48px;display:grid;gap:14px
 <main>
  <section class="box">
   <h2><i>1</i>무엇을 만들까요</h2>
-  <p class="hint">회사 AI가 이 스킬을 쓰면 고른 디자인 그대로 결과물을 만들어요.</p>
-  <div class="seg" id="kind"><button class="opt" data-k="ppt" aria-pressed="true">보고서 PPT</button><button class="opt" data-k="html" aria-pressed="false">웹 리포트</button></div>
+  <p class="hint" id="kindhint">회사 AI가 이 스킬을 쓰면 고른 디자인 그대로 결과물을 만들어요.</p>
+  <div class="seg" id="kind"><button class="opt" data-k="ppt" aria-pressed="true">보고서 PPT</button><button class="opt" data-k="html" aria-pressed="false">웹 리포트</button><button class="opt" data-k="dash" aria-pressed="false">그래프 대시보드</button></div>
  </section>
  <section class="box">
   <h2><i>2</i>디자인 고르기</h2>
@@ -88,22 +97,41 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 48px;display:grid;gap:14px
   <p class="hint" id="tplhint">슬라이드를 어떤 모양으로 나눌지 골라요. 고른 템플릿에 ✓ 표시가 붙어요.</p>
   <div class="tpls" id="tpls"></div>
  </section>
+ <section class="box" id="rulebox" hidden>
+  <h2><i>4</i>AI가 지키는 규칙</h2>
+  <p class="hint">스킬에 들어가는 규칙이에요. AI는 데이터 모양을 보고 아래처럼 그래프를 골라요.</p>
+  <div class="rules">
+   <div class="ru"><svg viewBox="0 0 44 44" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 33 15 24l8 5 15-16"/><path d="M5 39h34" stroke="var(--ln)" stroke-width="2"/></svg><span><b>시간에 따라 변함</b><small>월별 매출 → 꺾은선</small></span></div>
+   <div class="ru"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="20" width="7" height="18" rx="1.5" fill="var(--ac)"/><rect x="18" y="9" width="7" height="29" rx="1.5" fill="var(--ac)"/><rect x="30" y="26" width="7" height="12" rx="1.5" fill="var(--ac)"/></svg><span><b>크기 비교</b><small>지역별 매출 → 막대</small></span></div>
+   <div class="ru"><svg viewBox="0 0 44 44" fill="none" stroke-width="8" aria-hidden="true"><circle cx="22" cy="22" r="13" stroke="color-mix(in srgb,var(--ac) 35%,transparent)"/><path d="M22 9a13 13 0 0 1 11 20" stroke="var(--ac)"/></svg><span><b>전체 중 비율</b><small>제품 비중 → 도넛</small></span></div>
+   <div class="ru"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="9" width="20" height="9" fill="var(--ac)"/><rect x="25" y="9" width="14" height="9" fill="color-mix(in srgb,var(--ac) 45%,transparent)"/><rect x="5" y="25" width="11" height="9" fill="var(--ac)"/><rect x="16" y="25" width="23" height="9" fill="color-mix(in srgb,var(--ac) 45%,transparent)"/></svg><span><b>구성 비교</b><small>제품별 채널 구성 → 누적 막대</small></span></div>
+   <div class="ru"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="26" rx="5" fill="color-mix(in srgb,var(--ac) 15%,transparent)"/><text x="22" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ac)">123</text></svg><span><b>핵심 숫자 1~5개</b><small>총매출, 건수 → 숫자 카드</small></span></div>
+   <div class="ru"><svg viewBox="0 0 44 44" fill="none" stroke="var(--ac)" stroke-width="2.4" aria-hidden="true"><rect x="5" y="8" width="34" height="28" rx="3"/><path d="M5 16h34M5 24h34M18 8v28"/></svg><span><b>정확한 값 찾기</b><small>상위 거래처 → 표 (8줄까지)</small></span></div>
+  </div>
+  <ul class="keys">
+   <li>AI는 숫자를 계산하지 않아요. 원본 표를 그대로 붙이고 "어느 열을 볼지"만 써요. 합계·평균·비율·증감은 대시보드가 계산해요.</li>
+   <li>항목이 많으면 상위 몇 개만 보여 주고 나머지는 "기타"로 묶어요. 날마다 쌓인 데이터는 월별로 묶어요.</li>
+   <li>열 이름이 틀리면 대시보드에 ⚠ 표시가 떠서 바로 알 수 있어요.</li>
+  </ul>
+ </section>
  <section class="box">
-  <h2><i>4</i>스킬 받기</h2>
+  <h2><i id="dlno">4</i>스킬 받기</h2>
   <div class="sum" id="sum" aria-live="polite"></div>
   <div class="go"><button class="dl" id="dl" disabled>SKILL.md 받기</button><span class="st" id="st">준비 중…</span></div>
-  <ol class="how"><li>받은 파일을 회사 AI에 스킬로 설치해요.</li><li>AI에게 자료를 주고 "이 자료로 보고서 만들어 줘"라고 하면 돼요.</li></ol>
-  <div class="pvh"><b>미리보기</b><span>스킬에 들어가는 템플릿이에요. 예시 글은 견본이고, AI가 내 자료로 바꿔 채워요.</span></div>
-  <div class="pv" id="pv"><div class="pvw" id="pvw"><iframe id="pvf" title="템플릿 미리보기" sandbox="allow-scripts"></iframe></div></div>
+  <ol class="how" id="how"></ol>
+  <div class="pvh"><b>미리보기</b><span id="pvnote">스킬에 들어가는 템플릿이에요. 예시 글은 견본이고, AI가 내 자료로 바꿔 채워요.</span></div>
+  <div class="pv" id="pv"><div class="pvw" id="pvw"><iframe id="pvf" title="템플릿 미리보기" sandbox="allow-scripts allow-downloads"></iframe></div></div>
  </section>
 </main>
 <!-- 스킬 조합은 스튜디오의 디자인 엔진을 그대로 씀 (숨은 창) -->
 <iframe id="eng" src="../studio/?engine" hidden title="디자인 엔진"></iframe>
+<!-- 그래프 대시보드 스킬 만들기 -->
+<script src="dash.js?v=2026-12-19T22"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={tab:'ppt',kinds:{ppt:'auto',html:'wauto'},sel:null,up:null};const KIND=()=>S.kinds[S.tab];let TPL={ppt:[],html:[]};
-const ICO={auto:3,one:2,q4:4,h2:2,dash:4,brief:3,web:3};let E=null,LIST={ppt:[],html:[]},MINE=[];
+const S={tab:/^#dash/.test(location.hash)?'dash':'ppt',kinds:{ppt:'auto',html:'wauto',dash:'dweb'},sel:null,up:null};const KIND=()=>S.kinds[S.tab];let TPL={ppt:[],html:[],dash:[]};const DK=window.DASHKIT;
+const ICO={auto:3,one:2,q4:4,h2:2,dash:4,brief:3,web:3,dweb:8,dppt:6};let E=null,LIST={ppt:[],html:[],dash:[]},MINE=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const press=(box,attr,v)=>box.querySelectorAll('button['+attr+']').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute(attr)===v));
 function cur(){if(S.sel==='upload')return S.up;return LIST[S.tab].concat(MINE).find(d=>d.id===S.sel)||LIST[S.tab][0]}
@@ -113,12 +141,16 @@ function render(){
   $('cards').innerHTML=LIST[S.tab].map(card).join('')+(S.up?card(S.up):'')+`<button class="cd up" id="upb"><span class="sw" aria-hidden="true">+</span><span class="nm">DESIGN.md 올리기</span></button>`;
   $('minebox').hidden=!MINE.length;$('mine').innerHTML=MINE.map(card).join('');
   const ppt=S.tab==='ppt';$('tpls').innerHTML=TPL[S.tab].map(t=>`<button class="tp" data-t="${t.id}" aria-pressed="${t.id===KIND()}"><span class="ico ${t.ico}">${'<i></i>'.repeat(ICO[t.ico]||3)}</span><span><b>${esc(t.label)}</b><small>${esc(t.desc)}</small></span></button>`).join('');
-  $('tplhint').textContent=ppt?'슬라이드를 어떤 모양으로 나눌지 골라요. 고른 템플릿에 ✓ 표시가 붙어요.':'웹 페이지를 어떤 모양으로 만들지 골라요. 고른 템플릿에 ✓ 표시가 붙어요.';
+  const dash=S.tab==='dash';$('tplhint').textContent=dash?'대시보드를 어디에 쓸지에 따라 골라요. 고른 모양에 ✓ 표시가 붙어요.':ppt?'슬라이드를 어떤 모양으로 나눌지 골라요. 고른 템플릿에 ✓ 표시가 붙어요.':'웹 페이지를 어떤 모양으로 만들지 골라요. 고른 템플릿에 ✓ 표시가 붙어요.';
+  $('kindhint').textContent=dash?'엑셀·CSV 표를 주면 회사 AI가 고른 디자인으로 그래프 대시보드를 만들어요. 계산과 그래프는 대시보드가 하고, AI는 볼 열만 골라요.':'회사 AI가 이 스킬을 쓰면 고른 디자인 그대로 결과물을 만들어요.';
+  $('rulebox').hidden=!dash;$('dlno').textContent=dash?'5':'4';
+  $('how').innerHTML=dash?'<li>받은 파일을 회사 AI에 스킬로 설치해요.</li><li>엑셀이나 CSV 파일을 주고 "이 데이터로 대시보드 만들어 줘"라고 하면 돼요.</li><li>만들어진 .html 파일을 열면 끝. 데이터가 바뀌면 오른쪽 아래 [데이터 바꾸기]로 새 표를 붙여 넣어요.</li>':'<li>받은 파일을 회사 AI에 스킬로 설치해요.</li><li>AI에게 자료를 주고 "이 자료로 보고서 만들어 줘"라고 하면 돼요.</li>';
+  $('pvnote').textContent=dash?'예시 데이터(판매 내역 41행)로 만든 견본이에요. 오른쪽 아래 [데이터 바꾸기]도 눌러 볼 수 있어요.':'스킬에 들어가는 템플릿이에요. 예시 글은 견본이고, AI가 내 자료로 바꿔 채워요.';
   press($('kind'),'data-k',S.tab);preview()}
-function sum(){const d=cur();$('sum').innerHTML=`<span><em>만들 것</em><b>${S.tab==='ppt'?'보고서 PPT':'웹 리포트'}</b></span><span><em>디자인</em><b>${esc(d?d.name:'-')}</b></span><span><em>템플릿</em><b>${esc((TPL[S.tab].find(t=>t.id===KIND())||{}).label||'')}</b></span>`}
+function sum(){const d=cur();$('sum').innerHTML=`<span><em>만들 것</em><b>${{ppt:'보고서 PPT',html:'웹 리포트',dash:'그래프 대시보드'}[S.tab]}</b></span><span><em>디자인</em><b>${esc(d?d.name:'-')}</b></span><span><em>템플릿</em><b>${esc((TPL[S.tab].find(t=>t.id===KIND())||{}).label||'')}</b></span>`}
 let pt=0;function preview(){sum();clearTimeout(pt);pt=setTimeout(()=>{const d=cur();if(!d)return;
-  try{const f=$('pvf'),old=f.dataset.u;f.dataset.u=URL.createObjectURL(new Blob([E.template(KIND(),S.tab,d.md)],{type:'text/html'}));f.src=f.dataset.u;if(old)setTimeout(()=>URL.revokeObjectURL(old),3000);$('st').textContent=''}catch(e){$('st').textContent='미리보기를 만들지 못했어요: '+(e.message||e)}},60)}
-function fitPv(){const w=$('pv').clientWidth,f=$('pvf'),k=w/1280;f.style.transform=`scale(${k})`;const h={auto:3000,wauto:3000,one:9400,q4:1500,h2:1500,dash:760,brief:760,web:6400,wdash:2000,wbrief:1900}[KIND()]||3000;f.style.height=h+'px';$('pvw').style.height=Math.round(h*k)+'px'}
+  try{const f=$('pvf'),old=f.dataset.u;f.dataset.u=URL.createObjectURL(new Blob([S.tab==='dash'?DK.template(E,KIND(),d.md):E.template(KIND(),S.tab,d.md)],{type:'text/html'}));f.src=f.dataset.u;if(old)setTimeout(()=>URL.revokeObjectURL(old),3000);$('st').textContent=''}catch(e){$('st').textContent='미리보기를 만들지 못했어요: '+(e.message||e)}},60)}
+function fitPv(){const w=$('pv').clientWidth,f=$('pvf'),k=w/1280;f.style.transform=`scale(${k})`;const h={dweb:2300,dppt:1500,auto:3000,wauto:3000,one:9400,q4:1500,h2:1500,dash:760,brief:760,web:6400,wdash:2000,wbrief:1900}[KIND()]||3000;f.style.height=h+'px';$('pvw').style.height=Math.round(h*k)+'px'}
 new ResizeObserver(fitPv).observe($('pv'));
 $('kind').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.tab=b.dataset.k;if(S.sel!=='upload'&&!S.sel.startsWith('my:')&&!LIST[S.tab].some(d=>d.id===S.sel))S.sel=LIST[S.tab][0].id;render();fitPv()};
 $('tpls').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.kinds[S.tab]=b.dataset.t;press($('tpls'),'data-t',KIND());preview();fitPv()};
@@ -127,11 +159,12 @@ $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const md=aw
   if(!/---|colors|#\s/.test(md)){$('st').textContent='DESIGN.md 형식이 아닌 것 같아요';return}
   const m=md.match(/^name:\s*["']?(.+?)["']?\s*$/m);S.up={id:'upload',name:(m?m[1]:f.name.replace(/\.\w+$/,'')).slice(0,40),md,slug:f.name.replace(/\.\w+$/,'')};S.sel='upload';render()};
 $('dl').onclick=()=>{const d=cur();if(!d)return;const kind=KIND();
-  const id=S.sel==='upload'?(d.slug||'custom'):d.id;const txt=E.skill(KIND(),{tab:S.tab,name:d.name,md:d.md,id});
-  const fn=`SKILL-${E.slug(id,kind)||'design-'+kind}.md`;const u=URL.createObjectURL(new Blob([txt],{type:'text/markdown'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  const id=S.sel==='upload'?(d.slug||'custom'):d.id;let txt,fn;
+  if(S.tab==='dash'){const r=DK.skill(E,kind,d,id);txt=r.text;fn=`SKILL-${r.slug}.md`}
+  else{txt=E.skill(KIND(),{tab:S.tab,name:d.name,md:d.md,id});fn=`SKILL-${E.slug(id,kind)||'design-'+kind}.md`}const u=URL.createObjectURL(new Blob([txt],{type:'text/markdown'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
   $('st').textContent=`${fn} 받음 (${Math.round(txt.length/1000)}K자). 회사 AI에 스킬로 설치하면 돼요`};
 let tries=0;(function wait(){let w=null;try{w=$('eng').contentWindow}catch(e){}
-  if(w&&w.DMS){E=w.DMS;TPL={ppt:E.templates('ppt'),html:E.templates('html')};LIST={ppt:E.list('ppt'),html:E.list('html')};try{MINE=E.mine()}catch(e){MINE=[]}S.sel=LIST.ppt[0].id;$('dl').disabled=false;render();fitPv();return}
+  if(w&&w.DMS){E=w.DMS;TPL={ppt:E.templates('ppt'),html:E.templates('html'),dash:DK?DK.templates():[]};LIST={ppt:E.list('ppt'),html:E.list('html'),dash:E.list('html')};try{MINE=E.mine()}catch(e){MINE=[]}S.sel=LIST[S.tab][0].id;$('dl').disabled=false;render();fitPv();return}
   if(++tries>150){$('cards').innerHTML='<p class="st">디자인을 불러오지 못했어요. 새로고침해 보세요.</p>';$('st').textContent='';return}setTimeout(wait,100)})();
 }
 </script>
