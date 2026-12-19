@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-19T02:00">
+<meta name="build" content="2026-12-19T14:00">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3065,9 +3065,9 @@ const PXCSS=`.sl.r3{grid-template-rows:auto auto 1fr}
 .g1s>.c:not(.wide){justify-content:center}
 .g1s>.wide{grid-column:1/-1}
 .big{margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:2.4em;line-height:1.22;letter-spacing:var(--ls);color:var(--ink)}
-.ev{display:grid;gap:1.6em;align-content:center}
-.e{display:grid;grid-template-columns:5.6em 1fr;gap:1em;align-items:center}
-.e .kv{font-size:2.5em}
+.ev{display:grid;grid-template-columns:max-content 1fr;gap:1.6em 1em;align-content:center;align-items:center}
+.e{display:contents}
+.e .kv{font-size:2.5em;white-space:nowrap}
 .e h4{margin:0;color:var(--ink);font-size:1.05em}.e p{margin:.15em 0 0;color:var(--mu)}`;
 const TOPB=(p,n)=>`<div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>${p} / ${n}</span></div>`;
 const H2BODY=`
@@ -3204,9 +3204,9 @@ const WCSS=`body{margin:0;background:var(--bg);color:var(--ink);font-family:var(
 .kp.big .k{padding:18px 20px}.kp.big .kv{font-size:2.4em}
 .wrap .ch{height:17em;flex:none}
 .big{margin:0;font-family:var(--hf);font-weight:var(--hw);font-size:1.7em;line-height:1.3;letter-spacing:var(--ls);color:var(--ink)}
-.ev{display:grid;gap:1.1em}
-.e{display:grid;grid-template-columns:6em 1fr;gap:1em;align-items:center}
-.e .kv{font-size:2em}
+.ev{display:grid;grid-template-columns:max-content 1fr;gap:1.1em 1em;align-items:center}
+.e{display:contents}
+.e .kv{font-size:2em;white-space:nowrap}
 .e h4{margin:0;color:var(--ink);font-size:1.05em}.e p{margin:.15em 0 0;color:var(--mu)}
 @media print{.wrap{padding:24px 0}.card{break-inside:avoid}}`;
 const WHEAD=`<header class="wh"><div class="lb">교육 결과</div><h1>사내 데이터 교육 3개월 운영 결과</h1><p>교육기획팀 · 2026.12.18</p></header>`;
@@ -3272,11 +3272,85 @@ ${WHEAD}
 </section>
 </main>`;
 const webOf=(md,body)=>pageOf(md,'사내 데이터 교육 운영 결과',WCSS+'\n'+QBLK,body,[CHJS]);
-const KEEP=`2. 아래 템플릿 HTML 전체를 그대로 복사한다. \`<head>\`, \`<style>\`, \`<script>\`는 한 글자도 바꾸지 않는다.`;
+const KEEP=`2. 아래 템플릿 HTML 전체를 그대로 복사한다. \`<head>\`, \`<style>\`, \`<script>\`는 한 글자도 바꾸지 않는다. (\`<title>\`만 보고서 제목으로 바꾼다.)`;
 const PPTEND=`결과를 \`.html\` 파일 하나로 저장한다. 브라우저로 열면 바로 보이고, 인쇄(PDF로 저장)하면 슬라이드 한 장이 한 쪽이 된다.`;
 const WEBEND=`결과를 \`.html\` 파일 하나로 저장한다. 브라우저로 열면 바로 보이고, 인쇄도 된다.`;
 const CELLRULE=`칸 구조: \`.lb\` 라벨(\`<i>번호</i>\` + 주제어) → \`h3\` 결론 한 문장 → \`.cb\` 본문(시각 블록 1개 + 글머리표 1~3개). 칸 사이에 선이나 상자를 넣지 않는다. 본문 12pt, 칸 제목 18pt 고정이고 넘칠 때만 스크립트가 줄인다.`;
+const secOf=(b,i)=>b.split(/(?=<section class="sl)/).filter(x=>x.startsWith('<section'))[i].replace(/(<\/section>)[\s\S]*$/,'$1').replace(/<span>\d+ \/ \d+<\/span>/,'<span>@P</span>');
+const AUTOSL=[['한 장 요약','결론·요청이 중요한 장 (보통 첫 장, 한 번만)',secOf(BRIEFBODY,0)],['대시보드','핵심 숫자 3~4개 + 그래프 2~3개가 있는 장',secOf(DASHBODY,0)],['2분할','전/후, A안/B안, 기존/새 방식 비교. 그래프 두 개를 나란히 놓을 때도',secOf(H2BODY,0)],['4분할','짧은 주제 여러 개(배경, 과정, 문제, 일정 등)를 한 장에 모을 때',secOf(Q4BODY,0)]];
+const AUTOBODY=AUTOSL.map(([n,w,h],i)=>`\n<!-- ===== 모양 [${n}]: ${w} ===== -->\n`+h.replace('@P',`${i+1} / ${AUTOSL.length}`)).join('\n');
+const WAUTOBODY=`<main class="wrap">
+${WHEAD}
+<!-- ===== 모양 [결론]: 맨 위에 한 번. 결론 한 문장 + 요청 ===== -->
+<section class="card hi c">
+ <div class="lb"><i>01</i>결론</div>
+ <p class="big">실습형 교육을 전 부서로 넓히면 현업 적용 과제가 계속 늘어날 것</p>
+ <p class="q">상반기 전 부서 확대와 사내 강사 양성 예산 승인을 요청드립니다</p>
+</section>
+<!-- ===== 모양 [수치 카드 줄]: 핵심 숫자 3~4개 ===== -->
+<div class="kp big"><div class="k"><div class="kv">92%</div><div class="kl">수료율</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">180명</div><div class="kl">수강생</div></div></div>
+<!-- ===== 모양 [그래프 격자]: 숫자·표 자료. 카드 하나 = 질문 하나, 꺾은선·표는 wide ===== -->
+<section class="wg">
+ <div class="card c wide">
+  <div class="lb"><i>02</i>월별 추이</div>
+  <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
+  <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
+  <ul class="ul"><li>11월부터 표준 채택이 빠르게 늘어남</li></ul>
+ </div>
+ <div class="card c">
+  <div class="lb"><i>03</i>과제 주제</div>
+  <h3>보고서 자동화가 14건으로 가장 많음</h3>
+  <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리" data-s="14,9,7,4,3,2"></div>
+  <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+ </div>
+ <div class="card c">
+  <div class="lb"><i>04</i>부서별 비중</div>
+  <h3>수강생의 34%가 생산관리팀</h3>
+  <div class="ch" data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
+  <ul class="ul"><li>상위 2개 부서가 64%</li></ul>
+ </div>
+</section>
+<!-- ===== 모양 [비교]: 전/후, A안/B안. 추천·새 쪽에 hi ===== -->
+<section class="wg">
+ <div class="card c">
+  <div class="lb"><i>05</i>기존 이론 교육</div>
+  <h3>강의 위주라 현업 적용이 거의 없음</h3>
+  <div class="kp"><div class="k"><div class="kv">3.5</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">2건</div><div class="kl">현업 적용 과제</div></div></div>
+  <ul class="ul"><li>하루 8시간 강의, 실습 10%</li><li>배운 내용을 업무에 옮기기 어려움</li></ul>
+ </div>
+ <div class="card c hi">
+  <div class="lb"><i>06</i>실습형 교육</div>
+  <h3>내 과제를 들고 와서 직접 자동화</h3>
+  <div class="kp"><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div></div>
+  <ul class="ul"><li>주 1회 6주, 실습 70%</li><li>멘토 1명이 수강생 10명 담당</li></ul>
+ </div>
+</section>
+<!-- ===== 모양 [설명]: 글 위주 섹션. 글머리표나 단계 흐름 ===== -->
+<section class="c">
+ <div class="lb"><i>07</i>운영 방식</div>
+ <h3>신청부터 발표까지 6주 동안 4단계로 진행</h3>
+ <div class="fl"><div class="fs"><em>1</em><b>과제 신청</b><small>부서장 추천</small></div><div class="fs"><em>2</em><b>기초 실습</b><small>2주</small></div><div class="fs"><em>3</em><b>멘토링</b><small>주 1회 3주</small></div><div class="fs"><em>4</em><b>성과 발표</b><small>마지막 주</small></div></div>
+ <ul class="ul"><li>부서장 추천으로 과제를 먼저 정하고 시작</li><li>멘토가 주 1회 진행 상황 확인</li></ul>
+</section>
+<!-- ===== 모양 [다음 할 일]: 맨 아래에 한 번 ===== -->
+<section class="c">
+ <div class="lb"><i>08</i>다음 할 일</div>
+ <div class="tl"><div><em>1월</em>전 부서 과정 개설</div><div><em>2월</em>사내 강사 10명 양성</div><div><em>3월</em>적용 사례집 발간</div></div>
+ <ul class="ul"><li>교대 근무자용 녹화 강의 추가</li></ul>
+</section>
+</main>`;
 const SKTPL={
+  auto:{tab:'ppt',label:'자동 (추천)',desc:'AI가 자료를 보고 장마다 알맞은 모양(요약·대시보드·비교·4분할)을 골라요',ico:'auto',what:'보고서 슬라이드',html:md=>pptOf(md,AUTOBODY),steps:`3. 자료를 장 단위로 나눈 뒤, **장마다 내용에 맞는 모양을 하나 고른다.** 템플릿에는 모양 4가지의 예시가 한 장씩 있고, 각 예시 위 주석(\`<!-- 모양 [이름]: … -->\`)에 언제 쓰는지 적혀 있다.
+   - 결론·요청·의사결정 → **[한 장 요약]** (첫 장에 한 번만)
+   - 핵심 숫자 3~4개 + 그래프로 보여 줄 표·추이·비중 → **[대시보드]**
+   - 두 가지를 견주는 내용(전/후, A안/B안, 기존/새 방식, 그래프 두 개) → **[2분할]**
+   - 짧은 주제 여러 개(배경, 문제, 과정, 일정 등) → **[4분할]** (칸 4개를 다 채운다. 모자라면 다른 모양으로)
+   - 같은 모양을 여러 번 써도 된다. 고른 모양의 \`<section>\`을 통째로 복사해서 글과 숫자만 바꾼다. 모양을 섞어 새로 만들거나 칸 수를 바꾸지 않는다.
+4. ${CELLRULE}
+5. 장 순서는 보통 [한 장 요약] → 숫자·그래프 → 비교 → 세부(4분할)이다. 쪽 번호(\`.top\`의 \`1 / 4\`)를 전체 장 수에 맞춰 차례로 단다. 예시 장 중 쓰지 않은 모양은 지운다.
+6. ${PPTEND}`,
+   rules:`- 장 제목·칸 제목은 결론 문장으로. 글머리표 한 줄 30자 안팎, 칸 하나에 3개 이하.
+- 수치 카드는 원본에 있는 숫자 그대로.`},
   one:{tab:'ppt',label:'1장 1주제',desc:'슬라이드 한 장에 주제 하나. 화면 발표용',ico:'one',what:'보고서 슬라이드',html:md=>addCharts(exportHTML('ppt',SKSAMPLE,md),'one'),steps:`3. \`<div class="dk">\` 안의 \`<section class="sl …">\`들만 원고에 맞게 바꾼다.
    - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`), 그래프(\`.ch\`).
    - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.
@@ -3316,6 +3390,15 @@ const SKTPL={
 5. 내용이 많아도 한 장에 담는다. 넣지 못한 세부는 빼고, 필요하면 근거 하나를 그래프(\`.ch\`)로 바꿔도 된다.
 6. ${PPTEND}`,
    rules:`- 근거는 3개, 다음 할 일은 3~4개. 각 설명은 한 줄 25자 안팎.`},
+  wauto:{tab:'html',label:'자동 (추천)',desc:'AI가 자료를 보고 섹션마다 알맞은 모양(결론·숫자·그래프·비교·설명)을 골라요',ico:'auto',what:'웹 보고서',html:md=>webOf(md,WAUTOBODY),steps:`3. 자료를 섹션 단위로 나눈 뒤, **섹션마다 내용에 맞는 모양을 하나 고른다.** 템플릿에는 모양별 예시가 하나씩 있고, 각 예시 위 주석(\`<!-- 모양 [이름]: … -->\`)에 언제 쓰는지 적혀 있다.
+   - 결론·요청 → **[결론]** (맨 위에 한 번)
+   - 핵심 숫자 3~4개 → **[수치 카드 줄]**
+   - 표·추이·비중 등 숫자 자료 → **[그래프 격자]** (카드 하나에 그래프나 표 1개 + 글머리표 1개. 꺾은선·표는 \`wide\`)
+   - 두 가지 비교 → **[비교]** (추천·새 쪽 카드에 \`hi\`)
+   - 설명·절차·배경처럼 글 위주 → **[설명]** (글머리표, 단계 흐름 \`.fl\`, 표 \`.tb\`)
+   - 다음 할 일·일정 → **[다음 할 일]** (맨 아래에 한 번)
+   - 같은 모양을 여러 번 써도 된다. 고른 모양을 통째로 복사해서 글과 숫자만 바꾸고, 쓰지 않는 예시는 지운다. 라벨 번호(\`<i>01</i>\`)는 위에서부터 차례로.
+4. ${WEBEND}`,rules:`- 제목은 결론 문장으로. 글머리표 한 줄 40자 안팎. 표는 8행까지.`},
   web:{tab:'html',label:'긴 보고서',desc:'목차와 섹션으로 위에서 아래로 읽는 보고서',ico:'web',what:'웹 보고서',html:md=>addCharts(exportHTML('html',SKSAMPLE,md),'web'),steps:`3. \`<section class="hero …">\`과 \`<section class="ps …">\`들만 원고에 맞게 바꾼다. 위쪽 \`<nav>\` 목차 링크도 섹션 제목에 맞춘다.
    - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`), 그래프(\`.ch\`).
    - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.
