@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-19T00:10">
+<meta name="build" content="2026-12-19T01:00">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2766,7 +2766,7 @@ const Q4CSS=`body{margin:0;background:#1c1c1c;font-family:var(--bf);padding:16px
 const Q4BODY=`
 <!-- ===== 1쪽: 칸 4개 ===== -->
 <section class="sl">
- <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>1 / 2</span></div>
+ <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>1 / 3</span></div>
  <div class="g4">
   <div class="c">
    <div class="lb"><i>01</i>요약</div>
@@ -2810,7 +2810,7 @@ const Q4BODY=`
 
 <!-- ===== 2쪽: 칸 4개 (그림 칸, 두 칸 높이 칸 예시 포함) ===== -->
 <section class="sl">
- <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>2 / 2</span></div>
+ <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>2 / 3</span></div>
  <div class="g4">
   <div class="c">
    <div class="lb"><i>05</i>부서별 결과</div>
@@ -2846,14 +2846,130 @@ const Q4BODY=`
   </div>
  </div>
 </section>
+
+<!-- ===== 3쪽: 그래프 칸 예시 (class="ch" 한 줄에 숫자만 쓰면 디자인에 맞게 그려짐) ===== -->
+<section class="sl">
+ <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>3 / 3</span></div>
+ <div class="g4">
+  <div class="c">
+   <div class="lb"><i>09</i>월별 추이</div>
+   <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
+   <div class="cb">
+    <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
+    <ul class="ul"><li>11월부터 표준 채택이 빠르게 늘어남</li></ul>
+   </div>
+  </div>
+  <div class="c">
+   <div class="lb"><i>10</i>부서별 비중</div>
+   <h3>수강생의 34%가 생산관리팀</h3>
+   <div class="cb">
+    <div class="ch" data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
+    <ul class="ul"><li>생산관리팀과 영업지원팀이 64%</li></ul>
+   </div>
+  </div>
+  <div class="c">
+   <div class="lb"><i>11</i>과제 주제</div>
+   <h3>보고서 자동화 과제가 14건으로 가장 많음</h3>
+   <div class="cb">
+    <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"></div>
+    <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+   </div>
+  </div>
+  <div class="c">
+   <div class="lb"><i>12</i>과정 구성</div>
+   <h3>데이터 분석 과정은 실습이 70%</h3>
+   <div class="cb">
+    <div class="ch" data-type="stack" data-x="데이터 분석,업무 자동화,기존 이론 교육" data-s="실습:70,60,10|이론:20,30,80|발표:10,10,10"></div>
+    <ul class="ul"><li>기존 교육은 이론이 80%</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
 <!-- 그림 칸 예시: <div class="cb"><div class="fig"><img src="그림 주소" alt="설명"></div><ul class="ul"><li>설명</li></ul></div>
      그림이 크면 칸에 class="c tall"을 붙여 위아래 두 칸을 합친다 (그 열의 다음 칸은 빼서 한 장에 칸 3개가 됨) -->
 `;
+/* 그래프: AI는 class="ch" 칸에 숫자만 쓰고, 그리기는 이 스크립트가 디자인 색으로 함 */
+const CHCSS=`.ch{position:relative;width:100%;flex:1 1 auto;min-height:9em;color:var(--tx);font-variant-numeric:tabular-nums}
+.ch svg{position:absolute;inset:0;font-family:inherit}
+.blk.t-ch{display:flex;flex-direction:column}
+.blk.t-ch .ch{min-height:13em}
+.pg .ch{height:22em;flex:none}`;
+const CHJS=String.raw`/* 그래프: <div class="ch" data-type="col|bar|line|donut|stack" data-x="항목,항목" data-s="계열:값,값|계열:값,값" data-unit="%" data-top="6" data-sort="desc" data-hl="항목" data-c="가운데 글"></div>
+   AI는 숫자만 쓰고, 그리기·정렬·기타 묶기·비율 계산은 여기서 함. 색은 디자인 변수(--bc, --ac, --ink, --mu, --bg)를 씀 */
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function num(v){v=String(v).replace(/[^0-9.\-eE]/g,'');var n=parseFloat(v);return isFinite(n)?n:0}
+function dec(a){var d=0;a.forEach(function(v){var m=String(v).match(/\.(\d+)/);if(m)d=Math.max(d,Math.min(3,m[1].length))});return d}
+function parse(el){var x=(el.dataset.x||'').split(',').map(function(s){return s.trim()}).filter(function(s,i,a){return s!==''||a.length>1});
+  var S=(el.dataset.s||'').split('|').map(function(p,i){p=p.trim();var k=p.lastIndexOf(':'),nm='',vs=p;if(k>=0&&!/^[\d\s.,\-]*$/.test(p.slice(0,k))){nm=p.slice(0,k).trim();vs=p.slice(k+1)}
+    var raw=vs.split(',').map(function(s){return s.trim()}).filter(function(s){return s!==''});return{n:nm,raw:raw,v:raw.map(num)}}).filter(function(s){return s.v.length});
+  var n=Math.max(x.length,S.reduce(function(a,s){return Math.max(a,s.v.length)},0));while(x.length<n)x.push(String(x.length+1));
+  S.forEach(function(s){while(s.v.length<n){s.v.push(0);s.raw.push('0')}});
+  return{x:x,S:S,d:dec([].concat.apply([],S.map(function(s){return s.raw})))}}
+function cw(s){var w=0;String(s).split('').forEach(function(ch){var c=ch.charCodeAt(0);w+=c>=0x1100&&(c<=0x11ff||c>=0x2e80)?1:ch===' '?.3:.6});return w}
+function fmt(v,d,u){var s=Math.abs(v)>=10000?Math.round(v).toLocaleString('ko-KR'):v.toFixed(d);return s+(u||'')}
+function nice(lo,hi,k){var span=hi-lo||Math.abs(hi)||1,st=Math.pow(10,Math.floor(Math.log10(span/k))),e=span/k/st;st*=e>5?10:e>2?5:e>1?2:1;return{lo:Math.floor(lo/st)*st,hi:Math.ceil(hi/st)*st,st:st}}
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,o){o=o||{};var e=mk('text',{x:x,y:y,'text-anchor':o.a||'start','dominant-baseline':o.b||'middle',style:'fill:'+(o.c||'var(--tx,currentColor)')+';font-size:'+(o.fs||1)+'em;font-weight:'+(o.w||400)+(o.ff?';font-family:'+o.ff:'')},p);e.textContent=s;return e}
+function same(a,b){return a.replace(/\s/g,'').toLowerCase()===b.replace(/\s/g,'').toLowerCase()}
+function cols(el,n){var cs=getComputedStyle(el),bc=cs.getPropertyValue('--bc').trim()||'#3b6fd8',ac=cs.getPropertyValue('--ac').trim()||bc;
+  var P=['var(--bc)',same(bc,ac)?'color-mix(in srgb,var(--bc) 45%,var(--ink))':'var(--ac)','color-mix(in srgb,var(--bc) 45%,var(--bg))','color-mix(in srgb,var(--mu) 80%,var(--bg))','color-mix(in srgb,var(--ink) 75%,var(--bg))','color-mix(in srgb,var(--bc) 22%,var(--bg))','color-mix(in srgb,var(--mu) 40%,var(--bg))'];
+  var r=[];for(var i=0;i<n;i++)r.push(P[i%P.length]);return r}
+var DIM='color-mix(in srgb,var(--mu) 38%,var(--bg))',LINE='color-mix(in srgb,var(--mu) 45%,var(--bg))';
+function legend(svg,S,C,W,fs){var x=0,y=fs*.7;S.forEach(function(s,i){if(!s.n)return;var w=fs*(1.4+cw(s.n)*.85);if(x+w>W&&x>0){x=0;y+=fs*1.4}mk('rect',{x:x,y:y-fs*.35,width:fs*.7,height:fs*.7,rx:fs*.15,style:'fill:'+C[i]},svg);tx(svg,x+fs*1,y,s.n,{fs:.85,c:'var(--mu)'});x+=w+fs*.6});return y+fs*.9}
+function topN(D,el){var t=parseInt(el.dataset.top||0,10),sort=el.dataset.sort==='desc'||t>0,idx=D.x.map(function(_,i){return i});
+  var tot=function(i){return D.S.reduce(function(a,s){return a+s.v[i]},0)};if(sort)idx.sort(function(a,b){return tot(b)-tot(a)});
+  if(t>0&&idx.length>t+1){var keep=idx.slice(0,t),rest=idx.slice(t);D={x:keep.map(function(i){return D.x[i]}).concat('기타 '+rest.length+'개'),S:D.S.map(function(s){return{n:s.n,v:keep.map(function(i){return s.v[i]}).concat(rest.reduce(function(a,i){return a+s.v[i]},0))}}),d:D.d,other:1}}
+  else if(sort)D={x:idx.map(function(i){return D.x[i]}),S:D.S.map(function(s){return{n:s.n,v:idx.map(function(i){return s.v[i]})}}),d:D.d};return D}
+function hlc(el,D,i,base){var h=el.dataset.hl;if(!h)return base;return h.split(',').map(function(s){return s.trim()}).indexOf(D.x[i])>=0?'var(--bc)':DIM}
+function thin(n,W,fs,maxch){var per=fs*(maxch+1),k=Math.max(1,Math.ceil(n*per/Math.max(1,W)));return k}
+function draw(el){var W=el.clientWidth,H=el.clientHeight;if(W<40||H<40)return;var fs=parseFloat(getComputedStyle(el).fontSize)||14,u=el.dataset.unit||'',type=(el.dataset.type||'col').toLowerCase();
+  var D=parse(el);if(!D.S.length){el.textContent='';return}
+  el.innerHTML='';var svg=mk('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,role:'img','aria-label':el.getAttribute('aria-label')||el.dataset.x||''},el);svg.style.display='block';svg.style.overflow='visible';
+  var C=cols(el,Math.max(D.S.length,D.x.length));
+  if(type==='donut'){W=Math.min(W,Math.max(H*2.6,fs*24));D=topN(D,el);var v=D.S[0].v,tot=v.reduce(function(a,b){return a+Math.max(0,b)},0)||1,lw=Math.min(W*.48,fs*13),r=Math.min((W-lw)/2-fs*.5,H/2-fs*.3),cx=r+fs*.3,cy=H/2,a0=-Math.PI/2,th=Math.max(fs*.9,r*.34);
+    var hl=el.dataset.hl;v.forEach(function(val,i){var a=Math.max(0,val)/tot*Math.PI*2,a1=a0+a,col=hl?hlc(el,D,i,C[i]):(D.other&&i===v.length-1?DIM:C[i]);
+      if(a>=Math.PI*2-1e-6){mk('circle',{cx:cx,cy:cy,r:r-th/2,style:'fill:none;stroke-width:'+th+';stroke:'+col},svg)}
+      else if(a>0){var R=r-th/2,lg=a>Math.PI?1:0;mk('path',{d:'M'+(cx+R*Math.cos(a0))+' '+(cy+R*Math.sin(a0))+'A'+R+' '+R+' 0 '+lg+' 1 '+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1)),style:'fill:none;stroke-width:'+th+';stroke:'+col},svg)}a0=a1});
+    var c=el.dataset.c||fmt(tot,D.d,u);tx(svg,cx,cy-(el.dataset.c?0:fs*.45),c,{a:'middle',fs:Math.min(1.7,r/fs*.42),w:700,c:'var(--ink)'});if(!el.dataset.c)tx(svg,cx,cy+fs*.75,'합계',{a:'middle',fs:.8,c:'var(--mu)'});
+    var lx=cx+r+fs*1.2,rows=v.length,lh=Math.min(fs*1.7,(H-fs*.4)/rows),ly=cy-lh*(rows-1)/2;v.forEach(function(val,i){var col=el.dataset.hl?hlc(el,D,i,C[i]):(D.other&&i===v.length-1?DIM:C[i]),y=ly+i*lh;
+      mk('rect',{x:lx,y:y-fs*.35,width:fs*.7,height:fs*.7,rx:fs*.15,style:'fill:'+col},svg);var nm=D.x[i],mx=Math.max(3,Math.floor((W-lx-fs*6.5)/fs));if(cw(nm)>mx)nm=nm.slice(0,mx-1)+'…';
+      tx(svg,lx+fs*1.1,y,nm,{fs:.9});tx(svg,W,y,Math.round(val/tot*100)+'%',{a:'end',fs:.9,w:700,c:'var(--ink)'});tx(svg,W-fs*2.6,y,fmt(val,D.d,u),{a:'end',fs:.8,c:'var(--mu)'})});return}
+  if(type==='bar'){D=topN(D,el);var n=D.x.length,top=D.S.length>1?legend(svg,D.S,C,W,fs):0,lab=Math.min(W*.34,fs*(Math.max.apply(null,D.x.map(cw))+.8)),vw=fs*(fmt(Math.max.apply(null,D.S.map(function(s){return Math.max.apply(null,s.v)})),D.d,u).length*.6+.6);
+    var vv=function(s){return D.other?s.v.slice(0,-1):s.v},mx=Math.max.apply(null,D.S.map(function(s){return Math.max.apply(null,vv(s))}))||1,mn=Math.min(0,Math.min.apply(null,D.S.map(function(s){return Math.min.apply(null,vv(s))}))),rh=(H-top)/n,bh=Math.min(rh*.66,fs*1.4)/D.S.length,x0=lab,x1=W-vw,sc=function(v){return x0+(v-mn)/(mx-mn)*(x1-x0)};
+    var lfs=Math.min(1,rh/fs/1.25);D.x.forEach(function(nm,i){var y=top+rh*i+rh/2,mc=Math.floor((lab-fs*.5)/(fs*lfs));if(cw(nm)>lab/(fs*lfs)-.5)nm=nm.slice(0,Math.max(2,mc-1))+'…';tx(svg,0,y,nm,{fs:lfs,c:'var(--tx)'});
+      if(D.other&&i===n-1){tx(svg,x0,y,D.S.map(function(s){return fmt(s.v[i],D.d,u)}).join(' / ')+' (합계)',{fs:Math.min(.85,lfs),c:'var(--mu)'});return}D.S.forEach(function(s,j){var by=y-bh*D.S.length/2+bh*j,col=D.S.length>1?C[j]:(D.other&&i===n-1?DIM:hlc(el,D,i,'var(--bc)'));mk('rect',{x:Math.min(sc(0),sc(s.v[i])),y:by+bh*.08,width:Math.max(1,Math.abs(sc(s.v[i])-sc(0))),height:bh*.84,rx:Math.min(bh*.25,4),style:'fill:'+col},svg);
+        tx(svg,Math.max(sc(0),sc(s.v[i]))+fs*.35,by+bh/2,fmt(s.v[i],D.d,u),{fs:Math.min(.85,lfs),w:600,c:'var(--ink)'})})});return}
+  if(type==='stack'){var n=D.x.length,top=legend(svg,D.S,C,W,fs),lab=Math.min(W*.32,fs*(Math.max.apply(null,D.x.map(cw))+.8)),rh=(H-top)/n,bh=Math.min(rh*.7,fs*1.8);
+    D.x.forEach(function(nm,i){var y=top+rh*i+rh/2,tot=D.S.reduce(function(a,s){return a+Math.max(0,s.v[i])},0)||1,x=lab;var sf=Math.min(1,rh/fs/1.25),mc2=Math.floor((lab-fs*.5)/(fs*sf));tx(svg,0,y,cw(nm)>lab/(fs*sf)-.5?nm.slice(0,Math.max(2,mc2-1))+'…':nm,{fs:sf});
+      D.S.forEach(function(s,j){var w=Math.max(0,s.v[i])/tot*(W-lab);mk('rect',{x:x,y:y-bh/2,width:Math.max(0,w-1),height:bh,style:'fill:'+C[j]},svg);var p=Math.round(s.v[i]/tot*100);if(w>fs*2.6)tx(svg,x+w/2,y,p+'%',{a:'middle',fs:.8,w:700,c:j===0||j===1||j===4?'var(--bg)':'var(--ink)'});x+=w})});return}
+  /* col, line: 세로 축 */
+  var top=D.S.length>1?legend(svg,D.S,C,W,fs):fs*.4,all=[].concat.apply([],D.S.map(function(s){return s.v})),lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);
+  if(type!=='line'||lo>=0&&lo<hi*.45)lo=Math.min(0,lo);else lo=lo-(hi-lo)*.15;var t=nice(lo,hi,4);if(type!=='line'&&lo>=0)t.lo=0;
+  var yl=fs*(Math.max(fmt(t.hi,D.d,'').length,fmt(t.lo,D.d,'').length)*.6+.6),bot=fs*1.6,x0=yl,x1=W-(type==='line'?fs*3.2:fs*.3),y0=H-bot,y1=top+fs*(u?1.6:.6),Y=function(v){return y0-(v-t.lo)/(t.hi-t.lo)*(y0-y1)};
+  for(var g=t.lo;g<=t.hi+t.st/2;g+=t.st){var gy=Y(g);mk('line',{x1:x0,x2:x1,y1:gy,y2:gy,style:'stroke:'+(Math.abs(g)<t.st/2?LINE:'color-mix(in srgb,var(--mu) 18%,var(--bg))')+';stroke-width:1'},svg);tx(svg,x0-fs*.4,gy,fmt(g,D.d,''),{a:'end',fs:.75,c:'var(--mu)'})}
+  if(u)tx(svg,x0-fs*.4,y1-fs*1.05,'('+u+')',{a:'end',fs:.72,c:'var(--mu)'});
+  var n=D.x.length,mxl=Math.max.apply(null,D.x.map(cw)),k=thin(n,x1-x0,fs*.8,Math.min(mxl,10));
+  if(type==='line'){var step=n>1?(x1-x0)/(n-1):0,X=function(i){return n>1?x0+step*i:(x0+x1)/2};
+    D.x.forEach(function(nm,i){if(i%k===0||i===n-1&&n-1-i<k&&(n-1)%k===0)tx(svg,X(i),y0+fs*.9,nm.length>10?nm.slice(0,9)+'…':nm,{a:i===0&&n>1?'start':i===n-1&&n>1?'end':'middle',fs:.8,c:'var(--mu)'})});
+    var hl=el.dataset.hl;D.S.forEach(function(s,j){var col=hl?(hl.split(',').map(function(x){return x.trim()}).indexOf(s.n)>=0?'var(--bc)':DIM):C[j],d='';s.v.forEach(function(v,i){d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});
+      mk('path',{d:d,style:'fill:none;stroke:'+col+';stroke-width:'+(n>40?2:2.6)+';stroke-linejoin:round;stroke-linecap:round'},svg);if(n<=24)s.v.forEach(function(v,i){mk('circle',{cx:X(i),cy:Y(v),r:fs*.18,style:'fill:'+col},svg)});
+      var lv=s.v[n-1];mk('circle',{cx:X(n-1),cy:Y(lv),r:fs*.28,style:'fill:'+col},svg);tx(svg,X(n-1)+fs*.45,Y(lv),fmt(lv,D.d,u),{fs:.8,w:700,c:'var(--ink)'})});return}
+  var gw=(x1-x0)/n,bw=Math.min(gw*.72,fs*3.4)/D.S.length,showv=n*D.S.length<=24;
+  D.x.forEach(function(nm,i){var cx=x0+gw*(i+.5);if(i%k===0){var mc=Math.max(3,Math.floor(gw*k/(fs*.8)));tx(svg,cx,y0+fs*.9,cw(nm)>mc+1?nm.slice(0,mc-1)+'…':nm,{a:'middle',fs:.8,c:'var(--mu)'})}
+    D.S.forEach(function(s,j){var x=cx-bw*D.S.length/2+bw*j,v=s.v[i],col=D.S.length>1?C[j]:hlc(el,D,i,'var(--bc)');mk('rect',{x:x+bw*.06,y:Math.min(Y(v),Y(0)),width:bw*.88,height:Math.max(1,Math.abs(Y(v)-Y(0))),rx:Math.min(bw*.2,4),style:'fill:'+col},svg);
+      if(showv)tx(svg,x+bw/2,Y(v)-fs*.55,fmt(v,D.d,u),{a:'middle',fs:Math.min(.8,bw/fs*.5+.3),w:600,c:'var(--ink)'})})})}
+function all(){document.querySelectorAll('.ch').forEach(draw)}
+var ro=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(e){draw(e.target)})}):null;
+function init(){document.querySelectorAll('.ch').forEach(function(el){if(ro)ro.observe(el)});all()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+addEventListener('load',all);addEventListener('beforeprint',all);if(document.fonts)document.fonts.ready.then(all);
+})();`;
 const Q4FIT=`function fitAll(){document.querySelectorAll('.c').forEach(c=>{let lo=.8,hi=1;const over=()=>c.scrollHeight>c.clientHeight+1;c.style.setProperty('--z',1);if(!over())return;for(let i=0;i<12;i++){const m=(lo+hi)/2;c.style.setProperty('--z',m);over()?hi=m:lo=m}c.style.setProperty('--z',lo)})}
 addEventListener('load',fitAll);addEventListener('resize',fitAll);addEventListener('beforeprint',fitAll);document.fonts&&document.fonts.ready.then(fitAll);`;
 function q4HTML(md){const T=tokens(md);
   const links=fontHrefs(T).concat('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap').map(h=>`<link rel="stylesheet" href="${h}">`).join('\n');
-  return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사내 데이터 교육 운영 결과</title>\n${links}\n<style>\n:root{${vars(T)}}\n*{box-sizing:border-box}\n${Q4CSS}\n</style></head><body>\n${Q4BODY}\n<script>\n${Q4FIT}\n<\/script>\n</body></html>`}
+  return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사내 데이터 교육 운영 결과</title>\n${links}\n<style>\n:root{${vars(T)}}\n*{box-sizing:border-box}\n${Q4CSS}\n${CHCSS}\n</style></head><body>\n${Q4BODY}\n<script>\n${Q4FIT}\n<\/script>\n<script>\n${CHJS}\n<\/script>\n</body></html>`}
 const SKFMT=`## 내용 형식 (스튜디오로 .pptx를 만들 때만)
 
 \`\`\`
@@ -2870,12 +2986,66 @@ flow: 단계: 설명 > 단계 > 단계
 timeline: 1월=내용 | 3월=내용
 compare: AS-IS=a; b | TO-BE=c; d
 \`\`\``;
-const SKRULE=`- 원본에 있는 사실·숫자·이름만 쓴다. 숫자를 지어내거나 새로 계산하지 않는다.
+const CHEX=[
+ {lb:'월별 추이',h:'적용 과제가 6개월 만에 3배로 늘어남',ch:'data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"',li:['11월부터 표준 채택이 빠르게 늘어남','12월 적용 과제 12건, 표준 채택 5건']},
+ {lb:'과제 주제',h:'보고서 자동화 과제가 14건으로 가장 많음',ch:'data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"',li:['주제 8개 중 상위 5개만 보이고 나머지는 "기타"로 묶임']},
+ {lb:'부서별 비중',h:'수강생의 34%가 생산관리팀',ch:'data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"',li:['생산관리팀과 영업지원팀이 64%']},
+ {lb:'과정별 만족도',h:'데이터 분석 과정이 4.8로 가장 높음',ch:'data-type="col" data-hl="데이터 분석" data-x="데이터 분석,업무 자동화,시각화,기존 이론 교육" data-s="4.8,4.5,4.4,3.5"',li:['실습 비중이 클수록 만족도가 높음']},
+ {lb:'과정 구성',h:'데이터 분석 과정은 실습이 70%',ch:'data-type="stack" data-x="데이터 분석,업무 자동화,기존 이론 교육" data-s="실습:70,60,10|이론:20,30,80|발표:10,10,10"',li:['기존 교육은 이론이 80%']}];
+/* 1장 1주제·웹 템플릿에 그래프 예시 장(섹션)과 그래프 스크립트를 붙임 */
+function addCharts(html,kind){const ulc=(html.match(/<ul class="(ul[^"]*)"/)||[,'ul'])[1];
+  html=html.replace('</style>',CHCSS+'</style>');
+  const lis=e=>`<ul class="${ulc}">${e.li.map(l=>`<li>${l}</li>`).join('')}</ul>`;
+  if(kind==='one'){const cls=(html.match(/<section class="(sl (?!cv)[^"]*)"/)||[,'sl'])[1],title=(html.match(/<div class="rf"><span>([^<]*)<\/span>/)||[,''])[1];let n=(html.match(/<span class="pn">/g)||[]).length+2;
+    const sl=CHEX.map(e=>{const k=n++;return `<section class="${cls}"><div class="si"><div class="hd"><div class="lb">${e.lb}</div><h2>${e.h}</h2></div><div class="bd"><div class="blk full t-ch gr"><div class="ch" ${e.ch}></div></div><div class="blk full t-ul">${lis(e)}</div></div></div><span class="pn">${k}</span><div class="rf"><span>${title}</span><span>${k}</span></div></section>`}).join('');
+    const i=html.lastIndexOf('</section>')+10;html=html.slice(0,i)+'<!-- 그래프 장 예시: class="ch" 한 줄에 숫자만 쓰면 디자인에 맞게 그려짐 -->'+sl+html.slice(i)}
+  else{let n=(html.match(/<section class="ps/g)||[]).length;const sec=CHEX.map(e=>{const k=n++;return `<section class="ps${k%2?' alt':''}" id="ps${k}"><div class="w"><div class="lb">${e.lb}</div><h2>${e.h}</h2><div class="pb"><div class="blk full"><div class="ch" ${e.ch}></div></div><div class="blk">${lis(e)}</div></div></div></section>`}).join('');
+    const i=html.lastIndexOf('</section>')+10;html=html.slice(0,i)+'<!-- 그래프 섹션 예시 -->'+sec+html.slice(i)}
+  return html.replace('</body>',`<script>\n${CHJS}\n<\/script></body>`)}
+const tplOf=(kind,tab,md)=>tab==='ppt'?(SKTPL[kind]||SKTPL.one).html(md):addCharts(exportHTML('html',SKSAMPLE,md),'web');
+const SKRULE=`- 원본에 있는 사실·숫자·이름만 쓴다. 숫자를 지어내거나 새로 계산하지 않는다. (비율·합계·정렬·"기타" 묶기는 그래프가 알아서 하니 원본 숫자를 그대로 넣는다.)
 - 표의 값은 그대로 둔다. 행이 많으면 핵심 행만 남기고 "전체 n행 중 m행"이라고 적는다.
 - 흐름: 요약(핵심 수치) → 배경·문제 → 방법 → 결과 → 다음 단계.
-- 블록 고르기: 강조 숫자 2~4개 → 수치 카드, 항목별 숫자 비교 → 막대, 행·열 데이터 → 표, 절차 → 단계 흐름, 날짜 있는 계획 → 일정, 전/후 → 비교, 한 문장 결론 → 강조 문구, 나머지 → 글머리표.`;
+- 블록 고르기: 강조 숫자 2~4개 → 수치 카드, 숫자가 여러 개 → 그래프(아래 "그래프"), 정확한 값을 찾아봐야 하는 행·열 데이터 → 표, 절차 → 단계 흐름, 날짜 있는 계획 → 일정, 전/후 → 비교, 한 문장 결론 → 강조 문구, 나머지 → 글머리표.`;
+const SKCHART=`## 그래프 (표·숫자가 많을 때)
+
+**그래프는 직접 그리지 않는다.** SVG·그림·CSS로 그리지 말고, 아래처럼 \`<div class="ch">\` 한 줄에 숫자만 쓴다. 템플릿 안 스크립트가 디자인 색으로 그리고, 정렬·비율(%)·합계·"기타" 묶기도 알아서 한다.
+
+\`\`\`html
+<div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월" data-s="적용 과제:4,6,7|표준 채택:0,1,1"></div>
+\`\`\`
+
+| 속성 | 쓰는 법 |
+| --- | --- |
+| \`data-type\` | 그래프 종류 (아래 표) |
+| \`data-x\` | 항목·기간 이름을 쉼표로 (\`1월,2월,3월\`) |
+| \`data-s\` | \`계열이름:값,값,값\`. 계열이 여럿이면 세로줄 기호로 잇는다(위 예시처럼). 계열이 하나면 이름 없이 \`값,값,값\`도 됨 |
+| \`data-unit\` | 단위 (\`%\`, \`건\`, \`억\`, \`h\`) |
+| \`data-top\` | 큰 순서로 N개만 보이고 나머지는 "기타 n개"로 묶음 (bar, donut) |
+| \`data-sort\` | \`desc\`면 큰 순서로 정렬 (bar, donut) |
+| \`data-hl\` | 강조할 항목(또는 line의 계열) 이름. 나머지는 흐리게 |
+| \`data-c\` | 도넛 가운데 글 (없으면 합계) |
+
+값에는 숫자만 쓴다. 천 단위 쉼표(1,200)나 단위 기호를 값에 넣지 않는다(\`1200\`). 원본 숫자를 그대로 쓰고 반올림하지 않는다. \`data-x\`의 항목 수와 각 계열의 값 수를 같게 맞춘다.
+
+| 데이터 | \`data-type\` |
+| --- | --- |
+| 항목 5개 이하의 크기 비교 | \`col\` (세로 막대) |
+| 항목이 6개 이상이거나 이름이 긴 비교, 순위 | \`bar\` (가로 막대, \`data-sort="desc"\`) |
+| 시간에 따른 변화 (월·주·연도), 계열 4개까지 | \`line\` (꺾은선) |
+| 전체 중 비중 | \`donut\` (6조각이 넘으면 \`data-top="5"\`) |
+| 그룹마다 구성비 (과정별 이론·실습 비율 등) | \`stack\` (100% 누적 막대) |
+| 숫자 1~3개만 강조 | 그래프 대신 수치 카드 |
+
+**데이터가 많을 때**
+- 항목이 많아도 원본 값을 전부 넣고 \`data-top\`으로 줄인다. 직접 골라 빼거나 더하지 않는다.
+- 꺾은선은 점이 많아도(일별 365개 등) 그대로 넣는다. 글자는 알아서 솎아 낸다.
+- 표는 한 장에 8행(4분할은 한 칸에 5행)까지. 넘치면 핵심 행만 표로 두고 "전체 n행 중 m행"이라고 쓰고, 전체 흐름은 그래프로 따로 보여 준다.
+- 숫자 열이 여러 개인 큰 표는 질문 하나에 그래프 하나로 나눈다: "무엇이 가장 큰가"(bar), "어떻게 변했나"(line), "얼마나 차지하나"(donut).
+- 그래프 아래 글머리표 1~3개로 그래프가 말하는 것(가장 큰 것, 바뀐 시점 등)을 원본 숫자로 쓰고, 제목은 그 결론 한 문장으로 쓴다.
+- 강조할 것이 하나면 \`data-hl\`로 그 항목만 진하게 한다.`;
 const SKTPL={
-  one:{label:'1장 1주제',what:'보고서 슬라이드',html:md=>exportHTML('ppt',SKSAMPLE,md),steps:()=>`3. \`<div class="dk">\` 안의 \`<section class="sl …">\`들만 원고에 맞게 바꾼다.
+  one:{label:'1장 1주제',what:'보고서 슬라이드',html:md=>addCharts(exportHTML('ppt',SKSAMPLE,md),'one'),steps:()=>`3. \`<div class="dk">\` 안의 \`<section class="sl …">\`들만 원고에 맞게 바꾼다.
    - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`).
    - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.
    - 막대(\`.bf\`)의 \`style="width:…%"\`는 가장 큰 값을 100%로 한 비율로 바꾼다.
@@ -2895,7 +3065,7 @@ const SKTPL={
    rules:`- 칸이 작으니 글은 짧게. 글머리표 한 줄 25자 안팎, 칸 하나에 글머리표 3개 이하.`}};
 function designSkill(kind,o={}){const t=o.tab||S.tab,ppt=t==='ppt',name=o.name||curName(),md=o.md||curMd(),K=ppt?(SKTPL[kind]||SKTPL.one):null;kind=ppt?(SKTPL[kind]?kind:'one'):'web';
   const slug=(String(o.id||S.sel[t]).replace(/^my:/,'my-')+'-'+kind).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')||'custom-'+kind;
-  const what=ppt?K.what:'웹 리포트',tpl=ppt?K.html(md):exportHTML('html',SKSAMPLE,md);
+  const what=ppt?K.what:'웹 리포트',tpl=tplOf(kind,t,md);
   const steps=ppt?K.steps():`3. \`<section class="hero …">\`과 \`<section class="ps …">\`들만 원고에 맞게 바꾼다.
    - 템플릿에 블록 종류별 예시가 다 있다: 수치 카드(\`.kp\`), 글머리표(\`.ul\`), 강조 문구(\`.q\`), 막대(\`.br\`), 표(\`.tb\`), 단계 흐름(\`.fl\`), 비교(\`.cm\`), 일정(\`.tl\`).
    - 필요한 블록이 든 예시를 복사해서 글과 숫자만 바꾼다. 클래스 이름과 태그 구조는 그대로 둔다.`;
@@ -2922,9 +3092,12 @@ ${ppt?'7':'4'}. 결과를 \`.html\` 파일 하나로 저장한다. 브라우저�
 ${SKRULE}
 ${ppt?K.rules:'- 섹션 제목은 결론 문장으로 쓴다. 주제어는 라벨에 둔다.'}
 
+${SKCHART}
+
 ## 끝내기 전 확인
 
 - 숫자가 원본과 같은가, 원본에 없는 말을 덧붙이지 않았는가
+- 그래프를 SVG·CSS로 직접 그리지 않고 \`class="ch"\` 칸에 숫자만 썼는가
 - 템플릿의 \`<style>\`과 \`<script>\`를 그대로 두었는가
 - 번호(슬라이드·칸·쪽)가 차례대로인가
 ${ppt&&kind==='one'?'\n'+SKFMT+'\n':''}
@@ -2944,7 +3117,7 @@ ${md.trim()}
 `}
 /* 스킬 만들기 페이지(../skill/)가 숨은 창으로 이 파일을 열어 아래 기능만 씀 */
 window.DMS={list:t=>P[t].map(p=>({id:p.id,name:p.name,md:p.md})),mine:()=>{loadPJ();return PJ.filter(p=>p.md).map(p=>({id:'my:'+p.id,name:p.name,md:p.md}))},skill:(kind,o)=>designSkill(kind,o),tokens:md=>tokens(md),
-  template:(kind,tab,md)=>tab==='ppt'?(SKTPL[kind]||SKTPL.one).html(md):exportHTML('html',SKSAMPLE,md),
+  template:(kind,tab,md)=>tplOf(kind,tab,md),
   slug:(id,kind)=>(String(id).replace(/^my:/,'my-')+'-'+kind).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')};
 /* AI + SKILL.md: 지시문과 원본을 복사해 회사 AI에 붙여넣고, 받은 결과를 다시 붙여넣음 */
 let SKILL=null;
