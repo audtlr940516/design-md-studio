@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="opencode-20261220">
+<meta name="build" content="aurora-20261220">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -767,6 +767,79 @@ render:
 
 ## 출처
 VoltAgent/awesome-design-md(MIT)의 cohere DESIGN.md를 요약. 비공식 분석 자료이며 해당 회사와 무관함.
+`},
+{id:'aurora',name:'Aurora UI',src:'designmd.app (CC BY 4.0)',desc:'오로라처럼 천천히 흐르는 파랑·마젠타·시안 배경, 반투명 카드',url:'https://designmd.app/library/aurora-ui',md:`---
+version: alpha
+name: Aurora UI
+description: 북극광처럼 파랑·마젠타·시안 빛이 배경에서 천천히(8~12초) 흐르는 웹 리포트. 밝은 바탕 위 반투명 카드, 시스템 서체, 둥근 모서리 12px.
+source: https://designmd.app/library/aurora-ui (CC BY 4.0, 작성 Fabricio Telles, designmd.app)
+colors:
+  canvas: "#f6f7fb"
+  surface: "#ffffff"
+  ink: "#141a2e"
+  ink-secondary: "#3a4256"
+  muted: "#6b7385"
+  hairline: "#e2e5ee"
+  primary: "#0080ff"
+  secondary: "#ff1493"
+  tertiary: "#00d5e6"
+typography:
+  display:
+    fontFamily: Noto Sans KR
+    fontWeight: 700
+    letterSpacing: -0.02em
+  body:
+    fontFamily: Noto Sans KR
+    fontWeight: 400
+  label:
+    fontFamily: JetBrains Mono
+    fontWeight: 500
+rounded:
+  md: 12px
+render:
+  density: comfortable
+  layout: left
+  label: section
+  label-weight: 500
+  body: ink-secondary
+  muted: muted
+  accent: primary
+  kpi: ink
+  bar: primary
+  table-head: canvas
+  hero: mesh
+  gradient: primary, secondary, tertiary
+  motion: aurora
+  border: 1
+  shadow: 0 8px 24px rgba(20,26,46,0.08)
+---
+
+# Aurora UI — 흐르는 빛 배경의 웹 리포트
+
+## 성격
+북극광(오로라)처럼 부드러운 빛이 배경에서 천천히 움직이는 화면. 내용은 밝은 반투명 카드 위에 또렷하게 둠.
+
+## 색
+- 바탕은 아주 옅은 회청색 #f6f7fb, 글자는 순검정 대신 짙은 남색 #141a2e
+- 빛 세 가지: 전기 파랑 #0080ff(주 강조·막대), 마젠타 #ff1493, 시안 #00d5e6
+- 빛 색은 배경과 작은 강조에만, 넓은 면이나 본문 글자에 쓰지 않음
+
+## 움직임
+- 배경 빛은 8~12초에 한 번 천천히 흐르고 되돌아옴, transform·opacity만 움직임
+- 움직임 줄이기 설정을 켠 사람과 인쇄할 때는 멈춤
+
+## 타이포
+- 제목 700, 자간 조금 좁게. 라벨·메타 정보는 모노스페이스(JetBrains Mono)
+
+## 레이아웃
+- 카드는 모서리 12px, 1px 옅은 선, 아주 옅은 그림자, 뒤 빛이 살짝 비치는 반투명
+- 같은 너비 3칸 나열만 반복하지 않음
+
+## 피할 것
+이모지 아이콘, 순검정, 채도 높은 색 넓은 면, 빠르거나 튀는 움직임
+
+## 출처
+designmd.app의 Aurora UI DESIGN.md(Fabricio Telles, CC BY 4.0)를 웹 리포트용으로 요약·수정함. https://designmd.app/library/aurora-ui
 `}]};
 /* 보고서·데이터용 추가 디자인 (MIT) — 보고서 PPT·웹 리포트 둘 다에 표시 */
 const EXTRA=[
@@ -1274,6 +1347,7 @@ function tokens(md){
   T.list=/cards?/.test(nk(R.list))?'cards':/dash/.test(nk(R.list))?'dash':'dot';
   const yes=v=>/^(true|yes|on|1)$/i.test(String(v??''));
   T.rules=yes(R.rules);T.tilt=yes(R.tilt);T.hlOn=yes(R.highlight);T.glow=yes(R.glow);T.prog=yes(R.progress);
+  T.flow=/aurora|flow/i.test(String(R.motion||''))&&T.grad.length>0;
   T.sticker=String(R.sticker||'').replace(/[<>&"']/g,'').slice(0,12);
   T.hero=/mesh/.test(nk(R.hero))?'mesh':/band/.test(nk(R.hero))?'band':/flat/.test(nk(R.hero))?'flat':(T.lay==='left'?'flat':'band');
   T.name=String(Y.name||'').slice(0,60);
@@ -3047,8 +3121,20 @@ const SKCHART=`## 그래프 (표·숫자가 많을 때)
    새 템플릿은 디자인 변수(vars)와 공통 블록 CSS(QBLK)를 쓰고, 그래프는 CHJS가 그림 */
 const QBLK=Q4CSS.slice(Q4CSS.indexOf('.ul{margin'),Q4CSS.indexOf('@media print'));
 function pageOf(md,title,css,body,scripts){const T=tokens(md);
+  if(T.flow&&!/class="sl\b/.test(body))css+='\n'+auroraCSS(T);
   const links=fontHrefs(T).concat('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap').map(h=>`<link rel="stylesheet" href="${h}">`).join('\n');
   return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>\n${links}\n<style>\n:root{${vars(T)}}\n*{box-sizing:border-box}\n${css}\n${CHCSS}\n</style></head><body>\n${body}\n${scripts.map(s=>`<script>\n${s}\n<\/script>`).join('\n')}\n</body></html>`}
+/* 흐르는 오로라 배경 (render: motion: aurora, 웹만) — body의 ::before/::after라서 AI가 본문을 바꿔도 남음. transform·opacity만 움직이고, 움직임 줄이기·인쇄 땐 멈춤 */
+function auroraCSS(T){const g=T.grad,c=i=>g[i%g.length];
+  return `body{position:relative;isolation:isolate}
+body::before,body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;will-change:transform}
+body::before{background:radial-gradient(32% 30% at 22% 18%,${c(0)},transparent 70%),radial-gradient(28% 26% at 82% 22%,${c(2)},transparent 70%);opacity:.38;animation:aur-a 11s ease-in-out infinite alternate}
+body::after{background:radial-gradient(30% 28% at 72% 70%,${c(1)},transparent 70%),radial-gradient(26% 24% at 18% 82%,${c(2)},transparent 70%);opacity:.26;animation:aur-b 9s ease-in-out infinite alternate}
+@keyframes aur-a{from{transform:translate3d(-3%,-2%,0) rotate(0deg) scale(1)}to{transform:translate3d(6%,5%,0) rotate(9deg) scale(1.1)}}
+@keyframes aur-b{from{transform:translate3d(3%,2%,0) rotate(0deg) scale(1.05)}to{transform:translate3d(-6%,-5%,0) rotate(-10deg) scale(1.15)}}
+.card,.k,.tb,.ch-wrap{background:color-mix(in srgb,var(--sf) 74%,transparent)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+@media print{body::before,body::after{display:none}.card,.k,.tb,.ch-wrap{background:var(--sf)!important;backdrop-filter:none}}`}
 /* PPT 공통: 4분할 CSS + 슬라이드 제목 줄(.hd2) + 레이아웃 3종 */
 const PXCSS=`.sl.r3{grid-template-rows:auto auto 1fr}
 .hd2{padding:1.4cqw 3.6cqw 0;display:flex;flex-direction:column;gap:.5cqw}
