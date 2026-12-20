@@ -18,7 +18,7 @@ nukki/            배경 제거 — 사진 배경 지우기
 pdf2ppt/          PDF → PPT 변환
 tour.js           단계별 사용 가이드(화면 어둡게 + 빛나는 강조 + 다음 버튼). 쓰는 법은 파일 맨 위 주석
 AGENTS.md         사이트를 고치는 AI(OpenCode)용 안내
-skills/            OpenCode용 스킬 (guide-maker = 가이드 만들기: 다른 앱에 가이드 투어 붙이기)
+skills/            OpenCode용 스킬 (guide-making-skill = 가이드 만들기: 다른 앱에 가이드 투어 붙이기)
 START-Windows.bat 인터넷 없는 PC에서 사이트 열기 (tools/serve.ps1 로컬 서버)
 ```
 
