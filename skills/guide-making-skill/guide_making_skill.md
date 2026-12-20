@@ -8,6 +8,8 @@ compatibility: opencode
 
 앱에 단계별 "사용법 보기" 가이드(투어)를 붙이는 스킬. (`name: guide-making-skill`는 OpenCode가 영문 소문자·하이픈만 받아서 정한 이름이고, 보이는 이름은 "가이드 만들기")
 
+> 설치할 때: OpenCode는 `SKILL.md`라는 파일 이름만 스킬로 읽음. 이 파일을 `.opencode/skills/guide-making-skill/SKILL.md`(또는 `~/.config/opencode/skills/guide-making-skill/SKILL.md`)로 이름을 바꿔 넣을 것.
+
 화면을 어둡게 하고 설명할 곳 하나만 빛나는 테두리로 강조한 뒤, 옆에 설명 칸과 [이전]/[다음] 버튼을 띄우는 가이드를 앱에 붙인다.
 처음 온 사람에게는 자동으로 한 번 뜨고, 그 뒤에는 화면 위 **[사용법 보기]** 버튼으로 다시 볼 수 있다.
 필요한 건 아래 `tour.js` 파일 하나뿐이다 (설치·인터넷 필요 없음).
