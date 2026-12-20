@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-20T11:20">
+<meta name="build" content="opencode-20261220">
 <title>디자인 스킬 만들기</title>
 <meta name="claude:search" content="디자인 스킬 만들기. 보고서 PPT 또는 웹 리포트를 고르고(둘 다 엑셀 데이터용 그래프 대시보드 템플릿 있음), DESIGN.md 디자인과 템플릿(1장 1주제, 4분할)을 고르면 디자인이 입혀진 완성 템플릿 HTML, 쓰는 법, DESIGN.md 원문을 합친 SKILL.md 파일을 바로 받음. 받은 파일은 회사 AI에 스킬로 설치함. 미리보기 화면이 있음.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,9 +179,9 @@ $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const md=aw
   const m=md.match(/^name:\s*["']?(.+?)["']?\s*$/m);S.up={id:'upload',name:(m?m[1]:f.name.replace(/\.\w+$/,'')).slice(0,40),md,slug:f.name.replace(/\.\w+$/,'')};S.sel='upload';render()};
 $('dl').onclick=()=>{const d=cur();if(!d)return;const kind=KIND();
   const id=S.sel==='upload'?(d.slug||'custom'):d.id;let txt,fn;
-  if(isDash()){const r=DK.skill(E,kind,d,id);txt=r.text;fn=`SKILL-${r.slug}.md`}
-  else{txt=E.skill(KIND(),{tab:S.tab,name:d.name,md:d.md,id});fn=`SKILL-${E.slug(id,kind)||'design-'+kind}.md`}const u=URL.createObjectURL(new Blob([txt],{type:'text/markdown'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
-  $('st').textContent=`${fn} 받음 (${Math.round(txt.length/1000)}K자). 회사 AI에 스킬로 설치하면 돼요`};
+  if(isDash()){const r=DK.skill(E,kind,d,id);txt=r.text}
+  else txt=E.skill(KIND(),{tab:S.tab,name:d.name,md:d.md,id});fn='SKILL.md';const sk=(txt.match(/^name: (.+)$/m)||[])[1]||'';const u=URL.createObjectURL(new Blob([txt],{type:'text/markdown'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  $('st').textContent=`SKILL.md 받음 (OpenCode용, 스킬 이름 ${sk}, ${Math.round(txt.length/1000)}K자). OpenCode에 설치하면 돼요. 직접 넣을 땐 skills/${sk}/ 폴더 안에 두세요`};
 let tries=0;(function wait(){let w=null;try{w=$('eng').contentWindow}catch(e){}
   if(w&&w.DMS){E=w.DMS;/* 그래프 대시보드: 보고서 PPT·웹 리포트의 예전 '대시보드' 템플릿 자리에 넣음 */
   const DT=DK?DK.templates():[],swap=(a,old,nw)=>{const t=DT.find(x=>x.id===nw);const i=a.findIndex(x=>x.id===old);if(!t)return a;if(i<0)a.push(t);else a.splice(i,1,t);return a};
