@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="home-20261220">
+<meta name="build" content="thumbs-20261220">
 <title>디자인 스킬 만들기</title>
 <meta name="claude:search" content="디자인 스킬 만들기. 보고서 PPT 또는 웹 리포트를 고르고(둘 다 엑셀 데이터용 그래프 대시보드 템플릿 있음), DESIGN.md 디자인과 템플릿(1장 1주제, 4분할)을 고르면 디자인이 입혀진 완성 템플릿 HTML, 쓰는 법, DESIGN.md 원문을 합친 SKILL.md 파일을 바로 받음. 받은 파일은 회사 AI에 스킬로 설치함. 미리보기 화면이 있음.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,8 +200,11 @@ addEventListener('hashchange',route);
 window.SKV=v=>{if(v==='home'){if(VIEW!=='home')show('home')}else if(VIEW==='home'){history.replaceState(null,'','#'+S.tab);setTab(S.tab);show('app')}};
 function fitTh(){document.querySelectorAll('.th iframe').forEach(f=>{const w=f.parentElement.clientWidth;if(w)f.style.transform=`scale(${w/1280})`})}
 new ResizeObserver(fitTh).observe($('modes'));
-function thumbs(){const md=t=>(LIST[t][0]||{}).md;[['ppt','auto'],['html','wauto']].forEach(([t,k])=>{try{const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.setAttribute('tabindex','-1');f.setAttribute('aria-hidden','true');
-  f.src=URL.createObjectURL(new Blob([E.template(k,t,md(t))],{type:'text/html'}));$('th-'+t).replaceChildren(f)}catch(e){}});fitTh()}
+/* 첫 화면 예시: 숫자 카드·그래프가 다 채워진 결과물 (PPT = Stripe 그래프 대시보드, 웹 = PostHog 그래프 대시보드) */
+function thumbs(){const md=(t,id)=>(LIST[t].find(d=>d.id===id)||LIST[t][0]||{}).md;
+  [['ppt','dppt','stripe','auto'],['html','dweb','posthog','wauto']].forEach(([t,k,id,alt])=>{try{const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.setAttribute('tabindex','-1');f.setAttribute('aria-hidden','true');
+  let h=DK&&DK.modes[k]?DK.template(E,k,md(t,id)):E.template(alt,t,md(t,id));h=h.replace('</head>','<style>.dx-b{display:none!important}html,body{overflow:hidden!important}</style></head>');
+  f.src=URL.createObjectURL(new Blob([h],{type:'text/html'}));$('th-'+t).replaceChildren(f)}catch(e){}});fitTh()}
 $('tpls').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.kinds[S.tab]=b.dataset.t;press($('tpls'),'data-t',KIND());preview();fitPv()};
 $('app').addEventListener('click',e=>{const b=e.target.closest('.cd');if(!b)return;if(b.id==='upb'){$('file').click();return}S.sel=b.dataset.id;document.querySelectorAll('.cd[data-id]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===S.sel));preview()});
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const md=await f.text();$('file').value='';
