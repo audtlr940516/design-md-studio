@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="fab-20261220">
+<meta name="build" content="opts-20261220">
 <title>디자인 스킬 만들기</title>
 <meta name="claude:search" content="디자인 스킬 만들기. 보고서 PPT 또는 웹 리포트를 고르고(둘 다 엑셀 데이터용 그래프 대시보드 템플릿 있음), DESIGN.md 디자인과 템플릿(1장 1주제, 4분할)을 고르면 디자인이 입혀진 완성 템플릿 HTML, 쓰는 법, DESIGN.md 원문을 합친 SKILL.md 파일을 바로 받음. 받은 파일은 회사 AI에 스킬로 설치함. 미리보기 화면이 있음.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,8 +87,10 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 48px;display:grid;gap:14px
 .mode h3::after{content:"→";margin-left:auto;color:var(--ac)}
 .mode p{margin:-6px 0 0;color:var(--mu);font-size:14px}
 .th{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--ac) 7%,var(--pa));display:grid;place-items:center}
-.th svg{width:78%;height:auto;display:block}
-.mode:hover .th{background:color-mix(in srgb,var(--ac) 12%,var(--pa))}
+.th svg{width:86%;height:auto;display:block}
+.optset{display:grid;gap:10px}.opt-lab{font-weight:700;color:var(--ac);font-size:18px;margin-top:8px}
+.mode:hover .th.thA{filter:brightness(.97)}.mode:hover .th.thB{filter:brightness(1.08)}
+
 .app{display:grid;gap:14px}.home[hidden],.app[hidden]{display:none}
 .top h1 a{color:inherit;opacity:1;font-size:inherit;min-height:0}
 #crumb-t{font-size:15px;font-weight:700;opacity:.85}#crumb-t:not(:empty)::before{content:"›";opacity:.6;margin-right:8px;font-weight:400}
@@ -102,9 +104,50 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 48px;display:grid;gap:14px
 <main>
  <section class="home" id="home" hidden aria-labelledby="h-home">
   <h2 id="h-home">무엇을 만들까요?</h2>
-  <div class="modes" id="modes">
-   <a class="mode" href="#ppt"><span class="th" id="th-ppt"><svg viewBox="0 0 320 180" aria-hidden="true"><rect x="34" y="20" width="264" height="148" rx="8" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))"/><rect x="22" y="10" width="264" height="148" rx="8" fill="var(--pa)" stroke="color-mix(in srgb,var(--ink) 14%,var(--pa))" stroke-width="2"/><rect x="40" y="28" width="120" height="12" rx="4" fill="var(--ac)"/><rect x="40" y="48" width="78" height="7" rx="3" fill="color-mix(in srgb,var(--ink) 14%,var(--pa))"/><rect x="40" y="70" width="104" height="70" rx="6" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))"/><rect x="52" y="112" width="14" height="20" rx="2" fill="var(--ac)"/><rect x="72" y="98" width="14" height="34" rx="2" fill="var(--ac)"/><rect x="92" y="88" width="14" height="44" rx="2" fill="var(--ac)"/><rect x="112" y="104" width="14" height="28" rx="2" fill="color-mix(in srgb,var(--ac) 55%,var(--pa))"/><rect x="158" y="70" width="110" height="30" rx="6" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))"/><rect x="168" y="80" width="40" height="10" rx="3" fill="var(--ac)"/><rect x="158" y="110" width="110" height="7" rx="3" fill="color-mix(in srgb,var(--ink) 14%,var(--pa))"/><rect x="158" y="123" width="90" height="7" rx="3" fill="color-mix(in srgb,var(--ink) 14%,var(--pa))"/><rect x="158" y="136" width="100" height="7" rx="3" fill="color-mix(in srgb,var(--ink) 14%,var(--pa))"/></svg></span><h3>보고서 PPT <small>발표용 슬라이드</small></h3></a>
-   <a class="mode" href="#html"><span class="th" id="th-html"><svg viewBox="0 0 320 180" aria-hidden="true"><rect x="40" y="8" width="240" height="172" rx="8" fill="var(--pa)" stroke="color-mix(in srgb,var(--ink) 14%,var(--pa))" stroke-width="2"/><path d="M40 16a8 8 0 0 1 8-8h224a8 8 0 0 1 8 8v12H40z" fill="color-mix(in srgb,var(--ink) 14%,var(--pa))"/><circle cx="52" cy="18" r="3" fill="var(--pa)"/><circle cx="62" cy="18" r="3" fill="var(--pa)"/><circle cx="72" cy="18" r="3" fill="var(--pa)"/><rect x="58" y="40" width="130" height="12" rx="4" fill="var(--ac)"/><rect x="58" y="58" width="80" height="7" rx="3" fill="color-mix(in srgb,var(--ink) 14%,var(--pa))"/><rect x="58" y="76" width="47" height="24" rx="5" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))"/><rect x="111" y="76" width="47" height="24" rx="5" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))"/><rect x="164" y="76" width="47" height="24" rx="5" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))"/><rect x="217" y="76" width="45" height="24" rx="5" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))"/><rect x="58" y="110" width="204" height="56" rx="6" fill="color-mix(in srgb,var(--ac) 30%,var(--pa))" opacity=".6"/><path d="M70 154 L100 138 L130 144 L160 124 L190 130 L220 118 L250 122" fill="none" stroke="var(--ac)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="174" width="204" height="6" fill="color-mix(in srgb,var(--ink) 14%,var(--pa))"/></svg></span><h3>웹 리포트 <small>링크로 공유하는 문서</small></h3></a>
+  <!-- 그림 시안 3개 비교용 (사용자가 고른 뒤 2개 삭제 예정) -->
+  <div id="modes" class="optset">
+  <div class="opt-lab">시안 A</div>
+  <div class="modes">
+   <a class="mode" href="#ppt"><span class="th thA" style="background:#f3eefb"><svg viewBox="0 0 320 180"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6ae0"/><stop offset="1" stop-color="#5b2aa8"/></linearGradient><filter id="sa"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3b1b70" flood-opacity=".25"/></filter></defs>
+<g transform="translate(160 92) rotate(-8)" filter="url(#sa)"><rect x="-92" y="-56" width="184" height="104" rx="8" fill="#e6dcf6"/></g>
+<g transform="translate(160 90) rotate(-3)" filter="url(#sa)"><rect x="-92" y="-56" width="184" height="104" rx="8" fill="#f2ecfb"/></g>
+<g transform="translate(160 88) rotate(3)" filter="url(#sa)"><rect x="-92" y="-56" width="184" height="104" rx="8" fill="#fff"/><rect x="-92" y="-56" width="184" height="104" rx="8" fill="url(#ga)" opacity=".0"/>
+<rect x="-76" y="-42" width="86" height="9" rx="4" fill="#7b3fc4"/><rect x="-76" y="-27" width="52" height="5" rx="2.5" fill="#d9d2e6"/>
+<rect x="-76" y="-12" width="70" height="46" rx="5" fill="#efe7fb"/><rect x="-66" y="12" width="10" height="16" rx="2" fill="#7b3fc4"/><rect x="-51" y="0" width="10" height="28" rx="2" fill="#7b3fc4"/><rect x="-36" y="-4" width="10" height="32" rx="2" fill="#a77ee6"/><rect x="-21" y="8" width="10" height="20" rx="2" fill="#c9b2f0"/>
+<circle cx="40" cy="11" r="22" fill="none" stroke="#efe7fb" stroke-width="10"/><path d="M40 -11a22 22 0 0 1 21 28" fill="none" stroke="#7b3fc4" stroke-width="10"/></g></svg></span><h3>보고서 PPT <small>발표용 슬라이드</small></h3></a>
+   <a class="mode" href="#html"><span class="th thA" style="background:#f3eefb"><svg viewBox="0 0 320 180"><defs><filter id="sb"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3b1b70" flood-opacity=".25"/></filter><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#f3eefb"/></linearGradient></defs>
+<g filter="url(#sb)"><rect x="92" y="14" width="136" height="180" rx="10" fill="#fff"/></g>
+<rect x="92" y="14" width="136" height="18" rx="9" fill="#ece6f5"/><rect x="92" y="23" width="136" height="9" fill="#ece6f5"/><circle cx="104" cy="23" r="2.6" fill="#c9b2f0"/><circle cx="113" cy="23" r="2.6" fill="#c9b2f0"/><circle cx="122" cy="23" r="2.6" fill="#c9b2f0"/>
+<rect x="104" y="42" width="112" height="34" rx="6" fill="#7b3fc4"/><rect x="112" y="52" width="60" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="112" y="63" width="38" height="4" rx="2" fill="#fff" opacity=".6"/>
+<rect x="104" y="84" width="34" height="18" rx="4" fill="#efe7fb"/><rect x="143" y="84" width="34" height="18" rx="4" fill="#efe7fb"/><rect x="182" y="84" width="34" height="18" rx="4" fill="#efe7fb"/>
+<rect x="104" y="110" width="112" height="40" rx="5" fill="#f6f2fc"/><path d="M110 142 L128 130 L146 134 L164 120 L182 124 L208 114" fill="none" stroke="#7b3fc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="104" y="158" width="112" height="5" rx="2.5" fill="#e3dcef"/><rect x="104" y="168" width="84" height="5" rx="2.5" fill="#e3dcef"/>
+<rect x="92" y="120" width="136" height="60" fill="url(#fade)"/>
+<rect x="234" y="40" width="4" height="120" rx="2" fill="#e3dcef"/><rect x="234" y="46" width="4" height="34" rx="2" fill="#7b3fc4"/>
+<path d="M236 168 l-5 -6 h10z" fill="#7b3fc4"/></svg></span><h3>웹 리포트 <small>링크로 공유하는 문서</small></h3></a>
+  </div>
+  <div class="opt-lab">시안 B</div>
+  <div class="modes">
+   <a class="mode" href="#ppt"><span class="th thB" style="background:linear-gradient(135deg,#8a4fd6,#5a28a6)"><svg viewBox="0 0 320 180" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M160 18v10" stroke-width="4"/><rect x="72" y="28" width="176" height="104" rx="6" stroke-width="4" fill="rgba(255,255,255,.12)"/>
+<rect x="90" y="44" width="70" height="8" rx="4" fill="#fff" stroke="none"/><rect x="90" y="60" width="44" height="5" rx="2.5" fill="#fff" opacity=".55" stroke="none"/>
+<rect x="92" y="96" width="12" height="20" rx="2" fill="#fff" stroke="none"/><rect x="110" y="84" width="12" height="32" rx="2" fill="#fff" stroke="none"/><rect x="128" y="74" width="12" height="42" rx="2" fill="#fff" stroke="none"/><rect x="146" y="90" width="12" height="26" rx="2" fill="#fff" opacity=".6" stroke="none"/>
+<circle cx="205" cy="92" r="22" stroke-width="9" opacity=".35"/><path d="M205 70a22 22 0 0 1 20 31" stroke-width="9"/>
+<path d="M160 132v18M136 164l24-14 24 14" stroke-width="4"/></svg></span><h3>보고서 PPT <small>발표용 슬라이드</small></h3></a>
+   <a class="mode" href="#html"><span class="th thB" style="background:linear-gradient(135deg,#4b5bd6,#7b3fc4)"><svg viewBox="0 0 320 180" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><rect x="82" y="22" width="156" height="104" rx="8" stroke-width="4" fill="rgba(255,255,255,.12)"/><path d="M82 40h156" stroke-width="3"/><circle cx="94" cy="31" r="2" fill="#fff"/><circle cx="102" cy="31" r="2" fill="#fff"/><circle cx="110" cy="31" r="2" fill="#fff"/>
+<rect x="98" y="52" width="80" height="8" rx="4" fill="#fff" stroke="none"/><rect x="98" y="66" width="28" height="16" rx="3" fill="#fff" opacity=".55" stroke="none"/><rect x="131" y="66" width="28" height="16" rx="3" fill="#fff" opacity=".55" stroke="none"/><rect x="164" y="66" width="28" height="16" rx="3" fill="#fff" opacity=".55" stroke="none"/><rect x="197" y="66" width="26" height="16" rx="3" fill="#fff" opacity=".55" stroke="none"/>
+<path d="M100 114 L124 100 L146 106 L170 92 L194 98 L220 88" stroke-width="4"/>
+<path d="M64 134h192l-10 14H74z" stroke-width="4" fill="rgba(255,255,255,.12)"/><path d="M146 141h28" stroke-width="3"/></svg></span><h3>웹 리포트 <small>링크로 공유하는 문서</small></h3></a>
+  </div>
+  <div class="opt-lab">시안 C</div>
+  <div class="modes">
+   <a class="mode" href="#ppt"><span class="th thC" style="background:#faf8fd"><svg viewBox="0 0 320 180"><circle cx="160" cy="90" r="78" fill="#efe7fb"/><circle cx="160" cy="90" r="56" fill="#e2d4f7"/>
+<rect x="104" y="58" width="112" height="63" rx="7" fill="#fff" stroke="#7b3fc4" stroke-width="3"/><rect x="116" y="70" width="48" height="7" rx="3.5" fill="#7b3fc4"/><rect x="116" y="84" width="36" height="26" rx="3" fill="#efe7fb"/><rect x="158" y="84" width="46" height="5" rx="2.5" fill="#c9b2f0"/><rect x="158" y="94" width="40" height="5" rx="2.5" fill="#c9b2f0"/><rect x="158" y="104" width="44" height="5" rx="2.5" fill="#c9b2f0"/>
+</svg></span><h3>보고서 PPT <small>발표용 슬라이드</small></h3></a>
+   <a class="mode" href="#html"><span class="th thC" style="background:#faf8fd"><svg viewBox="0 0 320 180"><circle cx="160" cy="90" r="78" fill="#efe7fb"/><circle cx="160" cy="90" r="56" fill="#e2d4f7"/>
+<rect x="126" y="22" width="68" height="136" rx="8" fill="#fff" stroke="#7b3fc4" stroke-width="3"/><rect x="136" y="34" width="40" height="6" rx="3" fill="#7b3fc4"/><rect x="136" y="46" width="48" height="16" rx="3" fill="#efe7fb"/><rect x="136" y="68" width="22" height="12" rx="3" fill="#efe7fb"/><rect x="162" y="68" width="22" height="12" rx="3" fill="#efe7fb"/>
+<path d="M138 104 L148 96 L158 99 L168 90 L182 92" fill="none" stroke="#7b3fc4" stroke-width="2.5" stroke-linecap="round"/><rect x="136" y="114" width="48" height="4" rx="2" fill="#c9b2f0"/><rect x="136" y="123" width="40" height="4" rx="2" fill="#c9b2f0"/><rect x="136" y="132" width="44" height="4" rx="2" fill="#c9b2f0"/>
+<path d="M206 70v40" stroke="#7b3fc4" stroke-width="3" stroke-linecap="round"/><path d="M200 104l6 8 6-8" fill="none" stroke="#7b3fc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>웹 리포트 <small>링크로 공유하는 문서</small></h3></a>
+  </div>
   </div>
  </section>
  <div class="app" id="app" hidden>
