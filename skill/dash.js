@@ -118,144 +118,144 @@ const DCSS=`.tb th.n,.tb td.n{text-align:right}
 .dx-p textarea{width:100%;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid #c3cad3;border-radius:8px;padding:8px;resize:vertical}
 .dx-r{display:flex;flex-wrap:wrap;gap:6px}
 @media print{#dx-ui{display:none}}`;
-const RAW=`날짜,지역,제품,채널,매출(만원),수량
-2026-01-03,대구,노트북,매장,135,1
-2026-01-11,인천,노트북,온라인,552,4
-2026-01-17,서울,노트북,매장,227,1
-2026-01-27,경기,키보드,대리점,9,1
-2026-01-27,경기,태블릿,대리점,67,1
-2026-02-04,대구,키보드,온라인,33,3
-2026-02-07,대구,태블릿,매장,600,6
-2026-02-18,대구,마우스,온라인,14,1
-2026-02-18,부산,노트북,온라인,774,3
-2026-02-19,서울,키보드,매장,66,6
-2026-02-19,서울,키보드,온라인,36,4
-2026-03-02,광주,키보드,대리점,18,1
-2026-03-06,서울,마우스,매장,33,3
-2026-03-10,서울,키보드,대리점,21,1
-2026-03-15,경기,키보드,온라인,60,4
-2026-03-19,부산,모니터,매장,485,5
-2026-03-26,광주,노트북,온라인,840,6
-2026-04-07,서울,마우스,온라인,33,3
-2026-04-11,대구,마우스,매장,42,3
-2026-04-12,서울,노트북,매장,675,5
-2026-04-16,서울,마우스,온라인,96,6
-2026-04-23,경기,모니터,온라인,594,6
-2026-04-23,대구,모니터,매장,456,6
-2026-04-26,대전,태블릿,온라인,94,1
-2026-05-01,대구,노트북,매장,804,4
-2026-05-01,서울,태블릿,온라인,480,5
-2026-05-05,대구,마우스,온라인,60,5
-2026-05-05,서울,노트북,온라인,358,2
-2026-05-09,경기,마우스,매장,32,4
-2026-05-13,서울,태블릿,매장,111,1
-2026-05-18,대전,모니터,매장,220,2
-2026-05-25,경기,키보드,매장,100,5
-2026-06-04,광주,마우스,온라인,36,3
-2026-06-07,부산,노트북,온라인,296,2
-2026-06-07,서울,키보드,온라인,76,4
-2026-06-11,서울,키보드,온라인,12,1
-2026-06-13,인천,노트북,매장,540,4
-2026-06-15,경기,태블릿,온라인,312,4
-2026-06-18,대구,노트북,온라인,414,3
-2026-06-20,서울,모니터,온라인,408,4
-2026-06-27,부산,마우스,온라인,16,2`;
+const RAW=`날짜,라인,원인,정비구분,정지시간(분),교체부품(개)
+2026-01-03,P1-ETCH,챔버,PM,135,1
+2026-01-11,P3-IMP,챔버,BM,552,4
+2026-01-17,P1-CVD,챔버,PM,227,1
+2026-01-27,P2-ETCH,반송,점검,9,1
+2026-01-27,P2-ETCH,진공,점검,67,1
+2026-02-04,P1-ETCH,반송,BM,33,3
+2026-02-07,P1-ETCH,진공,PM,600,6
+2026-02-18,P1-ETCH,센서,BM,14,1
+2026-02-18,P2-CVD,챔버,BM,774,3
+2026-02-19,P1-CVD,반송,PM,66,6
+2026-02-19,P1-CVD,반송,BM,36,4
+2026-03-02,P3-CMP,반송,점검,18,1
+2026-03-06,P1-CVD,센서,PM,33,3
+2026-03-10,P1-CVD,반송,점검,21,1
+2026-03-15,P2-ETCH,반송,BM,60,4
+2026-03-19,P2-CVD,RF,PM,485,5
+2026-03-26,P3-CMP,챔버,BM,840,6
+2026-04-07,P1-CVD,센서,BM,33,3
+2026-04-11,P1-ETCH,센서,PM,42,3
+2026-04-12,P1-CVD,챔버,PM,675,5
+2026-04-16,P1-CVD,센서,BM,96,6
+2026-04-23,P2-ETCH,RF,BM,594,6
+2026-04-23,P1-ETCH,RF,PM,456,6
+2026-04-26,P3-PHOTO,진공,BM,94,1
+2026-05-01,P1-ETCH,챔버,PM,804,4
+2026-05-01,P1-CVD,진공,BM,480,5
+2026-05-05,P1-ETCH,센서,BM,60,5
+2026-05-05,P1-CVD,챔버,BM,358,2
+2026-05-09,P2-ETCH,센서,PM,32,4
+2026-05-13,P1-CVD,진공,PM,111,1
+2026-05-18,P3-PHOTO,RF,PM,220,2
+2026-05-25,P2-ETCH,반송,PM,100,5
+2026-06-04,P3-CMP,센서,BM,36,3
+2026-06-07,P2-CVD,챔버,BM,296,2
+2026-06-07,P1-CVD,반송,BM,76,4
+2026-06-11,P1-CVD,반송,BM,12,1
+2026-06-13,P3-IMP,챔버,PM,540,4
+2026-06-15,P2-ETCH,진공,BM,312,4
+2026-06-18,P1-ETCH,챔버,BM,414,3
+2026-06-20,P1-CVD,RF,BM,408,4
+2026-06-27,P2-CVD,센서,BM,16,2`;
 const CSVBLK=`<!-- ===== [원본 표]: 받은 엑셀·CSV를 열 이름 줄부터 그대로 붙여 넣는다. 고치거나 계산하지 않는다 ===== -->
 <script type="text/csv" id="raw">
 ${RAW}
 <\/script>`;
-const Y='매출(만원)';
+const Y='정지시간(분)';
 const WEBBODY=`${CSVBLK}
 <main class="wrap">
-<header class="wh"><div class="lb">판매 실적</div><h1>2026년 상반기 판매 대시보드</h1><p>영업기획팀 · 원본 <span data-from="raw" data-f="rows" data-unit="행"></span></p></header>
+<header class="wh"><div class="lb">설비 정지 현황</div><h1>2026년 상반기 설비 정지 대시보드</h1><p>설비기술팀 · 원본 <span data-from="raw" data-f="rows" data-unit="행"></span></p></header>
 <!-- ===== [숫자 카드 줄]: 핵심 숫자 3~5개. 값은 data-f가 계산한다 (직접 계산해서 쓰지 않는다) ===== -->
 <div class="kp big">
- <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="sum" data-unit="만원"></div><div class="kl">총매출</div></div>
- <div class="k"><div class="kv" data-from="raw" data-f="rows" data-unit="건"></div><div class="kl">주문 건수</div></div>
- <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="avg" data-unit="만원"></div><div class="kl">주문당 평균 매출</div></div>
- <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-where="채널=온라인" data-f="share"></div><div class="kl">온라인 매출 비중</div></div>
- <div class="k"><div class="kv" data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="chg"></div><div class="kl">지난달 대비 매출</div></div>
+ <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="sum" data-unit="분"></div><div class="kl">총 정지 시간</div></div>
+ <div class="k"><div class="kv" data-from="raw" data-f="rows" data-unit="건"></div><div class="kl">정지 건수</div></div>
+ <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="avg" data-unit="분"></div><div class="kl">건당 평균 정지</div></div>
+ <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-where="정비구분=BM" data-f="share"></div><div class="kl">고장(BM) 정지 비중</div></div>
+ <div class="k"><div class="kv" data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="chg"></div><div class="kl">지난달 대비 정지</div></div>
 </div>
 <!-- ===== [그래프 격자]: 카드 하나 = 질문 하나 (그래프나 표 1개 + 글머리표 1~2개). 꺾은선·누적·표는 wide ===== -->
 <section class="wg">
  <!-- 모양 [꺾은선 line]: 시간에 따라 어떻게 변했나 -->
  <div class="card c wide">
-  <div class="lb"><i>01</i>월별 매출</div>
-  <h3>매출이 가장 많았던 달은 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="top"></b></h3>
-  <div class="ch" data-type="line" data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-unit="만원"></div>
-  <ul class="ul"><li>월평균 매출 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="avg" data-unit="만원"></b></li></ul>
+  <div class="lb"><i>01</i>월별 정지 시간</div>
+  <h3>정지가 가장 길었던 달은 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="top"></b></h3>
+  <div class="ch" data-type="line" data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-unit="분"></div>
+  <ul class="ul"><li>월평균 정지 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="avg" data-unit="분"></b></li></ul>
  </div>
  <!-- 모양 [가로 막대 bar]: 누가 큰가 (항목이 많거나 이름이 길 때). data-top으로 상위만 + 기타 -->
  <div class="card c">
-  <div class="lb"><i>02</i>지역별 매출</div>
-  <h3><b data-from="raw" data-x="지역" data-y="${Y}" data-f="top"></b> 매출이 가장 많음</h3>
-  <div class="ch" data-type="bar" data-top="5" data-from="raw" data-x="지역" data-y="${Y}" data-unit="만원"></div>
-  <ul class="ul"><li>매출이 있는 지역 <b data-from="raw" data-y="지역" data-f="distinct" data-unit="곳"></b></li></ul>
+  <div class="lb"><i>02</i>라인별 정지 시간</div>
+  <h3><b data-from="raw" data-x="라인" data-y="${Y}" data-f="top"></b> 정지가 가장 김</h3>
+  <div class="ch" data-type="bar" data-top="5" data-from="raw" data-x="라인" data-y="${Y}" data-unit="분"></div>
+  <ul class="ul"><li>정지가 있었던 라인 <b data-from="raw" data-y="라인" data-f="distinct" data-unit="개"></b></li></ul>
  </div>
  <!-- 모양 [도넛 donut]: 전체 중 얼마나 차지하나 (6개 이하) -->
  <div class="card c">
-  <div class="lb"><i>03</i>제품별 비중</div>
-  <h3><b data-from="raw" data-x="제품" data-y="${Y}" data-f="top"></b> 매출 비중이 가장 큼</h3>
-  <div class="ch" data-type="donut" data-top="4" data-from="raw" data-x="제품" data-y="${Y}" data-unit="만원"></div>
-  <ul class="ul"><li>노트북 비중 <b data-from="raw" data-y="${Y}" data-where="제품=노트북" data-f="share"></b></li></ul>
+  <div class="lb"><i>03</i>원인별 비중</div>
+  <h3><b data-from="raw" data-x="원인" data-y="${Y}" data-f="top"></b> 비중이 가장 큼</h3>
+  <div class="ch" data-type="donut" data-top="4" data-from="raw" data-x="원인" data-y="${Y}" data-unit="분"></div>
+  <ul class="ul"><li>챔버 비중 <b data-from="raw" data-y="${Y}" data-where="원인=챔버" data-f="share"></b></li></ul>
  </div>
  <!-- 모양 [누적 막대 stack]: 항목마다 구성이 어떻게 다른가 (data-by로 나눔) -->
  <div class="card c wide">
-  <div class="lb"><i>04</i>제품별 판매 채널</div>
-  <h3>제품마다 어느 채널에서 팔렸나</h3>
-  <div class="ch" data-type="stack" data-from="raw" data-x="제품" data-by="채널" data-y="${Y}"></div>
-  <ul class="ul"><li>전체 매출 중 온라인 <b data-from="raw" data-y="${Y}" data-where="채널=온라인" data-f="share"></b></li></ul>
+  <div class="lb"><i>04</i>원인별 정비 구분</div>
+  <h3>원인마다 PM·BM 중 무엇이 많았나</h3>
+  <div class="ch" data-type="stack" data-from="raw" data-x="원인" data-by="정비구분" data-y="${Y}"></div>
+  <ul class="ul"><li>전체 정지 중 BM <b data-from="raw" data-y="${Y}" data-where="정비구분=BM" data-f="share"></b></li></ul>
  </div>
  <!-- 모양 [세로 막대 col]: 항목 12개 이하 비교, 계열 2개까지 -->
  <div class="card c">
-  <div class="lb"><i>05</i>분기별 매출</div>
-  <h3>분기별 매출</h3>
-  <div class="ch" data-type="col" data-from="raw" data-x="날짜" data-per="quarter" data-y="${Y}" data-unit="만원"></div>
-  <ul class="ul"><li>2분기 매출 <b data-from="raw" data-y="${Y}" data-where="날짜>=20260401" data-f="sum" data-unit="만원"></b></li></ul>
+  <div class="lb"><i>05</i>분기별 정지 시간</div>
+  <h3>분기별 정지 시간</h3>
+  <div class="ch" data-type="col" data-from="raw" data-x="날짜" data-per="quarter" data-y="${Y}" data-unit="분"></div>
+  <ul class="ul"><li>2분기 정지 <b data-from="raw" data-y="${Y}" data-where="날짜>=20260401" data-f="sum" data-unit="분"></b></li></ul>
  </div>
  <!-- 모양 [표 table]: 정확한 값을 찾아볼 때. 8행까지, 넘치면 "전체 n개 중 m개"가 자동으로 붙음 -->
  <div class="card c">
-  <div class="lb"><i>06</i>지역별 상세</div>
-  <h3>지역별 매출과 수량</h3>
-  <table class="tb" data-from="raw" data-x="지역" data-y="${Y},수량" data-sort="${Y}" data-top="5"></table>
+  <div class="lb"><i>06</i>라인별 상세</div>
+  <h3>라인별 정지 시간과 교체 부품</h3>
+  <table class="tb" data-from="raw" data-x="라인" data-y="${Y},교체부품(개)" data-sort="${Y}" data-top="5"></table>
  </div>
 </section>
 </main>`;
-const TOP=(p,n)=>`<div class="top"><b>2026년 상반기 판매 실적<i>영업기획팀</i></b><span>${p} / ${n}</span></div>`;
+const TOP=(p,n)=>`<div class="top"><b>2026년 상반기 설비 정지 현황<i>설비기술팀</i></b><span>${p} / ${n}</span></div>`;
 const PPTBODY=`${CSVBLK}
 <!-- ===== 모양 [대시보드 장]: 위 숫자 카드 4개 + 아래 그래프 칸 3개 ===== -->
 <section class="sl r3">
  ${TOP(1,2)}
- <div class="hd2"><div class="lb">판매 대시보드</div><h2>상반기 매출 <b data-from="raw" data-y="${Y}" data-f="sum" data-unit="만원"></b>, 지난달보다 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="chg"></b></h2></div>
+ <div class="hd2"><div class="lb">정지 대시보드</div><h2>상반기 총 정지 <b data-from="raw" data-y="${Y}" data-f="sum" data-unit="분"></b>, 지난달보다 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="chg"></b></h2></div>
  <div class="gd">
   <div class="kp">
-   <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="sum" data-unit="만원"></div><div class="kl">총매출</div></div>
-   <div class="k"><div class="kv" data-from="raw" data-f="rows" data-unit="건"></div><div class="kl">주문 건수</div></div>
-   <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="avg" data-unit="만원"></div><div class="kl">주문당 평균</div></div>
-   <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-where="채널=온라인" data-f="share"></div><div class="kl">온라인 비중</div></div>
+   <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="sum" data-unit="분"></div><div class="kl">총 정지 시간</div></div>
+   <div class="k"><div class="kv" data-from="raw" data-f="rows" data-unit="건"></div><div class="kl">정지 건수</div></div>
+   <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-f="avg" data-unit="분"></div><div class="kl">건당 평균</div></div>
+   <div class="k"><div class="kv" data-from="raw" data-y="${Y}" data-where="정비구분=BM" data-f="share"></div><div class="kl">BM 비중</div></div>
   </div>
   <div class="c">
-   <div class="lb"><i>01</i>월별 매출</div>
-   <h3>최고 매출 달: <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="top"></b></h3>
+   <div class="lb"><i>01</i>월별 정지 시간</div>
+   <h3>정지 최장 달: <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="top"></b></h3>
    <div class="cb">
-    <div class="ch" data-type="line" data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-unit="만원"></div>
-    <ul class="ul"><li>월평균 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="avg" data-unit="만원"></b></li></ul>
+    <div class="ch" data-type="line" data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-unit="분"></div>
+    <ul class="ul"><li>월평균 <b data-from="raw" data-x="날짜" data-per="month" data-y="${Y}" data-f="avg" data-unit="분"></b></li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>02</i>지역별 매출</div>
-   <h3><b data-from="raw" data-x="지역" data-y="${Y}" data-f="top"></b> 매출 1위</h3>
+   <div class="lb"><i>02</i>라인별 정지 시간</div>
+   <h3><b data-from="raw" data-x="라인" data-y="${Y}" data-f="top"></b> 정지 1위</h3>
    <div class="cb">
-    <div class="ch" data-type="bar" data-top="4" data-from="raw" data-x="지역" data-y="${Y}" data-unit="만원"></div>
-    <ul class="ul"><li>매출 있는 지역 <b data-from="raw" data-y="지역" data-f="distinct" data-unit="곳"></b></li></ul>
+    <div class="ch" data-type="bar" data-top="4" data-from="raw" data-x="라인" data-y="${Y}" data-unit="분"></div>
+    <ul class="ul"><li>정지 있었던 라인 <b data-from="raw" data-y="라인" data-f="distinct" data-unit="개"></b></li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>03</i>제품별 비중</div>
-   <h3><b data-from="raw" data-x="제품" data-y="${Y}" data-f="top"></b> 비중이 가장 큼</h3>
+   <div class="lb"><i>03</i>원인별 비중</div>
+   <h3><b data-from="raw" data-x="원인" data-y="${Y}" data-f="top"></b> 비중이 가장 큼</h3>
    <div class="cb">
-    <div class="ch" data-type="donut" data-top="3" data-from="raw" data-x="제품" data-y="${Y}" data-unit="만원"></div>
-    <ul class="ul"><li>노트북 <b data-from="raw" data-y="${Y}" data-where="제품=노트북" data-f="share"></b></li></ul>
+    <div class="ch" data-type="donut" data-top="3" data-from="raw" data-x="원인" data-y="${Y}" data-unit="분"></div>
+    <ul class="ul"><li>챔버 <b data-from="raw" data-y="${Y}" data-where="원인=챔버" data-f="share"></b></li></ul>
    </div>
   </div>
  </div>
@@ -263,22 +263,22 @@ const PPTBODY=`${CSVBLK}
 <!-- ===== 모양 [2칸 장]: 그래프 두 개, 또는 그래프 + 표를 나란히 ===== -->
 <section class="sl r3">
  ${TOP(2,2)}
- <div class="hd2"><div class="lb">세부</div><h2>제품별 판매 채널과 지역별 상세</h2></div>
+ <div class="hd2"><div class="lb">세부</div><h2>원인별 정비 구분과 라인별 상세</h2></div>
  <div class="g2">
   <div class="c">
-   <div class="lb"><i>04</i>제품별 판매 채널</div>
-   <h3>전체 매출 중 온라인 <b data-from="raw" data-y="${Y}" data-where="채널=온라인" data-f="share"></b></h3>
+   <div class="lb"><i>04</i>원인별 정비 구분</div>
+   <h3>전체 정지 중 BM <b data-from="raw" data-y="${Y}" data-where="정비구분=BM" data-f="share"></b></h3>
    <div class="cb">
-    <div class="ch" data-type="stack" data-from="raw" data-x="제품" data-by="채널" data-y="${Y}"></div>
-    <ul class="ul"><li>막대 하나 = 제품 하나, 색 = 판매 채널</li></ul>
+    <div class="ch" data-type="stack" data-from="raw" data-x="원인" data-by="정비구분" data-y="${Y}"></div>
+    <ul class="ul"><li>막대 하나 = 원인 하나, 색 = 정비 구분</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>05</i>지역별 상세</div>
-   <h3>매출 상위 지역</h3>
+   <div class="lb"><i>05</i>라인별 상세</div>
+   <h3>정지 상위 라인</h3>
    <div class="cb">
-    <table class="tb" data-from="raw" data-x="지역" data-y="${Y},수량" data-sort="${Y}" data-top="6"></table>
-    <ul class="ul"><li>매출 순으로 정렬</li></ul>
+    <table class="tb" data-from="raw" data-x="라인" data-y="${Y},교체부품(개)" data-sort="${Y}" data-top="6"></table>
+    <ul class="ul"><li>정지 시간 순으로 정렬</li></ul>
    </div>
   </div>
  </div>
@@ -290,7 +290,7 @@ const MODES={
   dppt:{f:'ppt',label:'그래프 대시보드',desc:'엑셀·CSV 표를 주면 숫자 카드 4개 + 그래프 3개 장으로. 계산은 대시보드가 해요',ico:'dppt',n:6,h:1500,
     steps:`4. **장 고르기**: 템플릿에는 모양 2가지가 한 장씩 있다. [대시보드 장] = 숫자 카드 4개 + 그래프 칸 3개, [2칸 장] = 그래프 2개 또는 그래프 + 표. 첫 장은 [대시보드 장], 질문이 더 있으면 [2칸 장]을 복사해 붙인다. 전체 3장 이하.
 5. 장마다 \`.hd2\`의 \`h2\`에 그 장의 결론 한 문장, 칸마다 \`.lb\` 라벨(\`<i>번호</i>\` + 주제어) → \`h3\` 한 줄 → \`.cb\`(그래프나 표 1개 + 글머리표 1개). [대시보드 장]의 숫자 카드는 꼭 4개, 그래프 칸은 꼭 3개. 쪽 번호(\`.top\`의 \`1 / 2\`)를 전체 장 수에 맞춘다. 인쇄(PDF로 저장)하면 한 장이 한 쪽이 된다.`}};
-const tplOf=(mode,md)=>E.page(md,{mode:MODES[mode].f,title:'2026년 상반기 판매 대시보드',body:MODES[mode].f==='ppt'?PPTBODY:WEBBODY,css:DCSS,js:[DATAJS]});
+const tplOf=(mode,md)=>E.page(md,{mode:MODES[mode].f,title:'2026년 상반기 설비 정지 대시보드',body:MODES[mode].f==='ppt'?PPTBODY:WEBBODY,css:DCSS,js:[DATAJS]});
 const yq=s=>'"'+String(s).replace(/\s+/g,' ').trim().slice(0,1000).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
 function skillOf(mode,d,id){const M=MODES[mode];const slug=('dash-'+String(id).replace(/^my:/,'my-')+'-'+M.f).toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').slice(0,64).replace(/^-|-$/g,'');
   return {slug,text:`---
@@ -392,7 +392,7 @@ ${M.steps}
 
 ## 완성 템플릿 (이 파일 전체를 복사해서 원본 표·열 이름·글만 바꾼다)
 
-템플릿 속 판매 데이터는 모양을 보여 주는 견본이다. 내용은 쓰지 않는다.
+템플릿 속 설비 정지 데이터는 모양을 보여 주는 견본이다. 내용은 쓰지 않는다.
 
 \`\`\`\`html
 ${tplOf(mode,d.md)}

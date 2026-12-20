@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="aurora-20261220">
+<meta name="build" content="fab-20261220">
 <title>DESIGN.md 스튜디오</title>
 <meta name="claude:search" content="보고서·데이터 리포트용 DESIGN.md(IBM Carbon, SAP, Oracle, Coinbase, Al Jazeera, Cohere, Stripe, ClickHouse, PostHog, NVIDIA, Airtable 스타일)를 고르고 엑셀·파워포인트·PDF·CSV 파일을 첨부하면 그 규칙대로 촘촘한 보고서 슬라이드와 웹 리포트를 렌더링하는 도구. 첫 화면에서 보고서 PPT나 웹 리포트를 먼저 고르고 들어감. .pptx, .html로 받거나 HTML을 복사할 수 있고, 직접 가진 DESIGN.md도 적용됨. 내 프로젝트에서 색·서체를 골라 디자인을 만들고, 공개 갤러리에서 130여 개 DESIGN.md를 미리 보고 가져올 수 있음. 보고서 생성기, 데이터 리포트 빌더, 디자인 토큰 렌더러와 비슷함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2753,39 +2753,39 @@ $('ai').onclick=async()=>{
 
 /* 디자인 + 템플릿 → 스킬: 고른 DESIGN.md, 고른 템플릿(디자인이 입혀진 완성 HTML), 쓰는 법을 SKILL.md 하나로 묶음.
    AI 없이 브라우저에서 글을 이어 붙이기만 하므로, 미리 만들어 둔 파일과 결과가 똑같음 */
-const SKSAMPLE=`# [교육 결과] 사내 데이터 교육 3개월 운영 결과
-교육기획팀 · 3개 과정, 수강생 180명
+const SKSAMPLE=`# [설비 결과] CVD 설비 3개월 가동률 개선 결과
+설비기술팀 · CVD 3개 라인, 설비 180대
 
-## [요약] 수료율 92%, 현업 적용 과제 41건
-! 92% | 수료율
-! 41건 | 현업 적용 과제
-! 4.6 | 만족도(5점)
-- 적용 과제 중 **12건**은 부서 표준 업무로 채택
+## [요약] 가동률 92%, 예지 알람 41건
+! 92% | 설비 가동률
+! 41건 | 예지 알람
+! 4.6 | 건전성 지수(5점)
+- 예지 알람 중 **12건**은 표준 PM 항목으로 채택
 
-## [배경] 엑셀 수작업으로 보고서 1건에 평균 6시간
-- 부서별 데이터가 흩어져 있어 취합에만 반나절
-- 기존 교육은 이론 위주라 현업 적용이 거의 없음
-> 배운 날 바로 내 업무에 써 보는 실습형 교육으로 바꿈
+## [배경] 비계획 정지로 설비 1대당 월 평균 6시간 손실
+- 설비별 로그가 흩어져 있어 원인 분석에만 반나절
+- 기존 PM은 주기 위주라 고장 전 징후를 놓침
+> 센서 데이터로 고장 징후를 미리 보는 예지보전으로 바꿈
 
-## [만족도] 데이터 분석 과정 만족도가 4.8로 가장 높음
-bar: 데이터 분석=4.8, 업무 자동화=4.5, 시각화=4.4, 기존 이론 교육=3.5
-- 실습 비중이 클수록 만족도가 높음
+## [건전성] CVD 1라인 건전성 지수가 4.8로 가장 높음
+bar: CVD 1라인=4.8, CVD 2라인=4.5, CVD 3라인=4.4, 타 공정 평균=3.5
+- 예지 정비 비중이 클수록 지수가 높음
 
-## [부서별] 영업지원팀이 적용 과제 16건으로 가장 많음
-| 부서 | 수강 | 수료 | 적용 과제 |
+## [설비군별] PECVD가 예지 알람 16건으로 가장 많음
+| 설비군 | 설비 | 가동 | 예지 알람 |
 | --- | --- | --- | --- |
-| 영업지원팀 | 62 | 58 | 16 |
-| 생산관리팀 | 70 | 64 | 15 |
-| 재무팀 | 48 | 44 | 10 |
-- 미수료 14명은 대부분 교대 근무로 출석 부족
+| PECVD | 62 | 58 | 16 |
+| LPCVD | 70 | 64 | 15 |
+| ALD | 48 | 44 | 10 |
+- 비가동 14대는 대부분 정기 PM 중
 
-## [방법] 4단계 실습으로 내 과제를 직접 자동화
-flow: 과제 선정: 부서장과 1건 확정 > 데이터 정리: 원본 취합 > 자동화 실습: 멘토 1:1 > 발표·적용: 결과 공유회
-- 과정당 주 1회, 6주 진행
+## [방법] 4단계로 고장 징후를 미리 잡아 조치
+flow: 센서 수집: 핵심 센서 18개 > 이상 감지: 모델이 징후 탐지 > 알람 발송: 담당자 즉시 통보 > 선제 정비: 정지 전 부품 교체
+- 설비당 1분 단위로 상시 감시
 
-## [변화] 보고서 작성이 수작업에서 자동 갱신으로
-compare: AS-IS=엑셀 수작업 취합; 보고서 1건 6시간 | TO-BE=데이터 자동 취합; 클릭 한 번으로 갱신
-timeline: 1월=전 부서 과정 개설 | 2월=사내 강사 10명 양성 | 3월=적용 사례집 발간
+## [변화] 정비가 고장 후 수리에서 사전 조치로
+compare: AS-IS=고장 후 수리; 설비당 월 6시간 정지 | TO-BE=징후 감지 후 조치; 정지 시간 34% 감소
+timeline: 1월=Etch·CMP 확대 적용 | 2월=엔지니어 10명 교육 | 3월=표준 정비 기준 개정
 `;
 const Q4CSS=`body{margin:0;background:#1c1c1c;font-family:var(--bf);padding:16px;display:grid;gap:16px}
 .sl{aspect-ratio:16/9;container-type:inline-size;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr;word-break:keep-all;overflow-wrap:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2840,43 +2840,43 @@ const Q4CSS=`body{margin:0;background:#1c1c1c;font-family:var(--bf);padding:16px
 const Q4BODY=`
 <!-- ===== 1쪽: 칸 4개 ===== -->
 <section class="sl">
- <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>1 / 3</span></div>
+ <div class="top"><b>CVD 설비 가동률 개선 결과<i>설비기술팀</i></b><span>1 / 3</span></div>
  <div class="g4">
   <div class="c">
    <div class="lb"><i>01</i>요약</div>
-   <h3>3개월 운영으로 수료율 92%, 현업 적용 과제 41건</h3>
+   <h3>3개월 운영으로 가동률 92%, 예지 알람 41건</h3>
    <div class="cb">
-    <div class="kp"><div class="k"><div class="kv">92%</div><div class="kl">수료율</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div></div>
-    <ul class="ul"><li>3개 과정, 수강생 180명</li><li>적용 과제 중 <b>12건</b>은 부서 표준 업무로 채택</li></ul>
+    <div class="kp"><div class="k"><div class="kv">92%</div><div class="kl">설비 가동률</div></div><div class="k"><div class="kv">41건</div><div class="kl">예지 알람</div></div><div class="k"><div class="kv">4.6</div><div class="kl">건전성 지수(5점)</div></div></div>
+    <ul class="ul"><li>CVD 3개 라인, 설비 180대</li><li>예지 알람 중 <b>12건</b>은 표준 PM 항목으로 채택</li></ul>
    </div>
   </div>
   <div class="c">
    <div class="lb"><i>02</i>배경</div>
-   <h3>엑셀 수작업 의존으로 보고서 1건에 평균 6시간</h3>
+   <h3>비계획 정지로 설비 1대당 월 평균 6시간 손실</h3>
    <div class="cb">
-    <ul class="ul"><li>부서별 데이터가 흩어져 있어 취합에만 반나절</li><li>기존 교육은 이론 위주라 현업 적용이 거의 없음</li></ul>
-    <p class="q">배운 날 바로 내 업무에 써 보는 실습형 교육으로 바꿈</p>
+    <ul class="ul"><li>설비별 로그가 흩어져 있어 원인 분석에만 반나절</li><li>기존 PM은 주기 위주라 고장 전 징후를 놓침</li></ul>
+    <p class="q">센서 데이터로 고장 징후를 미리 보는 예지보전으로 바꿈</p>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>03</i>진행 방식</div>
-   <h3>4단계 실습으로 내 과제를 직접 자동화</h3>
+   <div class="lb"><i>03</i>운영 방식</div>
+   <h3>4단계로 고장 징후를 미리 잡아 조치</h3>
    <div class="cb">
-    <div class="fl"><div class="fs"><em>1</em><b>과제 선정</b><small>부서장과 1건 확정</small></div><div class="fs"><em>2</em><b>데이터 정리</b><small>원본 취합·정제</small></div><div class="fs"><em>3</em><b>자동화 실습</b><small>멘토 1:1 지원</small></div><div class="fs"><em>4</em><b>발표·적용</b><small>결과 공유회</small></div></div>
-    <ul class="ul"><li>과정당 주 1회, 6주 진행</li></ul>
+    <div class="fl"><div class="fs"><em>1</em><b>센서 수집</b><small>핵심 센서 18개</small></div><div class="fs"><em>2</em><b>이상 감지</b><small>모델이 징후 탐지</small></div><div class="fs"><em>3</em><b>알람 발송</b><small>담당자 즉시 통보</small></div><div class="fs"><em>4</em><b>선제 정비</b><small>정지 전 부품 교체</small></div></div>
+    <ul class="ul"><li>설비당 1분 단위로 상시 감시</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>04</i>과정별 만족도</div>
-   <h3>데이터 분석 과정 만족도가 4.8로 가장 높음</h3>
+   <div class="lb"><i>04</i>라인별 건전성</div>
+   <h3>CVD 1라인 건전성 지수가 4.8로 가장 높음</h3>
    <div class="cb two">
     <div class="br">
-     <div class="bw"><span>데이터 분석</span><div class="bt"><div class="bf" style="width:100%"></div></div><b>4.8</b></div>
-     <div class="bw"><span>업무 자동화</span><div class="bt"><div class="bf" style="width:94%"></div></div><b>4.5</b></div>
-     <div class="bw"><span>시각화</span><div class="bt"><div class="bf" style="width:92%"></div></div><b>4.4</b></div>
-     <div class="bw"><span>기존 이론 교육</span><div class="bt"><div class="bf dim" style="width:73%"></div></div><b>3.5</b></div>
+     <div class="bw"><span>CVD 1라인</span><div class="bt"><div class="bf" style="width:100%"></div></div><b>4.8</b></div>
+     <div class="bw"><span>CVD 2라인</span><div class="bt"><div class="bf" style="width:94%"></div></div><b>4.5</b></div>
+     <div class="bw"><span>CVD 3라인</span><div class="bt"><div class="bf" style="width:92%"></div></div><b>4.4</b></div>
+     <div class="bw"><span>타 공정 평균</span><div class="bt"><div class="bf dim" style="width:73%"></div></div><b>3.5</b></div>
     </div>
-    <ul class="ul"><li>실습 비중이 클수록 만족도가 높음</li></ul>
+    <ul class="ul"><li>예지 정비 비중이 클수록 지수가 높음</li></ul>
    </div>
   </div>
  </div>
@@ -2884,38 +2884,38 @@ const Q4BODY=`
 
 <!-- ===== 2쪽: 칸 4개 (그림 칸, 두 칸 높이 칸 예시 포함) ===== -->
 <section class="sl">
- <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>2 / 3</span></div>
+ <div class="top"><b>CVD 설비 가동률 개선 결과<i>설비기술팀</i></b><span>2 / 3</span></div>
  <div class="g4">
   <div class="c">
-   <div class="lb"><i>05</i>부서별 결과</div>
-   <h3>영업지원팀이 적용 과제 16건으로 가장 많음</h3>
+   <div class="lb"><i>05</i>설비군별 결과</div>
+   <h3>PECVD가 예지 알람 16건으로 가장 많음</h3>
    <div class="cb">
-    <table class="tb"><thead><tr><th>부서</th><th>수강</th><th>수료</th><th>적용 과제</th></tr></thead><tbody><tr><td>영업지원팀</td><td>62</td><td>58</td><td>16</td></tr><tr><td>생산관리팀</td><td>70</td><td>64</td><td>15</td></tr><tr><td>재무팀</td><td>48</td><td>44</td><td>10</td></tr></tbody></table>
-    <ul class="ul"><li>미수료 14명은 대부분 교대 근무로 출석 부족</li></ul>
+    <table class="tb"><thead><tr><th>설비군</th><th>설비</th><th>가동</th><th>예지 알람</th></tr></thead><tbody><tr><td>PECVD</td><td>62</td><td>58</td><td>16</td></tr><tr><td>LPCVD</td><td>70</td><td>64</td><td>15</td></tr><tr><td>ALD</td><td>48</td><td>44</td><td>10</td></tr></tbody></table>
+    <ul class="ul"><li>비가동 14대는 대부분 정기 PM 중</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>06</i>업무 변화</div>
-   <h3>보고서 작성이 수작업에서 자동 갱신으로 바뀜</h3>
+   <div class="lb"><i>06</i>정비 변화</div>
+   <h3>정비가 고장 후 수리에서 사전 조치로 바뀜</h3>
    <div class="cb">
-    <div class="cm"><div><h4>AS-IS</h4><ul class="ul"><li>엑셀 수작업 취합</li><li>보고서 1건 6시간</li></ul></div><div class="to"><h4>TO-BE</h4><ul class="ul"><li>데이터 자동 취합</li><li>클릭 한 번으로 갱신</li></ul></div></div>
-    <ul class="ul"><li>반복 보고서는 담당자 확인만 하면 끝</li></ul>
+    <div class="cm"><div><h4>AS-IS</h4><ul class="ul"><li>고장 후 수리</li><li>설비당 월 6시간 정지</li></ul></div><div class="to"><h4>TO-BE</h4><ul class="ul"><li>징후 감지 후 조치</li><li>정지 시간 34% 감소</li></ul></div></div>
+    <ul class="ul"><li>정비 일정은 알람 기준으로 자동 편성</li></ul>
    </div>
   </div>
   <div class="c">
    <div class="lb"><i>07</i>다음 단계</div>
-   <h3>상반기에 전 부서로 넓히고 사내 강사를 키움</h3>
+   <h3>상반기에 전 공정으로 넓히고 운영 인력을 키움</h3>
    <div class="cb">
-    <div class="tl"><div><em>1월</em>전 부서 과정 개설</div><div><em>2월</em>사내 강사 10명 양성</div><div><em>3월</em>적용 사례집 발간</div></div>
-    <ul class="ul"><li>교대 근무자용 녹화 강의 추가</li></ul>
+    <div class="tl"><div><em>1월</em>Etch·CMP 확대 적용</div><div><em>2월</em>엔지니어 10명 교육</div><div><em>3월</em>표준 정비 기준 개정</div></div>
+    <ul class="ul"><li>야간 교대조 알람 대응 절차 추가</li></ul>
    </div>
   </div>
   <div class="c">
    <div class="lb"><i>08</i>결론</div>
-   <h3>실습형 교육이 현업 성과로 이어짐을 확인</h3>
+   <h3>예지보전이 가동률 향상으로 이어짐을 확인</h3>
    <div class="cb">
-    <p class="q">전 부서 확대와 사내 강사 양성을 위해 상반기 예산 승인을 요청드립니다</p>
-    <ul class="ul"><li>요청: 강사 양성 과정 운영비</li></ul>
+    <p class="q">전 공정 확대와 센서 추가 설치를 위해 상반기 예산 승인을 요청드립니다</p>
+    <ul class="ul"><li>요청: 센서 추가 설치비</li></ul>
    </div>
   </div>
  </div>
@@ -2923,38 +2923,38 @@ const Q4BODY=`
 
 <!-- ===== 3쪽: 그래프 칸 예시 (class="ch" 한 줄에 숫자만 쓰면 디자인에 맞게 그려짐) ===== -->
 <section class="sl">
- <div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>3 / 3</span></div>
+ <div class="top"><b>CVD 설비 가동률 개선 결과<i>설비기술팀</i></b><span>3 / 3</span></div>
  <div class="g4">
   <div class="c">
    <div class="lb"><i>09</i>월별 추이</div>
-   <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
+   <h3>예지 알람이 6개월 만에 3배로 늘어남</h3>
    <div class="cb">
-    <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
-    <ul class="ul"><li>11월부터 표준 채택이 빠르게 늘어남</li></ul>
+    <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="예지 알람:4,6,7,9,11,12|선제 조치:0,1,1,2,3,5"></div>
+    <ul class="ul"><li>11월부터 선제 조치가 빠르게 늘어남</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>10</i>부서별 비중</div>
-   <h3>수강생의 34%가 생산관리팀</h3>
+   <div class="lb"><i>10</i>설비군별 비중</div>
+   <h3>대상 설비의 34%가 LPCVD</h3>
    <div class="cb">
-    <div class="ch" data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
-    <ul class="ul"><li>생산관리팀과 영업지원팀이 64%</li></ul>
+    <div class="ch" data-type="donut" data-unit="대" data-top="4" data-x="LPCVD,PECVD,ALD,Etch,CMP,Implant" data-s="70,62,48,12,8,5"></div>
+    <ul class="ul"><li>LPCVD와 PECVD가 64%</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>11</i>과제 주제</div>
-   <h3>보고서 자동화 과제가 14건으로 가장 많음</h3>
+   <div class="lb"><i>11</i>알람 원인</div>
+   <h3>챔버 압력 알람이 14건으로 가장 많음</h3>
    <div class="cb">
-    <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"></div>
-    <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+    <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="챔버 압력" data-x="챔버 압력,RF 파워,가스 유량,히터 온도,진공 펌프,로봇 반송,냉각수,배기" data-s="14,9,7,4,3,2,1,1"></div>
+    <ul class="ul"><li>상위 3개 원인이 30건</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>12</i>과정 구성</div>
-   <h3>데이터 분석 과정은 실습이 70%</h3>
+   <div class="lb"><i>12</i>정비 구성</div>
+   <h3>CVD 1라인은 정비의 70%가 예지 정비</h3>
    <div class="cb">
-    <div class="ch" data-type="stack" data-x="데이터 분석,업무 자동화,기존 이론 교육" data-s="실습:70,60,10|이론:20,30,80|발표:10,10,10"></div>
-    <ul class="ul"><li>기존 교육은 이론이 80%</li></ul>
+    <div class="ch" data-type="stack" data-x="CVD 1라인,CVD 2라인,타 공정 평균" data-s="예지 정비:70,60,10|고장 수리:20,30,80|기타:10,10,10"></div>
+    <ul class="ul"><li>타 공정은 고장 수리가 80%</li></ul>
    </div>
   </div>
  </div>
@@ -3043,7 +3043,7 @@ const Q4FIT=`function fitAll(){document.querySelectorAll('.c').forEach(c=>{let l
 addEventListener('load',fitAll);addEventListener('resize',fitAll);addEventListener('beforeprint',fitAll);document.fonts&&document.fonts.ready.then(fitAll);`;
 function q4HTML(md){const T=tokens(md);
   const links=fontHrefs(T).concat('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap').map(h=>`<link rel="stylesheet" href="${h}">`).join('\n');
-  return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사내 데이터 교육 운영 결과</title>\n${links}\n<style>\n:root{${vars(T)}}\n*{box-sizing:border-box}\n${Q4CSS}\n${CHCSS}\n</style></head><body>\n${Q4BODY}\n<script>\n${Q4FIT}\n<\/script>\n<script>\n${CHJS}\n<\/script>\n</body></html>`}
+  return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CVD 설비 가동률 개선 결과</title>\n${links}\n<style>\n:root{${vars(T)}}\n*{box-sizing:border-box}\n${Q4CSS}\n${CHCSS}\n</style></head><body>\n${Q4BODY}\n<script>\n${Q4FIT}\n<\/script>\n<script>\n${CHJS}\n<\/script>\n</body></html>`}
 const SKFMT=`## 내용 형식 (스튜디오로 .pptx를 만들 때만)
 
 \`\`\`
@@ -3061,11 +3061,11 @@ timeline: 1월=내용 | 3월=내용
 compare: AS-IS=a; b | TO-BE=c; d
 \`\`\``;
 const CHEX=[
- {lb:'월별 추이',h:'적용 과제가 6개월 만에 3배로 늘어남',ch:'data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"',li:['11월부터 표준 채택이 빠르게 늘어남','12월 적용 과제 12건, 표준 채택 5건']},
- {lb:'과제 주제',h:'보고서 자동화 과제가 14건으로 가장 많음',ch:'data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"',li:['주제 8개 중 상위 5개만 보이고 나머지는 "기타"로 묶임']},
- {lb:'부서별 비중',h:'수강생의 34%가 생산관리팀',ch:'data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"',li:['생산관리팀과 영업지원팀이 64%']},
- {lb:'과정별 만족도',h:'데이터 분석 과정이 4.8로 가장 높음',ch:'data-type="col" data-hl="데이터 분석" data-x="데이터 분석,업무 자동화,시각화,기존 이론 교육" data-s="4.8,4.5,4.4,3.5"',li:['실습 비중이 클수록 만족도가 높음']},
- {lb:'과정 구성',h:'데이터 분석 과정은 실습이 70%',ch:'data-type="stack" data-x="데이터 분석,업무 자동화,기존 이론 교육" data-s="실습:70,60,10|이론:20,30,80|발표:10,10,10"',li:['기존 교육은 이론이 80%']}];
+ {lb:'월별 추이',h:'예지 알람이 6개월 만에 3배로 늘어남',ch:'data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="예지 알람:4,6,7,9,11,12|선제 조치:0,1,1,2,3,5"',li:['11월부터 선제 조치가 빠르게 늘어남','12월 예지 알람 12건, 선제 조치 5건']},
+ {lb:'알람 원인',h:'챔버 압력 알람이 14건으로 가장 많음',ch:'data-type="bar" data-top="5" data-unit="건" data-hl="챔버 압력" data-x="챔버 압력,RF 파워,가스 유량,히터 온도,진공 펌프,로봇 반송,냉각수,배기" data-s="14,9,7,4,3,2,1,1"',li:['원인 8개 중 상위 5개만 보이고 나머지는 "기타"로 묶임']},
+ {lb:'설비군별 비중',h:'대상 설비의 34%가 LPCVD',ch:'data-type="donut" data-unit="대" data-top="4" data-x="LPCVD,PECVD,ALD,Etch,CMP,Implant" data-s="70,62,48,12,8,5"',li:['LPCVD와 PECVD가 64%']},
+ {lb:'라인별 건전성',h:'CVD 1라인 건전성 지수가 4.8로 가장 높음',ch:'data-type="col" data-hl="CVD 1라인" data-x="CVD 1라인,CVD 2라인,CVD 3라인,타 공정 평균" data-s="4.8,4.5,4.4,3.5"',li:['예지 정비 비중이 클수록 지수가 높음']},
+ {lb:'정비 구성',h:'CVD 1라인은 정비의 70%가 예지 정비',ch:'data-type="stack" data-x="CVD 1라인,CVD 2라인,타 공정 평균" data-s="예지 정비:70,60,10|고장 수리:20,30,80|기타:10,10,10"',li:['타 공정은 고장 수리가 80%']}];
 /* 1장 1주제·웹 템플릿에 그래프 예시 장(섹션)과 그래프 스크립트를 붙임 */
 function addCharts(html,kind){const ulc=(html.match(/<ul class="(ul[^"]*)"/)||[,'ul'])[1];
   html=html.replace('</style>',CHCSS+'</style>');
@@ -3085,7 +3085,7 @@ const SKCHART=`## 그래프 (표·숫자가 많을 때)
 **그래프는 직접 그리지 않는다.** SVG·그림·CSS로 그리지 말고, 아래처럼 \`<div class="ch">\` 한 줄에 숫자만 쓴다. 템플릿 안 스크립트가 디자인 색으로 그리고, 정렬·비율(%)·합계·"기타" 묶기도 알아서 한다.
 
 \`\`\`html
-<div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월" data-s="적용 과제:4,6,7|표준 채택:0,1,1"></div>
+<div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월" data-s="예지 알람:4,6,7|선제 조치:0,1,1"></div>
 \`\`\`
 
 | 속성 | 쓰는 법 |
@@ -3107,7 +3107,7 @@ const SKCHART=`## 그래프 (표·숫자가 많을 때)
 | 항목이 6개 이상이거나 이름이 긴 비교, 순위 | \`bar\` (가로 막대, \`data-sort="desc"\`) |
 | 시간에 따른 변화 (월·주·연도), 계열 4개까지 | \`line\` (꺾은선) |
 | 전체 중 비중 | \`donut\` (6조각이 넘으면 \`data-top="5"\`) |
-| 그룹마다 구성비 (과정별 이론·실습 비율 등) | \`stack\` (100% 누적 막대) |
+| 그룹마다 구성비 (라인별 예지·고장 정비 비율 등) | \`stack\` (100% 누적 막대) |
 | 숫자 1~3개만 강조 | 그래프 대신 수치 카드 |
 
 **데이터가 많을 때**
@@ -3155,29 +3155,29 @@ const PXCSS=`.sl.r3{grid-template-rows:auto auto 1fr}
 .e{display:contents}
 .e .kv{font-size:2.5em;white-space:nowrap}
 .e h4{margin:0;color:var(--ink);font-size:1.05em}.e p{margin:.15em 0 0;color:var(--mu)}`;
-const TOPB=(p,n)=>`<div class="top"><b>사내 데이터 교육 운영 결과<i>교육기획팀</i></b><span>${p} / ${n}</span></div>`;
+const TOPB=(p,n)=>`<div class="top"><b>CVD 설비 가동률 개선 결과<i>설비기술팀</i></b><span>${p} / ${n}</span></div>`;
 const H2BODY=`
 <!-- ===== 1쪽: 두 가지를 나란히 비교 (A는 기본, B는 class="c hi"로 강조) ===== -->
 <section class="sl r3">
  ${TOPB(1,2)}
- <div class="hd2"><div class="lb">비교</div><h2>실습형으로 바꾸자 만족도가 3.5에서 4.6으로 오름</h2></div>
+ <div class="hd2"><div class="lb">비교</div><h2>예지보전으로 바꾸자 건전성 지수가 3.5에서 4.6으로 오름</h2></div>
  <div class="g2">
   <div class="c">
-   <div class="lb"><i>A</i>기존 이론 교육</div>
-   <h3>강의 위주라 현업 적용이 거의 없음</h3>
+   <div class="lb"><i>A</i>기존 주기 정비</div>
+   <h3>정해진 주기로만 점검해 고장을 놓침</h3>
    <div class="cb">
-    <div class="kp"><div class="k"><div class="kv">3.5</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">2건</div><div class="kl">현업 적용 과제</div></div></div>
-    <ul class="ul"><li>하루 8시간 강의, 실습 10%</li><li>배운 내용을 업무에 옮기기 어려움</li></ul>
-    <div class="ch" data-type="donut" data-unit="시간" data-x="이론,실습" data-s="43,5"></div>
+    <div class="kp"><div class="k"><div class="kv">3.5</div><div class="kl">건전성 지수(5점)</div></div><div class="k"><div class="kv">2건</div><div class="kl">예지 알람</div></div></div>
+    <ul class="ul"><li>월 1회 정기 점검, 예지 정비 10%</li><li>점검 사이에 생긴 이상은 알 수 없음</li></ul>
+    <div class="ch" data-type="donut" data-unit="시간" data-x="고장 수리,예지 정비" data-s="43,5"></div>
    </div>
   </div>
   <div class="c hi">
-   <div class="lb"><i>B</i>실습형 교육</div>
-   <h3>내 과제를 들고 와서 직접 자동화</h3>
+   <div class="lb"><i>B</i>예지보전</div>
+   <h3>센서 징후로 고장 전에 조치</h3>
    <div class="cb">
-    <div class="kp"><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div></div>
-    <ul class="ul"><li>주 1회 6주, 실습 70%</li><li>멘토 1명이 수강생 10명 담당</li></ul>
-    <div class="ch" data-type="donut" data-unit="시간" data-x="실습,이론" data-s="21,9"></div>
+    <div class="kp"><div class="k"><div class="kv">4.6</div><div class="kl">건전성 지수(5점)</div></div><div class="k"><div class="kv">41건</div><div class="kl">예지 알람</div></div></div>
+    <ul class="ul"><li>1분 단위 상시 감시, 예지 정비 70%</li><li>엔지니어 1명이 설비 10대 담당</li></ul>
+    <div class="ch" data-type="donut" data-unit="시간" data-x="예지 정비,고장 수리" data-s="21,9"></div>
    </div>
   </div>
  </div>
@@ -3186,22 +3186,22 @@ const H2BODY=`
 <!-- ===== 2쪽: 그래프 두 개 나란히 ===== -->
 <section class="sl r3">
  ${TOPB(2,2)}
- <div class="hd2"><div class="lb">과정별 비교</div><h2>실습 비중이 클수록 만족도가 높음</h2></div>
+ <div class="hd2"><div class="lb">라인별 비교</div><h2>예지 정비 비중이 클수록 지수가 높음</h2></div>
  <div class="g2">
   <div class="c">
-   <div class="lb"><i>A</i>만족도</div>
-   <h3>데이터 분석 과정이 4.8로 가장 높음</h3>
+   <div class="lb"><i>A</i>건전성</div>
+   <h3>CVD 1라인 건전성 지수가 4.8로 가장 높음</h3>
    <div class="cb">
-    <div class="ch" data-type="col" data-hl="데이터 분석" data-x="데이터 분석,업무 자동화,시각화,기존 이론 교육" data-s="4.8,4.5,4.4,3.5"></div>
-    <ul class="ul"><li>기존 이론 교육은 3.5</li></ul>
+    <div class="ch" data-type="col" data-hl="CVD 1라인" data-x="CVD 1라인,CVD 2라인,CVD 3라인,타 공정 평균" data-s="4.8,4.5,4.4,3.5"></div>
+    <ul class="ul"><li>타 공정 평균은 3.5</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>B</i>수업 구성</div>
-   <h3>데이터 분석 과정은 실습이 70%</h3>
+   <div class="lb"><i>B</i>정비 구성</div>
+   <h3>CVD 1라인은 정비의 70%가 예지 정비</h3>
    <div class="cb">
-    <div class="ch" data-type="stack" data-x="데이터 분석,업무 자동화,기존 이론 교육" data-s="실습:70,60,10|이론:20,30,80|발표:10,10,10"></div>
-    <ul class="ul"><li>기존 교육은 이론이 80%</li></ul>
+    <div class="ch" data-type="stack" data-x="CVD 1라인,CVD 2라인,타 공정 평균" data-s="예지 정비:70,60,10|고장 수리:20,30,80|기타:10,10,10"></div>
+    <ul class="ul"><li>타 공정은 고장 수리가 80%</li></ul>
    </div>
   </div>
  </div>
@@ -3211,31 +3211,31 @@ const DASHBODY=`
 <!-- ===== 대시보드 한 장: 위 수치 카드 4개 + 아래 그래프 칸 3개 ===== -->
 <section class="sl r3">
  ${TOPB(1,1)}
- <div class="hd2"><div class="lb">대시보드</div><h2>3개월 운영 핵심 지표</h2></div>
+ <div class="hd2"><div class="lb">대시보드</div><h2>3개월 가동 핵심 지표</h2></div>
  <div class="gd">
-  <div class="kp"><div class="k"><div class="kv">92%</div><div class="kl">수료율</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">180명</div><div class="kl">수강생</div></div></div>
+  <div class="kp"><div class="k"><div class="kv">92%</div><div class="kl">설비 가동률</div></div><div class="k"><div class="kv">41건</div><div class="kl">예지 알람</div></div><div class="k"><div class="kv">4.6</div><div class="kl">건전성 지수(5점)</div></div><div class="k"><div class="kv">180대</div><div class="kl">대상 설비</div></div></div>
   <div class="c">
    <div class="lb"><i>01</i>월별 추이</div>
-   <h3>적용 과제가 6개월 만에 3배</h3>
+   <h3>예지 알람이 6개월 만에 3배</h3>
    <div class="cb">
-    <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
-    <ul class="ul"><li>11월부터 표준 채택이 늘어남</li></ul>
+    <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="예지 알람:4,6,7,9,11,12|선제 조치:0,1,1,2,3,5"></div>
+    <ul class="ul"><li>11월부터 선제 조치가 늘어남</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>02</i>과제 주제</div>
+   <div class="lb"><i>02</i>알람 원인</div>
    <h3>보고서 자동화가 14건으로 1위</h3>
    <div class="cb">
-    <div class="ch" data-type="bar" data-top="4" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"></div>
-    <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+    <div class="ch" data-type="bar" data-top="4" data-unit="건" data-hl="챔버 압력" data-x="챔버 압력,RF 파워,가스 유량,히터 온도,진공 펌프,로봇 반송,냉각수,배기" data-s="14,9,7,4,3,2,1,1"></div>
+    <ul class="ul"><li>상위 3개 원인이 30건</li></ul>
    </div>
   </div>
   <div class="c">
-   <div class="lb"><i>03</i>부서별 비중</div>
-   <h3>생산관리팀이 34%</h3>
+   <div class="lb"><i>03</i>설비군별 비중</div>
+   <h3>LPCVD이 34%</h3>
    <div class="cb">
-    <div class="ch" data-type="donut" data-unit="명" data-top="3" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
-    <ul class="ul"><li>상위 2개 부서가 64%</li></ul>
+    <div class="ch" data-type="donut" data-unit="대" data-top="3" data-x="LPCVD,PECVD,ALD,Etch,CMP,Implant" data-s="70,62,48,12,8,5"></div>
+    <ul class="ul"><li>상위 2개 설비군이 64%</li></ul>
    </div>
   </div>
  </div>
@@ -3248,28 +3248,28 @@ const BRIEFBODY=`
  <div class="g1s">
   <div class="c">
    <div class="lb"><i>01</i>결론</div>
-   <p class="big">실습형 교육을 전 부서로 넓히면 현업 적용 과제가 계속 늘어날 것</p>
+   <p class="big">예지보전을 전 공정으로 넓히면 비계획 정지를 더 줄일 수 있음</p>
    <div class="cb">
-    <p class="q">상반기 전 부서 확대와 사내 강사 양성 예산 승인을 요청드립니다</p>
-    <ul class="ul"><li>3개월 운영으로 효과 확인</li><li>교대 근무자용 녹화 강의 추가 필요</li></ul>
+    <p class="q">상반기 전 공정 확대와 센서 추가 설치 예산 승인을 요청드립니다</p>
+    <ul class="ul"><li>3개월 운영으로 효과 확인</li><li>야간 교대조 알람 대응 절차 추가 필요</li></ul>
    </div>
   </div>
   <div class="c">
    <div class="lb"><i>02</i>근거</div>
    <div class="ev">
-    <div class="e"><div class="kv">92%</div><div><h4>수료율</h4><p>수강생 180명, 3개 과정</p></div></div>
-    <div class="e"><div class="kv">41건</div><div><h4>현업 적용 과제</h4><p>12건은 부서 표준 업무로 채택</p></div></div>
-    <div class="e"><div class="kv">4.6</div><div><h4>만족도(5점)</h4><p>기존 이론 교육 3.5보다 높음</p></div></div>
+    <div class="e"><div class="kv">92%</div><div><h4>설비 가동률</h4><p>설비 180대, CVD 3개 라인</p></div></div>
+    <div class="e"><div class="kv">41건</div><div><h4>예지 알람</h4><p>12건은 표준 PM 항목으로 채택</p></div></div>
+    <div class="e"><div class="kv">4.6</div><div><h4>건전성 지수(5점)</h4><p>적용 전 3.5보다 높음</p></div></div>
    </div>
   </div>
   <div class="c wide">
    <div class="lb"><i>03</i>다음 할 일</div>
-   <div class="tl"><div><em>1월</em>전 부서 과정 개설</div><div><em>2월</em>사내 강사 10명 양성</div><div><em>3월</em>적용 사례집 발간</div></div>
+   <div class="tl"><div><em>1월</em>Etch·CMP 확대 적용</div><div><em>2월</em>엔지니어 10명 교육</div><div><em>3월</em>표준 정비 기준 개정</div></div>
   </div>
  </div>
 </section>
 `;
-const pptOf=(md,body)=>pageOf(md,'사내 데이터 교육 운영 결과',Q4CSS+'\n'+PXCSS,body,[Q4FIT,CHJS]);
+const pptOf=(md,body)=>pageOf(md,'CVD 설비 가동률 개선 결과',Q4CSS+'\n'+PXCSS,body,[Q4FIT,CHJS]);
 /* HTML(웹) 공통 */
 const WCSS=`body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:1120px;margin:0 auto;padding:48px 28px 72px;display:grid;gap:28px}
@@ -3295,35 +3295,35 @@ const WCSS=`body{margin:0;background:var(--bg);color:var(--ink);font-family:var(
 .e .kv{font-size:2em;white-space:nowrap}
 .e h4{margin:0;color:var(--ink);font-size:1.05em}.e p{margin:.15em 0 0;color:var(--mu)}
 @media print{.wrap{padding:24px 0}.card{break-inside:avoid}}`;
-const WHEAD=`<header class="wh"><div class="lb">교육 결과</div><h1>사내 데이터 교육 3개월 운영 결과</h1><p>교육기획팀 · 2026.12.18</p></header>`;
+const WHEAD=`<header class="wh"><div class="lb">설비 결과</div><h1>CVD 설비 3개월 가동률 개선 결과</h1><p>설비기술팀 · 2026.12.18</p></header>`;
 const WDASHBODY=`<main class="wrap">
 ${WHEAD}
 <!-- 수치 카드 줄 -->
-<div class="kp big"><div class="k"><div class="kv">92%</div><div class="kl">수료율</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">180명</div><div class="kl">수강생</div></div></div>
+<div class="kp big"><div class="k"><div class="kv">92%</div><div class="kl">설비 가동률</div></div><div class="k"><div class="kv">41건</div><div class="kl">예지 알람</div></div><div class="k"><div class="kv">4.6</div><div class="kl">건전성 지수(5점)</div></div><div class="k"><div class="kv">180대</div><div class="kl">대상 설비</div></div></div>
 <!-- 카드 격자: 카드 하나 = 질문 하나. 넓은 카드는 class="card c wide" -->
 <section class="wg">
  <div class="card c wide">
   <div class="lb"><i>01</i>월별 추이</div>
-  <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
-  <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
-  <ul class="ul"><li>11월부터 표준 채택이 빠르게 늘어남</li></ul>
+  <h3>예지 알람이 6개월 만에 3배로 늘어남</h3>
+  <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="예지 알람:4,6,7,9,11,12|선제 조치:0,1,1,2,3,5"></div>
+  <ul class="ul"><li>11월부터 선제 조치가 빠르게 늘어남</li></ul>
  </div>
  <div class="card c">
-  <div class="lb"><i>02</i>과제 주제</div>
-  <h3>보고서 자동화가 14건으로 가장 많음</h3>
-  <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리,설문 분석,메일 정리" data-s="14,9,7,4,3,2,1,1"></div>
-  <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+  <div class="lb"><i>02</i>알람 원인</div>
+  <h3>챔버 압력 알람이 14건으로 가장 많음</h3>
+  <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="챔버 압력" data-x="챔버 압력,RF 파워,가스 유량,히터 온도,진공 펌프,로봇 반송,냉각수,배기" data-s="14,9,7,4,3,2,1,1"></div>
+  <ul class="ul"><li>상위 3개 원인이 30건</li></ul>
  </div>
  <div class="card c">
-  <div class="lb"><i>03</i>부서별 비중</div>
-  <h3>수강생의 34%가 생산관리팀</h3>
-  <div class="ch" data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
-  <ul class="ul"><li>상위 2개 부서가 64%</li></ul>
+  <div class="lb"><i>03</i>설비군별 비중</div>
+  <h3>대상 설비의 34%가 LPCVD</h3>
+  <div class="ch" data-type="donut" data-unit="대" data-top="4" data-x="LPCVD,PECVD,ALD,Etch,CMP,Implant" data-s="70,62,48,12,8,5"></div>
+  <ul class="ul"><li>상위 2개 설비군이 64%</li></ul>
  </div>
  <div class="card c wide">
-  <div class="lb"><i>04</i>부서별 결과</div>
-  <h3>영업지원팀이 적용 과제 16건으로 가장 많음</h3>
-  <table class="tb"><thead><tr><th>부서</th><th>수강</th><th>수료</th><th>적용 과제</th></tr></thead><tbody><tr><td>영업지원팀</td><td>62</td><td>58</td><td>16</td></tr><tr><td>생산관리팀</td><td>70</td><td>64</td><td>15</td></tr><tr><td>재무팀</td><td>48</td><td>44</td><td>10</td></tr></tbody></table>
+  <div class="lb"><i>04</i>설비군별 결과</div>
+  <h3>PECVD가 예지 알람 16건으로 가장 많음</h3>
+  <table class="tb"><thead><tr><th>설비군</th><th>설비</th><th>가동</th><th>예지 알람</th></tr></thead><tbody><tr><td>PECVD</td><td>62</td><td>58</td><td>16</td></tr><tr><td>LPCVD</td><td>70</td><td>64</td><td>15</td></tr><tr><td>ALD</td><td>48</td><td>44</td><td>10</td></tr></tbody></table>
  </div>
 </section>
 </main>`;
@@ -3332,32 +3332,32 @@ ${WHEAD}
 <!-- 결론 -->
 <section class="card hi c">
  <div class="lb"><i>01</i>결론</div>
- <p class="big">실습형 교육을 전 부서로 넓히면 현업 적용 과제가 계속 늘어날 것</p>
- <p class="q">상반기 전 부서 확대와 사내 강사 양성 예산 승인을 요청드립니다</p>
+ <p class="big">예지보전을 전 공정으로 넓히면 비계획 정지를 더 줄일 수 있음</p>
+ <p class="q">상반기 전 공정 확대와 센서 추가 설치 예산 승인을 요청드립니다</p>
 </section>
 <!-- 근거: 숫자 + 한 줄 설명 -->
 <section class="c">
  <div class="lb"><i>02</i>근거</div>
  <div class="ev">
-  <div class="e"><div class="kv">92%</div><div><h4>수료율</h4><p>수강생 180명, 3개 과정</p></div></div>
-  <div class="e"><div class="kv">41건</div><div><h4>현업 적용 과제</h4><p>12건은 부서 표준 업무로 채택</p></div></div>
-  <div class="e"><div class="kv">4.6</div><div><h4>만족도(5점)</h4><p>기존 이론 교육 3.5보다 높음</p></div></div>
+  <div class="e"><div class="kv">92%</div><div><h4>설비 가동률</h4><p>설비 180대, CVD 3개 라인</p></div></div>
+  <div class="e"><div class="kv">41건</div><div><h4>예지 알람</h4><p>12건은 표준 PM 항목으로 채택</p></div></div>
+  <div class="e"><div class="kv">4.6</div><div><h4>건전성 지수(5점)</h4><p>적용 전 3.5보다 높음</p></div></div>
  </div>
 </section>
 <!-- 근거 그래프 (필요할 때 하나만) -->
 <section class="c">
  <div class="lb"><i>03</i>월별 추이</div>
- <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
- <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12"></div>
+ <h3>예지 알람이 6개월 만에 3배로 늘어남</h3>
+ <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="예지 알람:4,6,7,9,11,12"></div>
 </section>
 <!-- 다음 할 일 -->
 <section class="c">
  <div class="lb"><i>04</i>다음 할 일</div>
- <div class="tl"><div><em>1월</em>전 부서 과정 개설</div><div><em>2월</em>사내 강사 10명 양성</div><div><em>3월</em>적용 사례집 발간</div></div>
- <ul class="ul"><li>교대 근무자용 녹화 강의 추가</li></ul>
+ <div class="tl"><div><em>1월</em>Etch·CMP 확대 적용</div><div><em>2월</em>엔지니어 10명 교육</div><div><em>3월</em>표준 정비 기준 개정</div></div>
+ <ul class="ul"><li>야간 교대조 알람 대응 절차 추가</li></ul>
 </section>
 </main>`;
-const webOf=(md,body)=>pageOf(md,'사내 데이터 교육 운영 결과',WCSS+'\n'+QBLK,body,[CHJS]);
+const webOf=(md,body)=>pageOf(md,'CVD 설비 가동률 개선 결과',WCSS+'\n'+QBLK,body,[CHJS]);
 const KEEP=`2. 아래 템플릿 HTML 전체를 그대로 복사한다. \`<head>\`, \`<style>\`, \`<script>\`는 한 글자도 바꾸지 않는다. (\`<title>\`만 보고서 제목으로 바꾼다.)`;
 const PPTEND=`결과를 \`.html\` 파일 하나로 저장한다. write 도구로 지금 작업 폴더에 저장하고(예: \`보고서.html\`), 저장한 파일 경로를 사용자에게 알려 준다. 채팅 창에 HTML 전체를 출력하지 않는다. 브라우저로 열면 바로 보이고, 인쇄(PDF로 저장)하면 슬라이드 한 장이 한 쪽이 된다.`;
 const WEBEND=`결과를 \`.html\` 파일 하나로 저장한다. write 도구로 지금 작업 폴더에 저장하고(예: \`보고서.html\`), 저장한 파일 경로를 사용자에게 알려 준다. 채팅 창에 HTML 전체를 출력하지 않는다. 브라우저로 열면 바로 보이고, 인쇄도 된다.`;
@@ -3370,59 +3370,59 @@ ${WHEAD}
 <!-- ===== 모양 [결론]: 맨 위에 한 번. 결론 한 문장 + 요청 ===== -->
 <section class="card hi c">
  <div class="lb"><i>01</i>결론</div>
- <p class="big">실습형 교육을 전 부서로 넓히면 현업 적용 과제가 계속 늘어날 것</p>
- <p class="q">상반기 전 부서 확대와 사내 강사 양성 예산 승인을 요청드립니다</p>
+ <p class="big">예지보전을 전 공정으로 넓히면 비계획 정지를 더 줄일 수 있음</p>
+ <p class="q">상반기 전 공정 확대와 센서 추가 설치 예산 승인을 요청드립니다</p>
 </section>
 <!-- ===== 모양 [수치 카드 줄]: 핵심 숫자 3~4개 ===== -->
-<div class="kp big"><div class="k"><div class="kv">92%</div><div class="kl">수료율</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">180명</div><div class="kl">수강생</div></div></div>
+<div class="kp big"><div class="k"><div class="kv">92%</div><div class="kl">설비 가동률</div></div><div class="k"><div class="kv">41건</div><div class="kl">예지 알람</div></div><div class="k"><div class="kv">4.6</div><div class="kl">건전성 지수(5점)</div></div><div class="k"><div class="kv">180대</div><div class="kl">대상 설비</div></div></div>
 <!-- ===== 모양 [그래프 격자]: 숫자·표 자료. 카드 하나 = 질문 하나, 꺾은선·표는 wide ===== -->
 <section class="wg">
  <div class="card c wide">
   <div class="lb"><i>02</i>월별 추이</div>
-  <h3>적용 과제가 6개월 만에 3배로 늘어남</h3>
-  <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="적용 과제:4,6,7,9,11,12|표준 채택:0,1,1,2,3,5"></div>
-  <ul class="ul"><li>11월부터 표준 채택이 빠르게 늘어남</li></ul>
+  <h3>예지 알람이 6개월 만에 3배로 늘어남</h3>
+  <div class="ch" data-type="line" data-unit="건" data-x="7월,8월,9월,10월,11월,12월" data-s="예지 알람:4,6,7,9,11,12|선제 조치:0,1,1,2,3,5"></div>
+  <ul class="ul"><li>11월부터 선제 조치가 빠르게 늘어남</li></ul>
  </div>
  <div class="card c">
-  <div class="lb"><i>03</i>과제 주제</div>
-  <h3>보고서 자동화가 14건으로 가장 많음</h3>
-  <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="보고서 자동화" data-x="보고서 자동화,데이터 취합,시각화,품질 분석,재고 관리,일정 관리" data-s="14,9,7,4,3,2"></div>
-  <ul class="ul"><li>상위 3개 주제가 30건</li></ul>
+  <div class="lb"><i>03</i>알람 원인</div>
+  <h3>챔버 압력 알람이 14건으로 가장 많음</h3>
+  <div class="ch" data-type="bar" data-top="5" data-unit="건" data-hl="챔버 압력" data-x="챔버 압력,RF 파워,가스 유량,히터 온도,진공 펌프,로봇 반송" data-s="14,9,7,4,3,2"></div>
+  <ul class="ul"><li>상위 3개 원인이 30건</li></ul>
  </div>
  <div class="card c">
-  <div class="lb"><i>04</i>부서별 비중</div>
-  <h3>수강생의 34%가 생산관리팀</h3>
-  <div class="ch" data-type="donut" data-unit="명" data-top="4" data-x="생산관리팀,영업지원팀,재무팀,인사팀,구매팀,품질팀" data-s="70,62,48,12,8,5"></div>
-  <ul class="ul"><li>상위 2개 부서가 64%</li></ul>
+  <div class="lb"><i>04</i>설비군별 비중</div>
+  <h3>대상 설비의 34%가 LPCVD</h3>
+  <div class="ch" data-type="donut" data-unit="대" data-top="4" data-x="LPCVD,PECVD,ALD,Etch,CMP,Implant" data-s="70,62,48,12,8,5"></div>
+  <ul class="ul"><li>상위 2개 설비군이 64%</li></ul>
  </div>
 </section>
 <!-- ===== 모양 [비교]: 전/후, A안/B안. 추천·새 쪽에 hi ===== -->
 <section class="wg">
  <div class="card c">
-  <div class="lb"><i>05</i>기존 이론 교육</div>
-  <h3>강의 위주라 현업 적용이 거의 없음</h3>
-  <div class="kp"><div class="k"><div class="kv">3.5</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">2건</div><div class="kl">현업 적용 과제</div></div></div>
-  <ul class="ul"><li>하루 8시간 강의, 실습 10%</li><li>배운 내용을 업무에 옮기기 어려움</li></ul>
+  <div class="lb"><i>05</i>기존 주기 정비</div>
+  <h3>정해진 주기로만 점검해 고장을 놓침</h3>
+  <div class="kp"><div class="k"><div class="kv">3.5</div><div class="kl">건전성 지수(5점)</div></div><div class="k"><div class="kv">2건</div><div class="kl">예지 알람</div></div></div>
+  <ul class="ul"><li>월 1회 정기 점검, 예지 정비 10%</li><li>점검 사이에 생긴 이상은 알 수 없음</li></ul>
  </div>
  <div class="card c hi">
-  <div class="lb"><i>06</i>실습형 교육</div>
-  <h3>내 과제를 들고 와서 직접 자동화</h3>
-  <div class="kp"><div class="k"><div class="kv">4.6</div><div class="kl">만족도(5점)</div></div><div class="k"><div class="kv">41건</div><div class="kl">현업 적용 과제</div></div></div>
-  <ul class="ul"><li>주 1회 6주, 실습 70%</li><li>멘토 1명이 수강생 10명 담당</li></ul>
+  <div class="lb"><i>06</i>예지보전</div>
+  <h3>센서 징후로 고장 전에 조치</h3>
+  <div class="kp"><div class="k"><div class="kv">4.6</div><div class="kl">건전성 지수(5점)</div></div><div class="k"><div class="kv">41건</div><div class="kl">예지 알람</div></div></div>
+  <ul class="ul"><li>1분 단위 상시 감시, 예지 정비 70%</li><li>엔지니어 1명이 설비 10대 담당</li></ul>
  </div>
 </section>
 <!-- ===== 모양 [설명]: 글 위주 섹션. 글머리표나 단계 흐름 ===== -->
 <section class="c">
  <div class="lb"><i>07</i>운영 방식</div>
- <h3>신청부터 발표까지 6주 동안 4단계로 진행</h3>
- <div class="fl"><div class="fs"><em>1</em><b>과제 신청</b><small>부서장 추천</small></div><div class="fs"><em>2</em><b>기초 실습</b><small>2주</small></div><div class="fs"><em>3</em><b>멘토링</b><small>주 1회 3주</small></div><div class="fs"><em>4</em><b>성과 발표</b><small>마지막 주</small></div></div>
- <ul class="ul"><li>부서장 추천으로 과제를 먼저 정하고 시작</li><li>멘토가 주 1회 진행 상황 확인</li></ul>
+ <h3>감지부터 정비까지 4단계로 상시 운영</h3>
+ <div class="fl"><div class="fs"><em>1</em><b>센서 수집</b><small>1분 단위</small></div><div class="fs"><em>2</em><b>이상 감지</b><small>모델 판정</small></div><div class="fs"><em>3</em><b>알람 발송</b><small>담당자 통보</small></div><div class="fs"><em>4</em><b>선제 정비</b><small>부품 교체</small></div></div>
+ <ul class="ul"><li>알람마다 담당 엔지니어를 먼저 정해 둠</li><li>주 1회 오탐 알람을 검토해 기준을 조정</li></ul>
 </section>
 <!-- ===== 모양 [다음 할 일]: 맨 아래에 한 번 ===== -->
 <section class="c">
  <div class="lb"><i>08</i>다음 할 일</div>
- <div class="tl"><div><em>1월</em>전 부서 과정 개설</div><div><em>2월</em>사내 강사 10명 양성</div><div><em>3월</em>적용 사례집 발간</div></div>
- <ul class="ul"><li>교대 근무자용 녹화 강의 추가</li></ul>
+ <div class="tl"><div><em>1월</em>Etch·CMP 확대 적용</div><div><em>2월</em>엔지니어 10명 교육</div><div><em>3월</em>표준 정비 기준 개정</div></div>
+ <ul class="ul"><li>야간 교대조 알람 대응 절차 추가</li></ul>
 </section>
 </main>`;
 const SKTPL={
@@ -3446,7 +3446,7 @@ const SKTPL={
    - 글이 넘치거나 남으면 템플릿 안 스크립트가 글씨 크기를 자동으로 맞춘다.
 4. 한 장에 시각 블록 1개 + 설명 글머리표 2~4개가 가장 보기 좋다. 단계 흐름·일정·그래프 슬라이드에도 설명 글머리표를 꼭 붙인다.
 5. ${PPTEND}`,
-   rules:`- 슬라이드 제목은 결론 문장으로 ("과정별 만족도" → "데이터 분석 과정 만족도가 4.8로 가장 높음"). 주제어는 라벨에 둔다.
+   rules:`- 슬라이드 제목은 결론 문장으로 ("라인별 건전성" → "CVD 1라인 건전성 지수가 4.8로 가장 높음"). 주제어는 라벨에 둔다.
 - 글머리표는 한 줄 40자 안팎, 한 장에 6개 이하.`},
   q4:{tab:'ppt',label:'4분할',desc:'한 장을 네 칸으로, 칸마다 주제 하나. 인쇄·요약 보고용',ico:'q4',what:'4분할 요약 보고서',html:q4HTML,steps:`3. 칸 하나 = 주제 하나(예전 슬라이드 한 장 분량). 칸 4개가 슬라이드 1장이다. 칸 수는 4의 배수로 맞추고(모자라면 "결론" 칸을 넣고, 남으면 합친다), 칸 번호는 01부터 이어서 단다.
 4. \`<section class="sl">\` 안의 \`.top\`(보고서 제목, 부서, 쪽 번호)과 \`.c\` 칸 4개만 바꾼다.
@@ -3511,7 +3511,7 @@ compatibility: opencode
 # ${name} 디자인 · ${K.label} 템플릿으로 ${K.what} 만들기
 
 이 스킬에는 세 가지가 들어 있다. ① 쓰는 법과 자료 정리 규칙 ② 디자인이 이미 입혀진 완성 템플릿(HTML) ③ 디자인 규칙(DESIGN.md 원문, 참고용).
-**디자인은 템플릿이 다 해 준다.** 너는 CSS를 새로 쓰지 말고, 템플릿의 HTML 구조를 복사해 글만 바꾼다. 템플릿 속 예시 글(사내 교육)은 모양을 보여 주는 견본일 뿐이니 내용은 쓰지 않는다.
+**디자인은 템플릿이 다 해 준다.** 너는 CSS를 새로 쓰지 말고, 템플릿의 HTML 구조를 복사해 글만 바꾼다. 템플릿 속 예시 글(반도체 설비 가동 결과)은 모양을 보여 주는 견본일 뿐이니 내용은 쓰지 않는다.
 
 ## 할 일
 
