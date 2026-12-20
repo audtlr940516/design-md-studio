@@ -17,6 +17,8 @@ nukki/            배경 제거 — 사진 배경 지우기
   model/          IS-Net 배경 분리 모델 (8비트, 46MB)
 pdf2ppt/          PDF → PPT 변환
 tour.js           단계별 사용 가이드(화면 어둡게 + 빛나는 강조 + 다음 버튼). 쓰는 법은 파일 맨 위 주석
+AGENTS.md         사이트를 고치는 AI(OpenCode)용 안내
+START-Windows.bat 인터넷 없는 PC에서 사이트 열기 (tools/serve.ps1 로컬 서버)
 ```
 
 ## 앱
