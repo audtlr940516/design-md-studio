@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="2026-12-19T22:00">
+<meta name="build" content="nostudio-20261220">
 <title>NRD 업무효율화 플랫폼</title>
-<meta name="claude:search" content="NRD 업무효율화 플랫폼 앱 모음 첫 화면. 가운데 위에 그룹 이름이 있고, 아래에 앱 아이콘이 나열되어 눌러서 각 앱으로 들어감. 앱은 DESIGN.md로 보고서 PPT와 웹 리포트를 만드는 DESIGN.md 스튜디오, 사진 배경을 지우는 누끼 따기, PDF를 파워포인트로 바꾸는 PDF → PPT 변환, 디자인과 템플릿을 골라 회사 AI용 SKILL.md를 받는 디자인 스킬 만들기가 있음(보고서 PPT, 웹 리포트, 그래프 대시보드 스킬). 사내 포털, 앱 런처, 홈 화면과 비슷함.">
+<meta name="claude:search" content="NRD 업무효율화 플랫폼 앱 모음 첫 화면. 가운데 위에 그룹 이름이 있고, 아래에 앱 아이콘이 나열되어 눌러서 각 앱으로 들어감. 앱은 디자인 스킬 만들기로 보고서 PPT와 웹 리포트를 만드는 DESIGN.md 스튜디오, 사진 배경을 지우는 누끼 따기, PDF를 파워포인트로 바꾸는 PDF → PPT 변환, 디자인과 템플릿을 골라 회사 AI용 SKILL.md를 받는 디자인 스킬 만들기가 있음(보고서 PPT, 웹 리포트, 그래프 대시보드 스킬). 사내 포털, 앱 런처, 홈 화면과 비슷함.">
 <script>
-/* 예전 주소(#ppt, #html 등)로 들어오면 스튜디오로 보냄 */
-{const go=()=>{if(/^#(home|ppt|html|mine|gal)$/.test(location.hash))location.replace('studio/'+location.hash)};go();addEventListener('hashchange',go)}
+/* 예전 주소(#ppt, #html 등)로 들어오면 디자인 스킬 만들기로 보냄 (DESIGN.md 스튜디오 앱은 삭제됨) */
+{const go=()=>{const h=location.hash;if(/^#(home|ppt|html|mine|gal)$/.test(h))location.replace('skill/'+(/^#(ppt|html)$/.test(h)?h:''))};go();addEventListener('hashchange',go)}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,10 +40,6 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1
 </style>
 <main class="apps" aria-label="앱">
   <!-- 앱 추가: 아래 <a class="app"> 블록 하나를 복사해서 주소(href), 색(--c), 아이콘, 이름만 바꾸면 됨 -->
-  <a class="app" href="studio/" style="--c:#c8371e">
-    <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M12.5 16h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="13" y="23" width="4.5" height="6" rx="1" fill="#fff"/><rect x="20" y="20" width="4.5" height="9" rx="1" fill="#fff"/><rect x="27" y="25" width="4.5" height="4" rx="1" fill="#fff"/><path d="M24 34v4.5M17.5 39.5h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-    <span class="nm">DESIGN.md 스튜디오</span>
-  </a>
   <a class="app" href="skill/" style="--c:#7b3fc4">
     <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h16l8 8v18"/><path d="M28 6v8h8"/><path d="M12 6v36h12"/><path d="M17 20h12M17 26h8"/><path d="M34 30v12M28 36l6 6 6-6"/></svg></span>
     <span class="nm">디자인 스킬 만들기</span>
