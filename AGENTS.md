@@ -17,7 +17,7 @@ pdf2ppt/            PDF → PPT 변환
 dash/               예전 주소 → skill/#dash 로 이동만 함
 tour.js             공용 "사용법 보기" 가이드 투어 (AXTour.setup)
 tools/serve.ps1     인터넷 없는 PC용 로컬 서버 (START-Windows.bat 이 실행)
-skills/app-guide-tour/SKILL.md  다른 앱에 "사용법 보기" 가이드를 붙이는 스킬 (tour.js 원본 포함)
+skills/guide-maker/SKILL.md     가이드 만들기 — 다른 앱에 "사용법 보기" 가이드를 붙이는 스킬 (tour.js 원본 포함)
 ```
 
 ## 절대 지키기
@@ -38,7 +38,7 @@ skills/app-guide-tour/SKILL.md  다른 앱에 "사용법 보기" 가이드를 �
 - **새 앱 추가**: 새 폴더에 `index.html` → 첫 화면 `index.html`의 `<a class="app">` 블록 하나 복사해 이름·주소·색 바꿈 → 두 파일 build 값 변경.
 - **예시 데이터**: 반도체 설비(CVD 가동률·예지보전, 설비 정지 기록 41행)로 통일.
 
-- **다른 앱에 가이드 붙이기**: `skills/app-guide-tour/SKILL.md`를 읽고 그대로 따라 함. 이 사이트 안의 앱이면 `tour.js`를 새로 만들지 말고 `../tour.js`를 씀.
+- **다른 앱에 가이드 붙이기**: `skills/guide-maker/SKILL.md`(가이드 만들기)를 읽고 그대로 따라 함. 이 사이트 안의 앱이면 `tour.js`를 새로 만들지 말고 `../tour.js`를 씀.
 
 ## 확인하는 법
 
