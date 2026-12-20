@@ -15,6 +15,7 @@ nukki/            누끼 따기 — 사진 배경 지우기
   lib/            onnxruntime-web (wasm)
   model/          IS-Net 배경 분리 모델 (8비트, 46MB)
 pdf2ppt/          PDF → PPT 변환
+tour.js           단계별 사용 가이드(화면 어둡게 + 빛나는 강조 + 다음 버튼). 쓰는 법은 파일 맨 위 주석
 ```
 
 ## 앱
